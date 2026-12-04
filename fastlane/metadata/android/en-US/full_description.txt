@@ -1,10 +1,10 @@
-C2K is an offline running coach that takes beginners from the couch to running 5K, 10K, and beyond. All six training programs are included, with no subscription, no in-app purchases, and no account. Voice cues coach you through every workout without looking at your phone, and your workouts stay on your device unless you export a backup. C2K is free and open source, with no ads and no tracking.
+Starting Line is an offline running coach that takes beginners from their first run to 5K, 10K, and beyond. All six training programs are included, with no subscription, no in-app purchases, and no account. Voice cues coach you through every workout without looking at your phone, and your workouts stay on your device unless you export a backup. Starting Line is free and open source, with no ads and no tracking.
 
 Programs:
-• Pre-C25K — 3-week gentle starter for absolute beginners
-• Couch to 5K (C25K) — 9-week program, 3 runs per week
-• Couch to 10K (C210K) — 14-week program, continues from C25K
-• Bridge to 10K (B210K) — 6-week bridge for C25K graduates
+• 5K Starter — 3-week gentle lead-in for absolute beginners
+• Beginner to 5K — 9-week program, 3 runs per week
+• Beginner to 10K — 14-week program, continues from Beginner to 5K
+• Bridge to 10K — 6-week bridge for Beginner to 5K graduates
 • One Hour Runner — 13-week progression from 30 to 60 minutes continuous running
 • 5K Improver — 8-week speed and stamina program for runners who can already complete 5K
 
@@ -24,7 +24,7 @@ Features:
 • Workout history — weekly streak, session log, totals, best pace, longest run and calorie estimates
 • Progress tracking — remembers which weeks and days you've completed, with the option to reset
 • Backup — save your workout history and routes to a file, and import it on a new phone
-• Step back when it's tough — stop the same workout early twice and C2K suggests repeating the week before
+• Step back when it's tough — stop the same workout early twice and Starting Line suggests repeating the week before
 • In-app running guide — FAQ covering pacing, gear, and terminology
 • Available in 8 languages — English, German, Spanish, French, Galician, Portuguese (Brazil), Russian, Turkish
 • Works offline — no internet permission required
@@ -32,11 +32,12 @@ Features:
 
 Permissions:
 • FOREGROUND_SERVICE (health, location) — keeps the workout timer running with the screen off
-• ACTIVITY_RECOGNITION — Android requires it for a fitness timer that runs in the background; C2K reads no sensor data, and workouts still start if you decline
+• ACTIVITY_RECOGNITION — Android requires it for a fitness timer that runs in the background; Starting Line reads no sensor data, and workouts still start if you decline
 • ACCESS_FINE_LOCATION / ACCESS_COARSE_LOCATION — optional GPS distance and pace, only asked for workouts that use GPS
 • POST_NOTIFICATIONS — the workout notification with pause and stop, and smartwatch alerts
-• REQUEST_IGNORE_BATTERY_OPTIMIZATIONS — offers to exempt C2K from battery saving so it can't end a workout mid-run
+• REQUEST_IGNORE_BATTERY_OPTIMIZATIONS — offers to exempt Starting Line from battery saving so it can't end a workout mid-run
 • WAKE_LOCK — prevents the CPU sleeping mid-workout
 • VIBRATE — optional vibration cues during workouts
 
-C2K is free software released under the GNU General Public License v3.
+Starting Line is free software released under the GNU General Public License v3.
+Starting Line was previously called C2K.

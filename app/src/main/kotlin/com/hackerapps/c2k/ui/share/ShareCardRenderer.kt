@@ -125,7 +125,7 @@ object ShareCardRenderer {
 
         // Wordmark, top left.
         val mark = paint(24f, bold = true)
-        canvas.drawText("C2K", left, left - mark.ascent(), mark)
+        canvas.drawText("Starting Line", left, left - mark.ascent(), mark)
 
         // Everything else stacks up from the bottom.
         var bottom = HEIGHT - left

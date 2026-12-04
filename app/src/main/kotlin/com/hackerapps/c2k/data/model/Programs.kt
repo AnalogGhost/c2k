@@ -75,8 +75,8 @@ object Programs {
             // W3 — 8 × (run 60s, walk 90s): matches C25K Week 1
             uniformWeek(3, repeatRunWalk(8, 60, 90))
         )
-        return WorkoutPlan(ID_PRE_C25K, "Pre-C25K",
-            "3-week starter for beginners who find Week 1 of C25K too hard. Graduates into C25K.", weeks,
+        return WorkoutPlan(ID_PRE_C25K, "5K Starter",
+            "3-week starter for beginners who find Week 1 of Beginner to 5K too hard. Graduates into Beginner to 5K.", weeks,
             prerequisite = null)
     }
 
@@ -143,7 +143,7 @@ object Programs {
             continuousRun(8, 1680),   // 28 min
             continuousRun(9, 1800)    // 30 min
         )
-        return WorkoutPlan(ID_C25K, "Couch to 5K",
+        return WorkoutPlan(ID_C25K, "Beginner to 5K",
             "9-week program to run 5K. Start here — no fitness required.", weeks,
             prerequisite = null)
     }
@@ -170,9 +170,9 @@ object Programs {
             continuousRun(13, 3000),   // 50 min
             continuousRun(14, 3600)    // 60 min
         )
-        return WorkoutPlan(ID_C210K, "Couch to 10K",
-            "14-week program to run 10K. Continues where C25K ends.", weeks,
-            prerequisite = "After completing C25K")
+        return WorkoutPlan(ID_C210K, "Beginner to 10K",
+            "14-week program to run 10K. Continues where Beginner to 5K ends.", weeks,
+            prerequisite = "After completing Beginner to 5K")
     }
 
     // ── B210K — Bridge to 10K ─────────────────────────────────────────────────
@@ -207,8 +207,8 @@ object Programs {
             continuousRun(6, 3600)   // 60 min — 10K pace for most runners
         )
         return WorkoutPlan(ID_B210K, "Bridge to 10K",
-            "6-week bridge for C25K graduates not ready to jump straight to C210K.", weeks,
-            prerequisite = "After completing C25K")
+            "6-week bridge for Beginner to 5K graduates not ready to jump straight to Beginner to 10K.", weeks,
+            prerequisite = "After completing Beginner to 5K")
     }
 
     // ── One Hour Runner ───────────────────────────────────────────────────────
@@ -234,7 +234,7 @@ object Programs {
         val weeks = runDurations.mapIndexed { i, secs -> continuousRun(i + 1, secs) }
         return WorkoutPlan(ID_OHR, "One Hour Runner",
             "13-week progression from 30 to 60 minutes of continuous running.", weeks,
-            prerequisite = "After completing B210K or C25K")
+            prerequisite = "After completing Bridge to 10K or Beginner to 5K")
     }
 
     // ── 5K Improver ──────────────────────────────────────────────────────────

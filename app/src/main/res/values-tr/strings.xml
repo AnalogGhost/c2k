@@ -1,15 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">C2K</string>
+    <string name="app_name">Starting Line</string>
 
     <!-- Programs -->
-    <string name="program_c25k">Koltuğundan 5K\'ya</string>
-    <string name="program_c210k">Koltuğundan 10K\'ya</string>
+    <string name="program_c25k">Yeni Başlayanlara 5K</string>
+    <string name="program_c210k">Yeni Başlayanlara 10K</string>
     <string name="program_c25k_desc">Durmadan 5K koşmak için 9 haftalık program</string>
     <string name="program_c210k_desc">Durmadan 10K koşmak için 14 haftalık program</string>
 
     <!-- Home screen -->
-    <string name="home_title">C2K</string>
+    <string name="home_title">Starting Line</string>
     <string name="home_choose_program">Bir program seçin</string>
     <string name="home_recent_workouts">Son antrenmanlar</string>
     <string name="home_workout_active">Antrenman sürüyor — dönmek için dokunun</string>
@@ -20,11 +20,11 @@
         <item quantity="other">Bu antrenmanı %1$d kez erken bitirdiniz. %2$d. haftayı tekrarlamak hazırlanmanıza yardımcı olabilir.</item>
     </plurals>
     <plurals name="progression_body_pre_c25k">
-        <item quantity="one">Bu antrenmanı %1$d kez erken bitirdiniz. Pre-C25K 30 saniyelik koşularla başlar ve sizi yeniden Couch to 5K\'ya hazırlar.</item>
-        <item quantity="other">Bu antrenmanı %1$d kez erken bitirdiniz. Pre-C25K 30 saniyelik koşularla başlar ve sizi yeniden Couch to 5K\'ya hazırlar.</item>
+        <item quantity="one">Bu antrenmanı %1$d kez erken bitirdiniz. 5K Ön Hazırlık 30 saniyelik koşularla başlar ve sizi yeniden Yeni Başlayanlara 5K programına hazırlar.</item>
+        <item quantity="other">Bu antrenmanı %1$d kez erken bitirdiniz. 5K Ön Hazırlık 30 saniyelik koşularla başlar ve sizi yeniden Yeni Başlayanlara 5K programına hazırlar.</item>
     </plurals>
     <string name="progression_action_repeat_week">%1$d. haftayı tekrarla</string>
-    <string name="progression_action_pre_c25k">Pre-C25K\'yı dene</string>
+    <string name="progression_action_pre_c25k">5K Ön Hazırlık programını dene</string>
     <string name="progression_action_dismiss">Şimdi değil</string>
     <plurals name="home_streak">
         <item quantity="one">%1$d haftalık seri 🔥</item>
@@ -140,7 +140,7 @@
     <string name="notification_action_pause">Duraklat</string>
     <string name="notification_action_resume">Devam Et</string>
     <string name="notification_action_stop">Durdur</string>
-    <string name="notification_title">C2K Antrenman</string>
+    <string name="notification_title">Starting Line Antrenmanı</string>
     <string name="workout_paused_notification">Duraklatıldı</string>
     <plurals name="notification_runs_remaining">
         <item quantity="one">%1$d koşu kaldı</item>
@@ -162,17 +162,17 @@
 
     <!-- Additional programs -->
     <string name="program_pre_c25k">5K Ön Hazırlık</string>
-    <string name="program_pre_c25k_desc">C25K 1. Haftayı çok zor bulan yeni başlayanlar için 3 haftalık başlangıç. C25K\'ya geçiş sağlar.</string>
+    <string name="program_pre_c25k_desc">Yeni Başlayanlara 5K programının 1. haftasını çok zor bulan yeni başlayanlar için 3 haftalık başlangıç. Yeni Başlayanlara 5K programına geçiş sağlar.</string>
     <string name="program_b210k">10K\'ya Köprü</string>
-    <string name="program_b210k_desc">C25K mezunları olup doğrudan C210K\'ya geçmeye hazır olmayanlar için 6 haftalık köprü programı.</string>
+    <string name="program_b210k_desc">Yeni Başlayanlara 5K programını bitirip doğrudan Yeni Başlayanlara 10K programına geçmeye hazır olmayanlar için 6 haftalık köprü programı.</string>
     <string name="program_ohr">1 Saat Koşucusu</string>
     <string name="program_ohr_desc">30 dakikadan 60 dakikaya kesintisiz koşu için 13 haftalık ilerleme programı.</string>
     <string name="program_5ki">5K Geliştirici</string>
     <string name="program_5ki_desc">Halihazırda 5K koşabilen koşucular için 8 haftalık hız ve dayanıklılık programı.</string>
 
     <!-- Program prerequisites -->
-    <string name="program_prereq_after_c25k">C25K tamamlandıktan sonra</string>
-    <string name="program_prereq_after_b210k_or_c25k">B210K veya C25K tamamlandıktan sonra</string>
+    <string name="program_prereq_after_c25k">Yeni Başlayanlara 5K tamamlandıktan sonra</string>
+    <string name="program_prereq_after_b210k_or_c25k">10K\'ya Köprü veya Yeni Başlayanlara 5K tamamlandıktan sonra</string>
     <string name="program_prereq_for_5k_runners">Halihazırda 5K koşabilen koşucular için</string>
 
     <!-- Guide -->
@@ -189,7 +189,7 @@
     <string name="guide_q_first_week">İlk hafta nasıl hissettirmeli?</string>
     <string name="guide_a_first_week">Zor. Daha önce koşmadıysanız 1. Haftadaki 60 saniyelik koşu aralıkları bile şaşırtıcı derecede zor gelecektir ve bu tamamen normaldir.\n\nKardiyovasküler sisteminiz kas ve bağ dokularınızdan daha hızlı adapte olur, bu nedenle nefes nefese kalma hissi bacak yorgunluğundan daha önce hafifler. Her seanstan sonra yorgun hissetmeyi bekleyin — bu, antrenmanın işe yaradığını gösterir. 3. veya 4. haftaya geldiğinizde çoğu insan belirgin bir gelişme fark eder.</string>
     <string name="guide_q_safe_to_start">Yıllardır spor yapmadıysam başlamak güvenli mi?</string>
-    <string name="guide_a_safe_to_start">Çoğu insan için evet — C25K özellikle sıfırdan başlayanlar için tasarlanmıştır. Bir kalp rahatsızlığınız veya eklem probleminiz varsa ya da uzun süredir hareketsizseniz ve 40 yaşın üzerindeyseniz, önce doktorunuza danışmanız mantıklıdır ancak her zaman şart değildir.\n\nProgram, tam olarak yeni başlayanlara yönelik olduğu için çok hafif başlar.</string>
+    <string name="guide_a_safe_to_start">Çoğu insan için evet — bu program özellikle sıfırdan başlayanlar için tasarlanmıştır. Bir kalp rahatsızlığınız veya eklem probleminiz varsa ya da uzun süredir hareketsizseniz ve 40 yaşın üzerindeyseniz, önce doktorunuza danışmanız mantıklıdır ancak her zaman şart değildir.\n\nProgram, tam olarak yeni başlayanlara yönelik olduğu için çok hafif başlar.</string>
 
     <string name="guide_q_warmup">Isınma nedir ve neden atlamamalıyım?</string>
     <string name="guide_a_warmup">Her seansın başındaki 5 dakikalık tempolu yürüyüş kalp atış hızınızı kademeli olarak yükseltir ve kaslarınıza giden kan akışını artırır. Soğuk kaslar daha az esnektir ve zorlanmaya daha yatkındır.\n\nIsınmayı atlamak ilk koşu aralığının gereğinden çok daha zor hissettirmesine neden olur ve kas çekmesi riskini artırır. Beş dakika küçük bir yatırımdır.</string>
@@ -206,11 +206,11 @@
 
     <!-- Guide - Between Workouts -->
     <string name="guide_q_rest_days">Neden dinlenme günlerine ihtiyacım var?</string>
-    <string name="guide_a_rest_days">Kondisyon kazanımları koşunun kendisinde değil, dinlenme sırasında gerçekleşir. Antrenman kaslarınızda ve bağ dokularınızda küçük mikro yıpranmalar oluşturur; dinlenme günleri vücudunuzun bu yıpranmaları onarıp biraz daha güçlü hale geldiği zamandır.\n\nC25K programının haftada 3 seans olmasının nedeni budur. Yeni başlayan biri olarak her gün koşmak, aşırı kullanım sakatlıkları (stres kırıkları, kaval kemiği ağrısı ve tendon sorunları) riskini önemli ölçüde artırır ve sizi haftalarca kenarda bırakabilir.</string>
+    <string name="guide_a_rest_days">Kondisyon kazanımları koşunun kendisinde değil, dinlenme sırasında gerçekleşir. Antrenman kaslarınızda ve bağ dokularınızda küçük mikro yıpranmalar oluşturur; dinlenme günleri vücudunuzun bu yıpranmaları onarıp biraz daha güçlü hale geldiği zamandır.\n\nProgramın haftada 3 seans olmasının nedeni budur. Yeni başlayan biri olarak her gün koşmak, aşırı kullanım sakatlıkları (stres kırıkları, kaval kemiği ağrısı ve tendon sorunları) riskini önemli ölçüde artırır ve sizi haftalarca kenarda bırakabilir.</string>
     <string name="guide_q_rest_day_activities">Dinlenme günlerinde ne yapmalıyım?</string>
-    <string name="guide_a_rest_day_activities">Dinlenmek hiçbir şey yapmamak anlamına gelmez. Hafif aktiviteler — yürüyüş, esneme veya vücut ağırlığıyla kuvvet çalışmaları — koşuya özgü stres yaratmadan ağrıyan kaslara kan akışını sürdürür ve tamamen hareketsiz kalmaya kıyasla toparlanmayı hızlandırabilir.\n\nSquat, lunge, plank ve calf raise gibi vücut ağırlığı egzersizleri C25K ile birlikte özellikle faydalıdır: tek başına koşunun çalıştırmadığı kalça, karın (core) ve ayak bileği stabilitesini güçlendirir. Güçlü dengeleyici kaslar, kaval kemiği ağrısı ve koşucu dizi gibi yaygın sakatlıklara karşı en iyi savunmadır. Haftada iki veya üç kısa seans (15–20 dakika) yeterlidir; ana antrenman uyarınız zaten koşu programıdır.</string>
+    <string name="guide_a_rest_day_activities">Dinlenmek hiçbir şey yapmamak anlamına gelmez. Hafif aktiviteler — yürüyüş, esneme veya vücut ağırlığıyla kuvvet çalışmaları — koşuya özgü stres yaratmadan ağrıyan kaslara kan akışını sürdürür ve tamamen hareketsiz kalmaya kıyasla toparlanmayı hızlandırabilir.\n\nSquat, lunge, plank ve calf raise gibi vücut ağırlığı egzersizleri programla birlikte özellikle faydalıdır: tek başına koşunun çalıştırmadığı kalça, karın (core) ve ayak bileği stabilitesini güçlendirir. Güçlü dengeleyici kaslar, kaval kemiği ağrısı ve koşucu dizi gibi yaygın sakatlıklara karşı en iyi savunmadır. Haftada iki veya üç kısa seans (15–20 dakika) yeterlidir; ana antrenman uyarınız zaten koşu programıdır.</string>
     <string name="guide_q_repeat_day">Bir günü tekrarlamalı mıyım yoksa devam mı etmeliyim?</string>
-    <string name="guide_a_repeat_day">Seans zor hissettirse bile tamamladığınız sürece devam edin. C25K, neredeyse herkesin her hafta ilerleyebileceği kadar kademeli bir tempoyla tasarlanmıştır.\n\nBir günü yalnızca koşu aralıklarını hiç tamamlayamadıysanız tekrarlayın — örneğin aralıkların ortasında birkaç kez durmak zorunda kaldıysanız. Yorgun, yavaş veya nefessiz hissetmek tekrarlamak için bir neden değildir; 2. Hafta zaten böyle hissettirir.</string>
+    <string name="guide_a_repeat_day">Seans zor hissettirse bile tamamladığınız sürece devam edin. Program, neredeyse herkesin her hafta ilerleyebileceği kadar kademeli bir tempoyla tasarlanmıştır.\n\nBir günü yalnızca koşu aralıklarını hiç tamamlayamadıysanız tekrarlayın — örneğin aralıkların ortasında birkaç kez durmak zorunda kaldıysanız. Yorgun, yavaş veya nefessiz hissetmek tekrarlamak için bir neden değildir; 2. Hafta zaten böyle hissettirir.</string>
     <string name="guide_q_ready_next_session">Bir sonraki seansa ne zaman hazırım?</string>
     <string name="guide_a_ready_next_session">Önceki seansın kas ağrısı büyük oranda geçtiğinde — genellikle 1 ila 2 gün sonra. Bir koşudan 24–48 saat sonra hafif kas ağrısı olması normaldir (buna DOMS, gecikmiş kas ağrısı denir) ve ilk birkaç haftada vücudunuz alıştıkça şiddeti azalır.\n\nHâlâ belirgin şekilde ağrınız veya kas sertliğiniz varsa fazladan bir gün dinlenin. Bir gün gecikmek sorun yaratmaz; çok yorgun bacaklarla koşmak sakatlık riskini artırır.</string>
     <string name="guide_q_stretch">Esneme yapmam gerekir mi?</string>
@@ -218,17 +218,17 @@
 
     <!-- Guide - Glossary -->
     <string name="guide_q_aerobic_fitness">Aerobik kondisyon</string>
-    <string name="guide_a_aerobic_fitness">Kalbinizin ve akciğerlerinizin sürekli egzersiz sırasında kaslarınıza oksijen iletme kapasitesi. C25K özellikle aerobik kondisyonu — tüm dayanıklılık aktivitelerinin temelini — geliştirir.</string>
+    <string name="guide_a_aerobic_fitness">Kalbinizin ve akciğerlerinizin sürekli egzersiz sırasında kaslarınıza oksijen iletme kapasitesi. Program özellikle aerobik kondisyonu — tüm dayanıklılık aktivitelerinin temelini — geliştirir.</string>
     <string name="guide_q_interval_term">Aralık (Interval)</string>
-    <string name="guide_a_interval_term">Belirli bir süre boyunca belirli bir yoğunlukta yapılan efor dönemi. Her C25K seansı bir dizi koşu ve yürüme aralığı olarak yapılandırılmıştır — örneğin sekiz kez \"60 saniye koş, 90 saniye yürü\".</string>
+    <string name="guide_a_interval_term">Belirli bir süre boyunca belirli bir yoğunlukta yapılan efor dönemi. Programın her seansı bir dizi koşu ve yürüme aralığı olarak yapılandırılmıştır — örneğin sekiz kez \"60 saniye koş, 90 saniye yürü\".</string>
     <string name="guide_q_pace_term">Tempo (Pace)</string>
-    <string name="guide_a_pace_term">Ne kadar hızlı koştuğunuz; genellikle kilometre veya mil başına dakika olarak ifade edilir — örneğin 7:30 / km, bir kilometreyi koşmanın 7 dakika 30 saniye sürdüğü anlamına gelir.\n\nC25K\'nın büyük bölümünde tempo önemli değildir; önemli olan aralıkları tamamlamaktır. Programı bitirene kadar tempoyu tamamen göz ardı edin.</string>
+    <string name="guide_a_pace_term">Ne kadar hızlı koştuğunuz; genellikle kilometre veya mil başına dakika olarak ifade edilir — örneğin 7:30 / km, bir kilometreyi koşmanın 7 dakika 30 saniye sürdüğü anlamına gelir.\n\nProgramın büyük bölümünde tempo önemli değildir; önemli olan aralıkları tamamlamaktır. Programı bitirene kadar tempoyu tamamen göz ardı edin.</string>
     <string name="guide_q_doms">DOMS (Gecikmiş Kas Ağrısı)</string>
     <string name="guide_a_doms">Egzersizden 24–48 saat sonra ortaya çıkan, kas liflerinin yeni yüke uyum sağlarken geçirdiği mikroskobik hasarın neden olduğu kas ağrısı. Normaldir, zararlı değildir ve antrenmanın ilk birkaç haftasından sonra belirgin şekilde hafifler.</string>
     <string name="guide_q_shin_splints">Shin splints (Kaval kemiği ağrısı)</string>
     <string name="guide_a_shin_splints">Alt bacağın ön veya iç kenarı boyunca hissedilen, yeni koşucularda yaygın ağrı. Genellikle çok kısa sürede çok fazla yüklenmekten veya yıpranmış ayakkabılarla koşmaktan kaynaklanır.\n\nKaval kemiği ağrısı oluşursa 3–5 gün dinlenin. Döndüğünüzde ayakkabılarınızı kontrol edin ve koşu temponuzun çok hızlı olmadığından emin olun. İnatçı kaval kemiği ağrısı bir fizyoterapist tarafından değerlendirilmelidir.</string>
     <string name="guide_q_rpe">RPE (Algılanan Efor Derecesi)</string>
-    <string name="guide_a_rpe">Bir eforun ne kadar zor hissettirdiğini gösteren 1–10 arası basit bir ölçek; 1 hareketsiz oturmak, 10 ise birkaç saniyeden fazla sürdüremeyeceğiniz tam güçte bir sprinttir.\n\nC25K koşularınızın çoğu 5–6 gibi hissettirmelidir: belirgin şekilde çalışılan ama sürdürülebilir bir tempo. Konuşma temposu.</string>
+    <string name="guide_a_rpe">Bir eforun ne kadar zor hissettirdiğini gösteren 1–10 arası basit bir ölçek; 1 hareketsiz oturmak, 10 ise birkaç saniyeden fazla sürdüremeyeceğiniz tam güçte bir sprinttir.\n\nProgramdaki koşularınızın çoğu 5–6 gibi hissettirmelidir: belirgin şekilde çalışılan ama sürdürülebilir bir tempo. Konuşma temposu.</string>
     <string name="guide_q_calorie_estimate">Yakılan kalori nasıl tahmin ediliyor?</string>
     <string name="guide_a_calorie_estimate">Ortalama hızınız, vücut ağırlığınız ve hareket sürenize dayanarak MET (Metabolic Equivalent of Task) değerleri kullanılarak hesaplanır: kalori = MET × ağırlık (kg) × süre (saat).\n\nBu bir ölçüm değil, tahmindir — kondisyon seviyesi, zemin veya kalp atış hızını hesaba katmaz; bu nedenle kesin bir sayı yerine genel bir rehber olarak değerlendirin. Yalnızca Ayarlar\'da kilonuzu girdikten sonra görünür ve bu bilgi asla cihazınızdan dışarı çıkmaz.</string>
 
@@ -297,7 +297,7 @@
     <string name="settings_tts_volume_quiet">Kısık</string>
     <string name="settings_tts_volume_loud">Yüksek</string>
     <string name="settings_tts_test_voice">Sesi test et</string>
-    <string name="settings_tts_test_phrase">C2K sesli duyuruları çalışıyor.</string>
+    <string name="settings_tts_test_phrase">Starting Line sesli duyuruları çalışıyor.</string>
     <string name="settings_tts_test_initializing">Metin okuma başlatılıyor…</string>
     <string name="settings_tts_test_speaking">Test duyurusu oynatılıyor…</string>
     <string name="settings_tts_test_completed">Test tamamlandı. Duymadıysanız medya ses düzeyini ve ses çıkışını kontrol edin.</string>
@@ -315,7 +315,7 @@
 
     <!-- Battery optimization warning -->
     <string name="battery_opt_title">Pil Optimizasyonu</string>
-    <string name="battery_opt_message">Kesintisiz antrenmanlar için C2K\'nin arka planda çalışmasına izin verin. Pil ayarlarını açmak için dokunun.</string>
+    <string name="battery_opt_message">Kesintisiz antrenmanlar için Starting Line\'ın arka planda çalışmasına izin verin. Pil ayarlarını açmak için dokunun.</string>
     <string name="battery_opt_open_settings">Ayarları Aç</string>
     <string name="battery_opt_dismiss">Kapat</string>
 
@@ -385,12 +385,12 @@
     <string name="coaching_c210k_w14">60 dakika — 10K mezuniyet koşunuz. Başarabilirsiniz!</string>
 
     <!-- Coaching tips - Bridge to 10K -->
-    <string name="coaching_b210k_w1">C25K\'dan sonra alışkanlığı yeniden pekiştiriyoruz. Rahat koşun, henüz zorlamaya gerek yok.</string>
+    <string name="coaching_b210k_w1">Yeni Başlayanlara 5K\'ten sonra alışkanlığı yeniden pekiştiriyoruz. Rahat koşun, henüz zorlamaya gerek yok.</string>
     <string name="coaching_b210k_w2">Kısa bir dinlenmeyle iki uzun blok. Her iki koşuda da dengeli bir tempo hedefleyin.</string>
     <string name="coaching_b210k_w3">Toplam hacmi artırıyoruz. Her iki aralıkta da istikrarlı efora odaklanın.</string>
     <string name="coaching_b210k_w4">Neredeyse 45 dakika koşu. Gerçek bir 10K kondisyonu inşa ediyorsunuz.</string>
     <string name="coaching_b210k_w5">Bu hafta 50 dakika. 60 dakikalık tam mezuniyet koşusuna sadece bir hafta kaldı.</string>
-    <string name="coaching_b210k_w6">60 dakika — B210K bitiş çizgisi. Tebrikler!</string>
+    <string name="coaching_b210k_w6">60 dakika — 10K\'ya Köprü bitiş çizgisi. Tebrikler!</string>
 
     <!-- Coaching tips - One Hour Runner -->
     <string name="coaching_ohr_w1">33 dakikalık rahat, hafif koşu. Tempoyu dert etmeyin, sadece tamamlayın.</string>
@@ -414,14 +414,14 @@
     <string name="backup_export_done">Yedek kaydedildi</string>
     <string name="backup_export_failed">Yedek kaydedilemedi</string>
     <string name="backup_import_nothing_new">Bu yedekte yeni antrenman yok</string>
-    <string name="backup_import_failed">Bu dosya bir C2K yedeği değil</string>
-    <string name="backup_import_too_new">Bu yedek C2K\'nın daha yeni bir sürümünden. Uygulamayı güncelleyip tekrar deneyin.</string>
+    <string name="backup_import_failed">Bu dosya bir Starting Line yedeği değil</string>
+    <string name="backup_import_too_new">Bu yedek Starting Line\'ın daha yeni bir sürümünden. Uygulamayı güncelleyip tekrar deneyin.</string>
     <plurals name="backup_import_done">
         <item quantity="one">%1$d antrenman içe aktarıldı</item>
         <item quantity="other">%1$d antrenman içe aktarıldı</item>
     </plurals>
 
-    <!-- Celebration after finishing a program or week 3, and the Rate C2K link -->
+    <!-- Celebration after finishing a program or week 3, and the Rate Starting Line link -->
     <string name="celebration_title">%1$s programını bitirdin!</string>
     <string name="celebration_message">Programdaki her antrenmanı tamamladın. Tebrikler!</string>
     <string name="celebration_totals">Program toplamı</string>
@@ -432,9 +432,9 @@
     <string name="share_card_background">Arka plan %1$d</string>
     <string name="share_card_close">Kapat</string>
     <string name="celebration_share">Paylaş</string>
-    <string name="celebration_share_text">C2K ile %1$s programını bitirdim. C2K reklamsız, takipsiz, ücretsiz ve açık kaynaklı bir koşu koçu: https://hackerapps.com/apps/c2k/</string>
-    <string name="settings_rate">C2K\'yı değerlendir</string>
+    <string name="celebration_share_text">Starting Line ile %1$s programını bitirdim. Starting Line reklamsız, takipsiz, ücretsiz ve açık kaynaklı bir koşu koçu: https://hackerapps.com/apps/c2k/</string>
+    <string name="settings_rate">Starting Line\'ı değerlendir</string>
     <string name="celebration_week_three_title">3. hafta tamam!</string>
-    <string name="celebration_week_three_message">C2K işine yarıyorsa, paylaşman veya değerlendirmen diğer yeni başlayanların onu bulmasına yardım eder.</string>
-    <string name="celebration_share_text_week_three">C2K ile %1$s programının üç haftasını tamamladım. C2K reklamsız, takipsiz, ücretsiz ve açık kaynaklı bir koşu koçu: https://hackerapps.com/apps/c2k/</string>
+    <string name="celebration_week_three_message">Starting Line işine yarıyorsa, paylaşman veya değerlendirmen diğer yeni başlayanların onu bulmasına yardım eder.</string>
+    <string name="celebration_share_text_week_three">Starting Line ile %1$s programının üç haftasını tamamladım. Starting Line reklamsız, takipsiz, ücretsiz ve açık kaynaklı bir koşu koçu: https://hackerapps.com/apps/c2k/</string>
 </resources>

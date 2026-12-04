@@ -74,7 +74,7 @@ class CompletedContentTest {
     @Test
     fun finishing_a_program_shows_its_totals_and_opens_a_suggested_program() {
         show(
-            Celebration.PROGRAM_FINISHED, programName = "Couch to 5K",
+            Celebration.PROGRAM_FINISHED, programName = "Beginner to 5K",
             summary = ProgramSummary(workouts = 27, durationSeconds = 3 * 3600 + 5 * 60, distanceMeters = 85_200f),
             nextPrograms = listOf("B210K", "5KI")
         )
@@ -90,14 +90,14 @@ class CompletedContentTest {
 
     @Test
     fun week_three_shows_the_smaller_card() {
-        show(Celebration.WEEK_THREE, programName = "Couch to 5K")
+        show(Celebration.WEEK_THREE, programName = "Beginner to 5K")
         composeRule.onNodeWithText(string(R.string.workout_complete_title)).assertExists()
         composeRule.onNodeWithTag("celebration_week_three").assertExists()
         composeRule.onNodeWithText(string(R.string.celebration_week_three_title)).assertExists()
 
         composeRule.onNodeWithTag("celebration_share_button").performScrollTo().performClick()
         composeRule.onNodeWithTag("celebration_rate_button").performScrollTo().performClick()
-        assertEquals(listOf(string(R.string.celebration_share_text_week_three, "Couch to 5K")), shared)
+        assertEquals(listOf(string(R.string.celebration_share_text_week_three, "Beginner to 5K")), shared)
         assertEquals(1, rated)
     }
 

@@ -1,10 +1,10 @@
-C2K é un adestrador de carreira sen conexión que leva a principiantes desde o sofá ata correr 5K, 10K e máis alá. Inclúe os seis programas de adestramento, sen subscrición, sen compras na app e sen conta. As indicacións por voz guíante en cada adestramento sen ter que mirar o móbil, e os teus adestramentos quedan no teu dispositivo salvo que exportes unha copia de seguranza. C2K é gratuíto e de código aberto, sen anuncios nin rastrexo.
+Starting Line é un adestrador de carreira sen conexión que leva a principiantes desde a súa primeira carreira ata correr 5K, 10K e máis alá. Inclúe os seis programas de adestramento, sen subscrición, sen compras na app e sen conta. As indicacións por voz guíante en cada adestramento sen ter que mirar o móbil, e os teus adestramentos quedan no teu dispositivo salvo que exportes unha copia de seguranza. Starting Line é gratuíto e de código aberto, sen anuncios nin rastrexo.
 
 Programas:
-• Pre-C25K — inicio suave de 3 semanas para principiantes absolutos
-• Do sofá ao 5K (C25K) — programa de 9 semanas, 3 adestramentos por semana
-• Do sofá ao 10K (C210K) — programa de 14 semanas, continuación do C25K
-• Ponte ao 10K (B210K) — ponte de 6 semanas para quen completou o C25K
+• Iniciación ao 5K — inicio suave de 3 semanas para principiantes absolutos
+• De principiante ao 5K — programa de 9 semanas, 3 adestramentos por semana
+• De principiante ao 10K — programa de 14 semanas, continuación de De principiante ao 5K
+• Cambiar ao 10K — ponte de 6 semanas para quen completou De principiante ao 5K
 • One Hour Runner — progresión de 13 semanas de 30 a 60 minutos de carreira continua
 • 5K Improver — programa de 8 semanas de velocidade e resistencia para quen xa pode completar 5K
 
@@ -24,7 +24,7 @@ Características:
 • Historial de adestramentos — xeira semanal, rexistro de sesións, totais, mellor ritmo, carreira máis longa e calorías estimadas
 • Seguimento do progreso — lembra os días e semanas que xa completaches, con opción de reiniciar
 • Copia de seguranza — garda o teu historial e as túas rutas nun ficheiro e impórtao nun móbil novo
-• Un paso atrás cando custa — se deixas o mesmo adestramento a medias dúas veces, C2K suxire repetir a semana anterior
+• Un paso atrás cando custa — se deixas o mesmo adestramento a medias dúas veces, Starting Line suxire repetir a semana anterior
 • Guía de carreira integrada — preguntas frecuentes sobre ritmo, equipamento e terminoloxía
 • Dispoñible en 8 idiomas — inglés, alemán, español, francés, galego, portugués (Brasil), ruso, turco
 • Funciona sen conexión á rede — non precisa acceso a internet
@@ -32,11 +32,12 @@ Características:
 
 Permisos:
 • FOREGROUND_SERVICE (saúde, localización) — mantén o temporizador do adestramento coa pantalla apagada
-• ACTIVITY_RECOGNITION — Android esíxeo para un temporizador deportivo en segundo plano; C2K non le datos de sensores e o adestramento comeza igual se o rexeitas
+• ACTIVITY_RECOGNITION — Android esíxeo para un temporizador deportivo en segundo plano; Starting Line non le datos de sensores e o adestramento comeza igual se o rexeitas
 • ACCESS_FINE_LOCATION / ACCESS_COARSE_LOCATION — GPS optativo para distancia e ritmo, só se pide en adestramentos con GPS
 • POST_NOTIFICATIONS — notificación do adestramento con pausa e detención, e avisos no reloxo
-• REQUEST_IGNORE_BATTERY_OPTIMIZATIONS — ofrece excluír C2K do aforro de batería para que non corte un adestramento a medias
+• REQUEST_IGNORE_BATTERY_OPTIMIZATIONS — ofrece excluír Starting Line do aforro de batería para que non corte un adestramento a medias
 • WAKE_LOCK — evita que a CPU se deteña durante un adestramento
 • VIBRATE — avisos por vibración optativos durante o adestramento
 
-C2K é software libre publicado con licenza GNU General Public License v3.
+Starting Line é software libre publicado con licenza GNU General Public License v3.
+Starting Line chamábase antes C2K.

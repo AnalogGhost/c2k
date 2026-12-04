@@ -1,10 +1,10 @@
-C2K es un entrenador de carrera sin conexión que lleva a principiantes desde el sofá hasta correr 5K, 10K y más allá. Incluye los seis programas de entrenamiento, sin suscripción, sin compras dentro de la app y sin cuenta. Las indicaciones por voz te guían en cada entrenamiento sin tener que mirar el móvil, y tus entrenamientos se quedan en tu dispositivo salvo que exportes una copia de seguridad. C2K es gratuito y de código abierto, sin anuncios ni rastreo.
+Starting Line es un entrenador de carrera sin conexión que lleva a principiantes desde su primera carrera hasta correr 5K, 10K y más allá. Incluye los seis programas de entrenamiento, sin suscripción, sin compras dentro de la app y sin cuenta. Las indicaciones por voz te guían en cada entrenamiento sin tener que mirar el móvil, y tus entrenamientos se quedan en tu dispositivo salvo que exportes una copia de seguridad. Starting Line es gratuito y de código abierto, sin anuncios ni rastreo.
 
 Programas:
-• Pre-C25K — inicio suave de 3 semanas para principiantes absolutos
-• Del sofá a 5K (C25K) — programa de 9 semanas, 3 sesiones por semana
-• Del sofá a 10K (C210K) — programa de 14 semanas, continúa desde C25K
-• Puente a 10K (B210K) — puente de 6 semanas para quienes completaron C25K
+• Iniciación al 5K — inicio suave de 3 semanas para principiantes absolutos
+• De principiante a 5K — programa de 9 semanas, 3 sesiones por semana
+• De principiante a 10K — programa de 14 semanas, continúa desde De principiante a 5K
+• Cambiar a 10K — puente de 6 semanas para quienes completaron De principiante a 5K
 • One Hour Runner — progresión de 13 semanas de 30 a 60 minutos de carrera continua
 • 5K Improver — programa de 8 semanas de velocidad y resistencia para corredores que ya pueden completar 5K
 
@@ -24,7 +24,7 @@ Características:
 • Historial de entrenamientos — racha semanal, registro de sesiones, totales, mejor ritmo, carrera más larga y calorías estimadas
 • Seguimiento de progreso — registra cuantos días y semanas has completado, con opción de reiniciar
 • Copia de seguridad — guarda tu historial y tus rutas en un archivo e impórtalo en un móvil nuevo
-• Un paso atrás cuando cuesta — si dejas el mismo entrenamiento a medias dos veces, C2K te sugiere repetir la semana anterior
+• Un paso atrás cuando cuesta — si dejas el mismo entrenamiento a medias dos veces, Starting Line te sugiere repetir la semana anterior
 • Guía de carrera integrada — preguntas frecuentes sobre ritmo, equipo y terminología
 • Disponible en 8 idiomas — inglés, alemán, español, francés, gallego, portugués (Brasil), ruso, turco
 • Funciona sin datos — no necesita permiso de acceso a internet
@@ -32,11 +32,12 @@ Características:
 
 Permisos:
 • FOREGROUND_SERVICE (salud, ubicación) — mantiene el temporizador del entrenamiento con la pantalla apagada
-• ACTIVITY_RECOGNITION — Android lo exige para un temporizador deportivo en segundo plano; C2K no lee datos de sensores y el entrenamiento empieza igual si lo rechazas
+• ACTIVITY_RECOGNITION — Android lo exige para un temporizador deportivo en segundo plano; Starting Line no lee datos de sensores y el entrenamiento empieza igual si lo rechazas
 • ACCESS_FINE_LOCATION / ACCESS_COARSE_LOCATION — GPS opcional para distancia y ritmo, solo se pide en entrenamientos con GPS
 • POST_NOTIFICATIONS — notificación del entrenamiento con pausa y detención, y avisos en el reloj
-• REQUEST_IGNORE_BATTERY_OPTIMIZATIONS — ofrece excluir C2K del ahorro de batería para que no corte un entrenamiento a medias
+• REQUEST_IGNORE_BATTERY_OPTIMIZATIONS — ofrece excluir Starting Line del ahorro de batería para que no corte un entrenamiento a medias
 • WAKE_LOCK — evita que la CPU se detenga durante un entrenamiento
 • VIBRATE — avisos por vibración opcionales durante el entrenamiento
 
-C2K es software libre publicado con licencia GNU General Public License v3.
+Starting Line es software libre publicado con licencia GNU General Public License v3.
+Starting Line se llamaba antes C2K.

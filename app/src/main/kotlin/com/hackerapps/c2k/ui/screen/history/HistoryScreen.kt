@@ -106,7 +106,7 @@ fun HistoryScreen(
                             val csv = buildCsv(sessions)
                             val intent = Intent(Intent.ACTION_SEND).apply {
                                 type = "text/plain"
-                                putExtra(Intent.EXTRA_SUBJECT, "C2K Workout History")
+                                putExtra(Intent.EXTRA_SUBJECT, "Starting Line Workout History")
                                 putExtra(Intent.EXTRA_TEXT, csv)
                             }
                             context.startActivity(
@@ -178,7 +178,7 @@ fun HistoryScreen(
                             if (hasRoute) {
                                 vm.exportGpxFile(session) { file ->
                                     val intent = GpxExport.shareIntent(
-                                        context, file, "C2K route W${session.week}D${session.day}"
+                                        context, file, "Starting Line route W${session.week}D${session.day}"
                                     )
                                     context.startActivity(
                                         Intent.createChooser(intent, context.getString(R.string.history_export_gpx_chooser))

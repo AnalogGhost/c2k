@@ -1,15 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">C2K</string>
+    <string name="app_name">Starting Line</string>
 
     <!-- Programs -->
-    <string name="program_c25k">Vom Sofa zum 5K</string>
-    <string name="program_c210k">Vom Sofa zum 10K</string>
+    <string name="program_c25k">Einsteiger bis 5K</string>
+    <string name="program_c210k">Einsteiger bis 10K</string>
     <string name="program_c25k_desc">9-wöchiges Programm, um 5 km ohne Pause zu laufen</string>
     <string name="program_c210k_desc">14-wöchiges Programm, um 10 km ohne Pause zu laufen</string>
 
     <!-- Home screen -->
-    <string name="home_title">C2K</string>
+    <string name="home_title">Starting Line</string>
     <string name="home_choose_program">Programm wählen</string>
     <string name="home_recent_workouts">Letzte Trainingseinheiten</string>
     <string name="home_workout_active">Training läuft – tippen, um zurückzukehren</string>
@@ -20,11 +20,11 @@
         <item quantity="other">Du hast dieses Training %1$d-mal vorzeitig beendet. Woche %2$d zu wiederholen hilft dir, dich darauf vorzubereiten.</item>
     </plurals>
     <plurals name="progression_body_pre_c25k">
-        <item quantity="one">Du hast dieses Training %1$d-mal vorzeitig beendet. Pre-C25K beginnt mit 30-Sekunden-Läufen und führt zurück zu Couch to 5K.</item>
-        <item quantity="other">Du hast dieses Training %1$d-mal vorzeitig beendet. Pre-C25K beginnt mit 30-Sekunden-Läufen und führt zurück zu Couch to 5K.</item>
+        <item quantity="one">Du hast dieses Training %1$d-mal vorzeitig beendet. 5K-Einstieg beginnt mit 30-Sekunden-Läufen und führt zurück zu „Einsteiger bis 5K“.</item>
+        <item quantity="other">Du hast dieses Training %1$d-mal vorzeitig beendet. 5K-Einstieg beginnt mit 30-Sekunden-Läufen und führt zurück zu „Einsteiger bis 5K“.</item>
     </plurals>
     <string name="progression_action_repeat_week">Woche %1$d wiederholen</string>
-    <string name="progression_action_pre_c25k">Pre-C25K ausprobieren</string>
+    <string name="progression_action_pre_c25k">5K-Einstieg ausprobieren</string>
     <string name="progression_action_dismiss">Nicht jetzt</string>
     <plurals name="home_streak">
         <item quantity="one">%1$d Woche in Folge 🔥</item>
@@ -137,7 +137,7 @@
     <string name="notification_action_pause">Pause</string>
     <string name="notification_action_resume">Fortsetzen</string>
     <string name="notification_action_stop">Beenden</string>
-    <string name="notification_title">C2K-Training</string>
+    <string name="notification_title">Starting-Line-Training</string>
     <string name="workout_paused_notification">Pausiert</string>
     <plurals name="notification_runs_remaining">
         <item quantity="one">%1$d Lauf übrig</item>
@@ -158,18 +158,18 @@
     <string name="cd_interval_paused">Pausiert: %1$s</string>
 
     <!-- Additional programs -->
-    <string name="program_pre_c25k">Pre-C25K</string>
-    <string name="program_pre_c25k_desc">3-wöchiger Einstieg für Anfänger, denen Woche 1 von C25K zu schwer ist. Führt anschließend zu C25K.</string>
+    <string name="program_pre_c25k">5K-Einstieg</string>
+    <string name="program_pre_c25k_desc">3-wöchiger Einstieg für Anfänger, denen Woche 1 von „Einsteiger bis 5K“ zu schwer ist. Führt anschließend zu „Einsteiger bis 5K“.</string>
     <string name="program_b210k">Brücke zu 10K</string>
-    <string name="program_b210k_desc">6-wöchige Brücke für C25K-Absolventen, die noch nicht bereit sind, direkt zu C210K zu wechseln.</string>
+    <string name="program_b210k_desc">6-wöchige Brücke für Absolventen von „Einsteiger bis 5K“, die noch nicht bereit sind, direkt zu „Einsteiger bis 10K“ zu wechseln.</string>
     <string name="program_ohr">Ein-Stunden-Läufer</string>
     <string name="program_ohr_desc">13-wöchige Steigerung von 30 auf 60 Minuten durchgehendes Laufen.</string>
     <string name="program_5ki">5K Verbesserer</string>
     <string name="program_5ki_desc">8-wöchiges Tempo- und Ausdauerprogramm für Läufer, die bereits 5 km durchlaufen können.</string>
 
     <!-- Program prerequisites -->
-    <string name="program_prereq_after_c25k">Nach Abschluss von C25K</string>
-    <string name="program_prereq_after_b210k_or_c25k">Nach Abschluss von B210K oder C25K</string>
+    <string name="program_prereq_after_c25k">Nach Abschluss von „Einsteiger bis 5K“</string>
+    <string name="program_prereq_after_b210k_or_c25k">Nach Abschluss von „Brücke zu 10K“ oder „Einsteiger bis 5K“</string>
     <string name="program_prereq_for_5k_runners">Für Läufer, die bereits 5 km schaffen</string>
 
     <!-- Guide -->
@@ -186,7 +186,7 @@
     <string name="guide_q_first_week">Wie sollte sich die erste Woche anfühlen?</string>
     <string name="guide_a_first_week">Anstrengend. Selbst die 60-Sekunden-Laufintervalle in Woche 1 werden überraschend fordernd sein, wenn du vorher noch nicht gelaufen bist – das ist völlig normal.\n\nDein Herz-Kreislauf-System passt sich schneller an als deine Muskeln und Bindegewebe, daher lässt die Kurzatmigkeit meist nach, bevor die Beinmüdigkeit nachlässt. Erwarte, dich nach jeder Einheit müde zu fühlen – das zeigt, dass das Training wirkt. Ab Woche 3 oder 4 bemerken die meisten eine deutliche Verbesserung.</string>
     <string name="guide_q_safe_to_start">Ist es sicher zu starten, wenn ich seit Jahren keinen Sport gemacht habe?</string>
-    <string name="guide_a_safe_to_start">Für die meisten Menschen ja – C25K wurde speziell für Einsteiger bei null entwickelt. Wenn du eine Herzerkrankung, Gelenkprobleme hast oder seit Langem inaktiv und über 40 bist, ist eine kurze Rücksprache mit deinem Arzt sinnvoll, aber nicht immer notwendig.\n\nDas Programm beginnt sehr behutsam, gerade weil es sich an komplette Anfänger richtet.</string>
+    <string name="guide_a_safe_to_start">Für die meisten Menschen ja – dieses Programm wurde speziell für Einsteiger bei null entwickelt. Wenn du eine Herzerkrankung, Gelenkprobleme hast oder seit Langem inaktiv und über 40 bist, ist eine kurze Rücksprache mit deinem Arzt sinnvoll, aber nicht immer notwendig.\n\nDas Programm beginnt sehr behutsam, gerade weil es sich an komplette Anfänger richtet.</string>
 
     <string name="guide_q_warmup">Was ist ein Aufwärmen, und warum sollte ich es nicht auslassen?</string>
     <string name="guide_a_warmup">Der 5-minütige zügige Spaziergang zu Beginn jeder Einheit erhöht schrittweise deinen Herzschlag und die Durchblutung deiner Muskeln. Kalte Muskeln sind weniger elastisch und anfälliger für Zerrungen.\n\nWer das Aufwärmen auslässt, für den fühlt sich das erste Laufintervall viel schwerer an als nötig, und das Verletzungsrisiko steigt. Fünf Minuten sind eine kleine Investition.</string>
@@ -202,28 +202,28 @@
     <string name="guide_a_cant_finish_interval">Geh. Gehen ist kein Versagen – die Gehpausen sind genau aus diesem Grund fest im Programm eingeplant.\n\nWenn du die Laufintervalle regelmäßig nicht schaffst, versuch, dein Lauftempo noch weiter zu drosseln. Viele sind überrascht, wie langsam „langsam“ am Anfang sein muss. Ein sehr langsamer Trab, den du durchhalten kannst, ist weit besser als ein schnelles Tempo, das dich zum Anhalten zwingt.</string>
 
     <string name="guide_q_rest_days">Warum brauche ich Ruhetage?</string>
-    <string name="guide_a_rest_days">Fitnessfortschritte entstehen während der Erholung, nicht während des Laufens selbst. Training setzt kleine Reize in deinen Muskeln und im Bindegewebe; an den Ruhetagen repariert dein Körper diese Reize und wird dabei etwas stärker.\n\nAus diesem Grund umfasst der C25K-Plan 3 Einheiten pro Woche. Tägliches Laufen als Anfänger erhöht das Risiko von Überlastungsschäden deutlich – Ermüdungsbrüche, Schienbeinkantensyndrom und Sehnenprobleme, die dich wochenlang ausbremsen können.</string>
+    <string name="guide_a_rest_days">Fitnessfortschritte entstehen während der Erholung, nicht während des Laufens selbst. Training setzt kleine Reize in deinen Muskeln und im Bindegewebe; an den Ruhetagen repariert dein Körper diese Reize und wird dabei etwas stärker.\n\nAus diesem Grund umfasst der Plan 3 Einheiten pro Woche. Tägliches Laufen als Anfänger erhöht das Risiko von Überlastungsschäden deutlich – Ermüdungsbrüche, Schienbeinkantensyndrom und Sehnenprobleme, die dich wochenlang ausbremsen können.</string>
     <string name="guide_q_rest_day_activities">Was sollte ich an Ruhetagen tun?</string>
-    <string name="guide_a_rest_day_activities">Ruhe muss nicht bedeuten, gar nichts zu tun. Leichte Aktivität – Gehen, Dehnen oder Krafttraining mit dem eigenen Körpergewicht – hält die Durchblutung in schmerzenden Muskeln aufrecht, ohne laufspezifische Belastung hinzuzufügen, und kann die Erholung im Vergleich zu völliger Inaktivität beschleunigen.\n\nKrafttraining mit dem eigenen Körpergewicht wie Kniebeugen, Ausfallschritte, Planks und Wadenheben ist besonders sinnvoll ergänzend zu C25K: Es stärkt die Stabilität von Hüfte, Rumpf und Sprunggelenk, die das reine Laufen nicht trainiert, und stärkere stabilisierende Muskeln sind einer der besten Schutzmechanismen gegen typische Anfängerverletzungen wie das Schienbeinkantensyndrom oder das Läuferknie. Zwei bis drei kurze Einheiten pro Woche – 15–20 Minuten – reichen aus; der Laufplan dieses Programms ist bereits dein Haupttrainingsreiz.</string>
+    <string name="guide_a_rest_day_activities">Ruhe muss nicht bedeuten, gar nichts zu tun. Leichte Aktivität – Gehen, Dehnen oder Krafttraining mit dem eigenen Körpergewicht – hält die Durchblutung in schmerzenden Muskeln aufrecht, ohne laufspezifische Belastung hinzuzufügen, und kann die Erholung im Vergleich zu völliger Inaktivität beschleunigen.\n\nKrafttraining mit dem eigenen Körpergewicht wie Kniebeugen, Ausfallschritte, Planks und Wadenheben ist besonders sinnvoll ergänzend zum Programm: Es stärkt die Stabilität von Hüfte, Rumpf und Sprunggelenk, die das reine Laufen nicht trainiert, und stärkere stabilisierende Muskeln sind einer der besten Schutzmechanismen gegen typische Anfängerverletzungen wie das Schienbeinkantensyndrom oder das Läuferknie. Zwei bis drei kurze Einheiten pro Woche – 15–20 Minuten – reichen aus; der Laufplan dieses Programms ist bereits dein Haupttrainingsreiz.</string>
     <string name="guide_q_repeat_day">Sollte ich einen Tag wiederholen oder weitermachen?</string>
-    <string name="guide_a_repeat_day">Mach weiter, auch wenn sich eine Einheit hart angefühlt hat – solange du sie abgeschlossen hast. C25K ist so behutsam aufgebaut, dass fast jeder jede Woche vorankommt.\n\nWiederhole einen Tag nur, wenn du die Laufintervalle überhaupt nicht schaffen konntest – zum Beispiel, wenn du mehrmals mitten im Intervall anhalten musstest (nicht nur am natürlichen Ende eines Intervalls). Müdigkeit, Langsamkeit oder Atemnot sind kein Grund zur Wiederholung. So fühlt sich Woche 2 nun mal an.</string>
+    <string name="guide_a_repeat_day">Mach weiter, auch wenn sich eine Einheit hart angefühlt hat – solange du sie abgeschlossen hast. Das Programm ist so behutsam aufgebaut, dass fast jeder jede Woche vorankommt.\n\nWiederhole einen Tag nur, wenn du die Laufintervalle überhaupt nicht schaffen konntest – zum Beispiel, wenn du mehrmals mitten im Intervall anhalten musstest (nicht nur am natürlichen Ende eines Intervalls). Müdigkeit, Langsamkeit oder Atemnot sind kein Grund zur Wiederholung. So fühlt sich Woche 2 nun mal an.</string>
     <string name="guide_q_ready_next_session">Wann bin ich bereit für meine nächste Einheit?</string>
     <string name="guide_a_ready_next_session">Wenn der Muskelkater der vorherigen Einheit weitgehend abgeklungen ist – meist nach 1 bis 2 Tagen. Muskelkater 24–48 Stunden nach einem Lauf ist normal (das nennt man DOMS, verzögert einsetzender Muskelkater) und wird in den ersten Wochen zunehmend milder, während sich dein Körper anpasst.\n\nWenn du noch deutlich wund oder steif bist, leg einen zusätzlichen Ruhetag ein. Ein zusätzlicher Tag macht selten einen Unterschied; Laufen mit sehr müden Beinen erhöht das Verletzungsrisiko.</string>
     <string name="guide_q_stretch">Muss ich dehnen?</string>
     <string name="guide_a_stretch">Leichtes Dehnen nach dem Laufen (nicht davor) kann die Beweglichkeit verbessern und Steifheit reduzieren. Konzentriere dich auf Waden, Oberschenkelrückseite, Hüftbeuger und Quadrizeps – die Muskeln, die den Großteil der Arbeit leisten.\n\nDehnen vor dem Laufen, wenn die Muskeln noch kalt sind, bringt wenig und kann sogar zu Zerrungen führen. Der Aufwärm-Spaziergang ist die wirksamere Vorbereitung als statisches Dehnen.</string>
 
     <string name="guide_q_aerobic_fitness">Aerobe Fitness</string>
-    <string name="guide_a_aerobic_fitness">Die Fähigkeit von Herz und Lunge, deine Muskeln während anhaltender Belastung mit Sauerstoff zu versorgen. C25K baut gezielt aerobe Fitness auf – die Grundlage jeder Ausdaueraktivität.</string>
+    <string name="guide_a_aerobic_fitness">Die Fähigkeit von Herz und Lunge, deine Muskeln während anhaltender Belastung mit Sauerstoff zu versorgen. Das Programm baut gezielt aerobe Fitness auf – die Grundlage jeder Ausdaueraktivität.</string>
     <string name="guide_q_interval_term">Intervall</string>
-    <string name="guide_a_interval_term">Ein Zeitabschnitt mit einer bestimmten Intensität über eine festgelegte Dauer. Jede C25K-Einheit besteht aus einer Reihe von Lauf- und Gehintervallen – zum Beispiel acht Wiederholungen von „60 Sekunden laufen, 90 Sekunden gehen“.</string>
+    <string name="guide_a_interval_term">Ein Zeitabschnitt mit einer bestimmten Intensität über eine festgelegte Dauer. Jede Einheit des Programms besteht aus einer Reihe von Lauf- und Gehintervallen – zum Beispiel acht Wiederholungen von „60 Sekunden laufen, 90 Sekunden gehen“.</string>
     <string name="guide_q_pace_term">Tempo</string>
-    <string name="guide_a_pace_term">Wie schnell du läufst, meist angegeben in Minuten pro Kilometer oder Meile – zum Beispiel bedeutet 7:30 pro km, dass du 7 Minuten und 30 Sekunden für einen Kilometer brauchst.\n\nFür den größten Teil von C25K spielt das Tempo keine Rolle. Die Intervalle zu schaffen zählt. Ignoriere das Tempo komplett, bis du das Programm abgeschlossen hast.</string>
+    <string name="guide_a_pace_term">Wie schnell du läufst, meist angegeben in Minuten pro Kilometer oder Meile – zum Beispiel bedeutet 7:30 pro km, dass du 7 Minuten und 30 Sekunden für einen Kilometer brauchst.\n\nFür den größten Teil des Programms spielt das Tempo keine Rolle. Die Intervalle zu schaffen zählt. Ignoriere das Tempo komplett, bis du das Programm abgeschlossen hast.</string>
     <string name="guide_q_doms">DOMS (verzögert einsetzender Muskelkater)</string>
     <string name="guide_a_doms">Muskelkater, der 24–48 Stunden nach dem Training auftritt, verursacht durch mikroskopisch kleine Schäden an Muskelfasern, während sie sich an die neue Belastung anpassen. Normal, nicht schädlich, und wird in den ersten Trainingswochen deutlich schwächer.</string>
     <string name="guide_q_shin_splints">Schienbeinkantensyndrom</string>
     <string name="guide_a_shin_splints">Schmerzen entlang der Vorder- oder Innenkante des Unterschenkels, häufig bei neuen Läufern. Meist verursacht durch zu viel zu früh oder durch abgelaufene Schuhe.\n\nWenn du ein Schienbeinkantensyndrom entwickelst, ruh dich 3–5 Tage aus. Überprüfe danach deine Schuhe und achte darauf, dass dein Lauftempo nicht zu hoch ist. Anhaltende Schienbeinschmerzen sollten von einem Physiotherapeuten untersucht werden.</string>
     <string name="guide_q_rpe">RPE (subjektiv empfundene Anstrengung)</string>
-    <string name="guide_a_rpe">Eine einfache Skala von 1 bis 10 dafür, wie anstrengend sich eine Belastung anfühlt, wobei 1 Stillsitzen und 10 ein Sprint mit voller Kraft ist, den du nur wenige Sekunden durchhalten könntest.\n\nDer Großteil deines C25K-Laufens sollte sich wie eine 5–6 anfühlen: spürbar anstrengend, aber tragbar. Unterhaltungstempo.</string>
+    <string name="guide_a_rpe">Eine einfache Skala von 1 bis 10 dafür, wie anstrengend sich eine Belastung anfühlt, wobei 1 Stillsitzen und 10 ein Sprint mit voller Kraft ist, den du nur wenige Sekunden durchhalten könntest.\n\nDer Großteil deines Laufens im Programm sollte sich wie eine 5–6 anfühlen: spürbar anstrengend, aber tragbar. Unterhaltungstempo.</string>
     <string name="guide_q_calorie_estimate">Wie werden verbrannte Kalorien geschätzt?</string>
     <string name="guide_a_calorie_estimate">Sie basieren auf deiner Durchschnittsgeschwindigkeit, deinem Körpergewicht und der Dauer deiner Bewegung, unter Verwendung von MET-Werten (Metabolisches Äquivalent) — einem Standardmaß dafür, wie anstrengend eine Aktivität im Verhältnis zur Geschwindigkeit ist: Kalorien = MET × Gewicht (kg) × Dauer (Stunden).\n\nEs handelt sich um eine Schätzung, keine Messung — Fitnesslevel, Gelände und Herzfrequenz werden nicht berücksichtigt, betrachte den Wert also eher als groben Anhaltspunkt. Er erscheint erst, wenn du dein Gewicht in den Einstellungen festgelegt hast, und dieser Wert verlässt niemals dein Gerät.</string>
 
@@ -292,7 +292,7 @@
     <string name="settings_tts_volume_quiet">Leise</string>
     <string name="settings_tts_volume_loud">Laut</string>
     <string name="settings_tts_test_voice">Stimme testen</string>
-    <string name="settings_tts_test_phrase">Die Sprachansagen von C2K funktionieren.</string>
+    <string name="settings_tts_test_phrase">Die Sprachansagen von Starting Line funktionieren.</string>
     <string name="settings_tts_test_initializing">Sprachausgabe wird initialisiert…</string>
     <string name="settings_tts_test_speaking">Testansage wird wiedergegeben…</string>
     <string name="settings_tts_test_completed">Test abgeschlossen. Falls du nichts gehört hast, prüfe die Medienlautstärke und die Audioausgabe.</string>
@@ -310,7 +310,7 @@
 
     <!-- Battery optimization warning -->
     <string name="battery_opt_title">Akku-Optimierung</string>
-    <string name="battery_opt_message">Damit Trainings zuverlässig laufen, erlaube C2K, im Hintergrund aktiv zu bleiben. Tippen, um die Akku-Einstellungen zu öffnen.</string>
+    <string name="battery_opt_message">Damit Trainings zuverlässig laufen, erlaube Starting Line, im Hintergrund aktiv zu bleiben. Tippen, um die Akku-Einstellungen zu öffnen.</string>
     <string name="battery_opt_open_settings">Einstellungen öffnen</string>
     <string name="battery_opt_dismiss">Verwerfen</string>
 
@@ -380,12 +380,12 @@
     <string name="coaching_c210k_w14">60 Minuten — dein 10K-Abschlusslauf. Hol es dir!</string>
 
     <!-- Coaching tips - Bridge to 10K -->
-    <string name="coaching_b210k_w1">Die Gewohnheit nach C25K neu aufbauen. Lauf locker, noch musst du dich nicht anstrengen.</string>
+    <string name="coaching_b210k_w1">Die Gewohnheit nach „Einsteiger bis 5K“ neu aufbauen. Lauf locker, noch musst du dich nicht anstrengen.</string>
     <string name="coaching_b210k_w2">Zwei längere Blöcke mit einer kurzen Pause. Ziel: gleichmäßiges Tempo über beide Läufe.</string>
     <string name="coaching_b210k_w3">Der Gesamtumfang steigt. Achte auf gleichmäßige Anstrengung in beiden Intervallen.</string>
     <string name="coaching_b210k_w4">Fast 45 Minuten Laufen. Du baust echte 10K-Fitness auf.</string>
     <string name="coaching_b210k_w5">50 Minuten diese Woche. Der volle 60-Minuten-Abschlusslauf ist nur noch eine Woche entfernt.</string>
-    <string name="coaching_b210k_w6">60 Minuten — die B210K-Ziellinie. Gut gemacht!</string>
+    <string name="coaching_b210k_w6">60 Minuten — die Ziellinie von „Brücke zu 10K“. Gut gemacht!</string>
 
     <!-- Coaching tips - One Hour Runner -->
     <string name="coaching_ohr_w1">33 Minuten entspanntes, leichtes Laufen. Kümmere dich nicht ums Tempo, lauf einfach durch.</string>
@@ -409,14 +409,14 @@
     <string name="backup_export_done">Sicherung gespeichert</string>
     <string name="backup_export_failed">Die Sicherung konnte nicht gespeichert werden</string>
     <string name="backup_import_nothing_new">Keine neuen Trainings in dieser Sicherung</string>
-    <string name="backup_import_failed">Diese Datei ist keine C2K-Sicherung</string>
-    <string name="backup_import_too_new">Diese Sicherung stammt aus einer neueren Version von C2K. Aktualisiere die App und versuche es erneut.</string>
+    <string name="backup_import_failed">Diese Datei ist keine Starting-Line-Sicherung</string>
+    <string name="backup_import_too_new">Diese Sicherung stammt aus einer neueren Version von Starting Line. Aktualisiere die App und versuche es erneut.</string>
     <plurals name="backup_import_done">
         <item quantity="one">%1$d Training importiert</item>
         <item quantity="other">%1$d Trainings importiert</item>
     </plurals>
 
-    <!-- Celebration after finishing a program or week 3, and the Rate C2K link -->
+    <!-- Celebration after finishing a program or week 3, and the Rate Starting Line link -->
     <string name="celebration_title">Du hast %1$s geschafft!</string>
     <string name="celebration_message">Du hast jedes Training des Programms absolviert. Herzlichen Glückwunsch!</string>
     <string name="celebration_totals">Programm gesamt</string>
@@ -427,9 +427,9 @@
     <string name="share_card_background">Hintergrund %1$d</string>
     <string name="share_card_close">Schließen</string>
     <string name="celebration_share">Teilen</string>
-    <string name="celebration_share_text">Ich habe gerade %1$s mit C2K geschafft, einem kostenlosen Open-Source-Lauftrainer ohne Werbung und Tracking: https://hackerapps.com/apps/c2k/</string>
-    <string name="settings_rate">C2K bewerten</string>
+    <string name="celebration_share_text">Ich habe gerade %1$s mit Starting Line geschafft, einem kostenlosen Open-Source-Lauftrainer ohne Werbung und Tracking: https://hackerapps.com/apps/c2k/</string>
+    <string name="settings_rate">Starting Line bewerten</string>
     <string name="celebration_week_three_title">Woche 3 geschafft!</string>
-    <string name="celebration_week_three_message">Wenn dir C2K hilft: Teilen oder Bewerten hilft anderen Einsteigern, es zu finden.</string>
-    <string name="celebration_share_text_week_three">Ich habe die ersten drei Wochen von %1$s mit C2K geschafft, einem kostenlosen Open-Source-Lauftrainer ohne Werbung und Tracking: https://hackerapps.com/apps/c2k/</string>
+    <string name="celebration_week_three_message">Wenn dir Starting Line hilft: Teilen oder Bewerten hilft anderen Einsteigern, es zu finden.</string>
+    <string name="celebration_share_text_week_three">Ich habe die ersten drei Wochen von %1$s mit Starting Line geschafft, einem kostenlosen Open-Source-Lauftrainer ohne Werbung und Tracking: https://hackerapps.com/apps/c2k/</string>
 </resources>

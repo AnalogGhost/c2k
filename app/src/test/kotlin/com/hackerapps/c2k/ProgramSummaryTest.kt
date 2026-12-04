@@ -59,7 +59,7 @@ class ProgramSummaryTest {
     }
 
     @Test
-    fun `Pre-C25K leads to Couch to 5K`() {
+    fun `5K Starter leads to Beginner to 5K`() {
         assertEquals(listOf(Programs.ID_C25K), Programs.nextPrograms(after = Programs.ID_PRE_C25K))
     }
 }

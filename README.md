@@ -1,4 +1,6 @@
-# C2K — Couch to 5K & 10K
+# Starting Line — 5K & 10K Runs
+
+Starting Line was previously called C2K.
 
 Free, open-source running trainer for Android. No Google services. No tracking. No ads.
 
@@ -7,10 +9,10 @@ Free, open-source running trainer for Android. No Google services. No tracking. 
 
 ## Features
 
-- Pre-C25K — 3-week starter for absolute beginners who find C25K Week 1 too hard
-- C25K — 9-week program to run 5K
-- C210K — 14-week program to run 10K
-- Bridge to 10K — 6-week bridge for C25K graduates
+- 5K Starter — 3-week starter for absolute beginners who find Beginner to 5K Week 1 too hard
+- Beginner to 5K — 9-week program to run 5K
+- Beginner to 10K — 14-week program to run 10K
+- Bridge to 10K — 6-week bridge for Beginner to 5K graduates
 - One Hour Runner — 13-week progression to 60 minutes continuous running
 - 5K Improver — 8-week speed and stamina program for runners who can already complete 5K
 - Audible voice prompts with mid-run encouragement (Android built-in TTS — no internet needed)
@@ -113,7 +115,7 @@ $HOME/Android/Sdk/build-tools/<version>/apksigner sign \
 
 ## F-Droid
 
-C2K is available on F-Droid. The app metadata file is `com.hackerapps.c2k.yml`.
+Starting Line is available on F-Droid. The app metadata file is `com.hackerapps.c2k.yml`.
 
 To release a new version:
 
@@ -126,7 +128,7 @@ See [`fastlane/Fastfile`](fastlane/Fastfile) for what the lane does step by step
 
 ## Play Store
 
-C2K also ships on Google Play, built from the same source under the `play` product flavor (`com.hackerapps.c2k`, same as `foss` — only the signing config differs). `bundle exec fastlane playstore` builds the release AAB and uploads it plus store listing metadata; it defaults to a dry run (`validate_only:true`) against the `internal` track, so pass `track:production validate_only:false` to actually publish. Image/screenshot uploads are skipped by default (pass `skip_images:false skip_screenshots:false` when they change), and `bundle exec fastlane metadata` pushes listing-text fixes between releases without touching the build.
+Starting Line also ships on Google Play, built from the same source under the `play` product flavor (`com.hackerapps.c2k`, same as `foss` — only the signing config differs). `bundle exec fastlane playstore` builds the release AAB and uploads it plus store listing metadata; it defaults to a dry run (`validate_only:true`) against the `internal` track, so pass `track:production validate_only:false` to actually publish. Image/screenshot uploads are skipped by default (pass `skip_images:false skip_screenshots:false` when they change), and `bundle exec fastlane metadata` pushes listing-text fixes between releases without touching the build.
 
 Store-listing copy in `fastlane/metadata/android/` feeds both Play and F-Droid. For Play, short descriptions must stay ≤80 characters and avoid price/promotion keywords ("free" and translations) and third-party brand names.
 
@@ -180,7 +182,7 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for how to contribute, including translat
 
 ## Support
 
-C2K is free, with no ads or tracking. If it's useful to you, you can [sponsor its development on GitHub](https://github.com/sponsors/AnalogGhost).
+Starting Line is free, with no ads or tracking. If it's useful to you, you can [sponsor its development on GitHub](https://github.com/sponsors/AnalogGhost).
 
 ## License
 

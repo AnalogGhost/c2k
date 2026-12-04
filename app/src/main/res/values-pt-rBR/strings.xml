@@ -1,15 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <string name="app_name">C2K</string>
+    <string name="app_name">Starting Line</string>
 
     <!-- Programs -->
-    <string name="program_c25k">Do sofá aos 5 km</string>
-    <string name="program_c210k">Do sofá aos 10 km</string>
+    <string name="program_c25k">De iniciante aos 5 km</string>
+    <string name="program_c210k">De iniciante aos 10 km</string>
     <string name="program_c25k_desc">Programa de 9 semanas para correr 5 km sem parar</string>
     <string name="program_c210k_desc">Programa de 14 semanas para correr 10 km sem parar</string>
 
     <!-- Home screen -->
-    <string name="home_title">C2K</string>
+    <string name="home_title">Starting Line</string>
     <string name="home_choose_program">Escolha um programa</string>
     <string name="home_recent_workouts">Treinos recentes</string>
     <string name="home_workout_active">Treino em andamento — toque para voltar</string>
@@ -21,12 +21,12 @@
         <item quantity="other">Você parou este treino antes do fim %1$d vezes. Repetir a semana %2$d pode ajudar você a se preparar.</item>
     </plurals>
     <plurals name="progression_body_pre_c25k">
-        <item quantity="one">Você parou este treino antes do fim %1$d vez. O Pre-C25K começa com corridas de 30 segundos e leva você de volta ao Couch to 5K.</item>
-        <item quantity="many">Você parou este treino antes do fim %1$d vezes. O Pre-C25K começa com corridas de 30 segundos e leva você de volta ao Couch to 5K.</item>
-        <item quantity="other">Você parou este treino antes do fim %1$d vezes. O Pre-C25K começa com corridas de 30 segundos e leva você de volta ao Couch to 5K.</item>
+        <item quantity="one">Você parou este treino antes do fim %1$d vez. A Iniciação aos 5 km começa com corridas de 30 segundos e leva você de volta ao “De iniciante aos 5 km”.</item>
+        <item quantity="many">Você parou este treino antes do fim %1$d vezes. A Iniciação aos 5 km começa com corridas de 30 segundos e leva você de volta ao “De iniciante aos 5 km”.</item>
+        <item quantity="other">Você parou este treino antes do fim %1$d vezes. A Iniciação aos 5 km começa com corridas de 30 segundos e leva você de volta ao “De iniciante aos 5 km”.</item>
     </plurals>
     <string name="progression_action_repeat_week">Repetir semana %1$d</string>
-    <string name="progression_action_pre_c25k">Experimentar Pre-C25K</string>
+    <string name="progression_action_pre_c25k">Experimentar Iniciação aos 5 km</string>
     <string name="progression_action_dismiss">Agora não</string>
     <plurals name="home_streak">
         <item quantity="one">Sequência de %1$d semana 🔥</item>
@@ -144,7 +144,7 @@
     <string name="notification_action_pause">Pausar</string>
     <string name="notification_action_resume">Retomar</string>
     <string name="notification_action_stop">Parar</string>
-    <string name="notification_title">Treino C2K</string>
+    <string name="notification_title">Treino Starting Line</string>
     <string name="workout_paused_notification">Pausado</string>
     <plurals name="notification_runs_remaining">
         <item quantity="one">%1$d corrida restante</item>
@@ -166,18 +166,18 @@
     <string name="cd_interval_paused">Pausado: %1$s</string>
 
     <!-- Additional programs -->
-    <string name="program_pre_c25k">Pré-C25K</string>
-    <string name="program_pre_c25k_desc">Programa introdutório de 3 semanas para iniciantes que acham a semana 1 do C25K muito difícil. Continua no C25K.</string>
+    <string name="program_pre_c25k">Iniciação aos 5 km</string>
+    <string name="program_pre_c25k_desc">Programa introdutório de 3 semanas para iniciantes que acham a semana 1 do “De iniciante aos 5 km” muito difícil. Continua no “De iniciante aos 5 km”.</string>
     <string name="program_b210k">Ponte para os 10K</string>
-    <string name="program_b210k_desc">Ponte de 6 semanas para quem concluiu o C25K, mas ainda não está pronto para partir direto para o C210K.</string>
+    <string name="program_b210k_desc">Ponte de 6 semanas para quem concluiu o “De iniciante aos 5 km”, mas ainda não está pronto para partir direto para o “De iniciante aos 10 km”.</string>
     <string name="program_ohr">Corredor de uma hora</string>
     <string name="program_ohr_desc">Progressão de 13 semanas de 30 a 60 minutos de corrida contínua.</string>
     <string name="program_5ki">Melhoria no 5K</string>
     <string name="program_5ki_desc">Programa de 8 semanas de velocidade e resistência para corredores que já conseguem completar 5 km.</string>
 
     <!-- Program prerequisites -->
-    <string name="program_prereq_after_c25k">Após concluir o C25K</string>
-    <string name="program_prereq_after_b210k_or_c25k">Após concluir o B210K ou o C25K</string>
+    <string name="program_prereq_after_c25k">Após concluir o “De iniciante aos 5 km”</string>
+    <string name="program_prereq_after_b210k_or_c25k">Após concluir a “Ponte para os 10K” ou o “De iniciante aos 5 km”</string>
     <string name="program_prereq_for_5k_runners">Para corredores que já conseguem completar 5 km</string>
 
     <!-- Guide -->
@@ -194,7 +194,7 @@
     <string name="guide_q_first_week">Como deve ser a primeira semana?</string>
     <string name="guide_a_first_week">Difícil. Mesmo os intervalos de corrida de 60 segundos da Semana 1 vão surpreender se você nunca correu antes, e isso é completamente normal.\n\nSeu sistema cardiovascular se adapta mais rápido do que seus músculos e tecidos conjuntivos, então a falta de ar tende a diminuir antes da fadiga nas pernas. Espere se sentir cansado depois de cada sessão — isso é o treino fazendo efeito. Por volta da Semana 3 ou 4, a maioria das pessoas nota uma melhora significativa.</string>
     <string name="guide_q_safe_to_start">É seguro começar se eu não me exercito há anos?</string>
-    <string name="guide_a_safe_to_start">Para a maioria das pessoas, sim — o C25K foi projetado especificamente para quem está começando do zero. Se você tem algum problema cardíaco, problemas nas articulações, ou não é ativo há muito tempo e tem mais de 40 anos, uma consulta médica rápida antes é sensata, mas nem sempre necessária.\n\nO programa começa de forma bem suave justamente porque é voltado para iniciantes completos.</string>
+    <string name="guide_a_safe_to_start">Para a maioria das pessoas, sim — este programa foi projetado especificamente para quem está começando do zero. Se você tem algum problema cardíaco, problemas nas articulações, ou não é ativo há muito tempo e tem mais de 40 anos, uma consulta médica rápida antes é sensata, mas nem sempre necessária.\n\nO programa começa de forma bem suave justamente porque é voltado para iniciantes completos.</string>
 
     <string name="guide_q_warmup">O que é aquecimento, e por que não devo pulá-lo?</string>
     <string name="guide_a_warmup">A caminhada acelerada de 5 minutos no início de cada sessão aumenta gradualmente sua frequência cardíaca e o fluxo sanguíneo para os músculos. Músculos frios são menos elásticos e mais propensos a lesões.\n\nPular o aquecimento faz o primeiro intervalo de corrida parecer muito mais difícil do que deveria, e aumenta o risco de se machucar. Cinco minutos é um pequeno investimento.</string>
@@ -210,28 +210,28 @@
     <string name="guide_a_cant_finish_interval">Caminhe. Não há fracasso em caminhar — as pausas de caminhada fazem parte do programa exatamente por esse motivo.\n\nSe você regularmente não consegue completar os intervalos de corrida, tente diminuir ainda mais o seu ritmo de corrida. Muita gente se surpreende com o quão devagar o "devagar" precisa ser no início. Um trote bem lento que você consiga sustentar é muito melhor do que uma corrida rápida que te obriga a parar.</string>
 
     <string name="guide_q_rest_days">Por que preciso de dias de descanso?</string>
-    <string name="guide_a_rest_days">Os ganhos de condicionamento acontecem durante o descanso, não durante a corrida em si. O treino cria pequenos estresses nos seus músculos e tecidos conjuntivos; os dias de descanso são quando seu corpo repara esses estresses e volta um pouco mais forte.\n\nÉ por isso que o cronograma do C25K tem 3 sessões por semana. Correr todos os dias como iniciante aumenta significativamente o risco de lesões por excesso de uso — fraturas por estresse, canelite e problemas nos tendões que podem te tirar de ação por semanas.</string>
+    <string name="guide_a_rest_days">Os ganhos de condicionamento acontecem durante o descanso, não durante a corrida em si. O treino cria pequenos estresses nos seus músculos e tecidos conjuntivos; os dias de descanso são quando seu corpo repara esses estresses e volta um pouco mais forte.\n\nÉ por isso que o cronograma do programa tem 3 sessões por semana. Correr todos os dias como iniciante aumenta significativamente o risco de lesões por excesso de uso — fraturas por estresse, canelite e problemas nos tendões que podem te tirar de ação por semanas.</string>
     <string name="guide_q_rest_day_activities">O que devo fazer nos dias de descanso?</string>
-    <string name="guide_a_rest_day_activities">Descansar não precisa significar não fazer nada. Atividades leves — caminhar, alongar ou fazer exercícios de força com o peso do corpo — mantêm o fluxo sanguíneo nos músculos doloridos sem adicionar o estresse específico da corrida, e podem acelerar a recuperação em comparação com a inatividade total.\n\nExercícios de força com o peso do corpo, como agachamentos, avanços, pranchas e elevações de panturrilha, são especialmente úteis junto com o C25K: eles desenvolvem a estabilidade de quadril, core e tornozelo que a corrida sozinha não treina, e músculos estabilizadores mais fortes são uma das melhores defesas contra lesões comuns em corredores iniciantes, como canelite e dor no joelho do corredor. Duas ou três sessões curtas por semana — de 15 a 20 minutos — já são suficientes; o cronograma de corrida deste programa já é seu principal estímulo de treino.</string>
+    <string name="guide_a_rest_day_activities">Descansar não precisa significar não fazer nada. Atividades leves — caminhar, alongar ou fazer exercícios de força com o peso do corpo — mantêm o fluxo sanguíneo nos músculos doloridos sem adicionar o estresse específico da corrida, e podem acelerar a recuperação em comparação com a inatividade total.\n\nExercícios de força com o peso do corpo, como agachamentos, avanços, pranchas e elevações de panturrilha, são especialmente úteis junto com o programa: eles desenvolvem a estabilidade de quadril, core e tornozelo que a corrida sozinha não treina, e músculos estabilizadores mais fortes são uma das melhores defesas contra lesões comuns em corredores iniciantes, como canelite e dor no joelho do corredor. Duas ou três sessões curtas por semana — de 15 a 20 minutos — já são suficientes; o cronograma de corrida deste programa já é seu principal estímulo de treino.</string>
     <string name="guide_q_repeat_day">Devo repetir um dia ou seguir em frente?</string>
-    <string name="guide_a_repeat_day">Siga em frente, mesmo que uma sessão tenha parecido difícil — desde que você a tenha concluído. O C25K é projetado com uma progressão gradual o suficiente para que quase todo mundo consiga avançar a cada semana.\n\nRepita um dia apenas se você não conseguiu completar os intervalos de corrida de jeito nenhum — por exemplo, se teve que parar no meio do intervalo várias vezes (não apenas no final natural de um intervalo). Sentir-se cansado, lento ou sem fôlego não é motivo para repetir. É simplesmente como a Semana 2 é.</string>
+    <string name="guide_a_repeat_day">Siga em frente, mesmo que uma sessão tenha parecido difícil — desde que você a tenha concluído. O programa é projetado com uma progressão gradual o suficiente para que quase todo mundo consiga avançar a cada semana.\n\nRepita um dia apenas se você não conseguiu completar os intervalos de corrida de jeito nenhum — por exemplo, se teve que parar no meio do intervalo várias vezes (não apenas no final natural de um intervalo). Sentir-se cansado, lento ou sem fôlego não é motivo para repetir. É simplesmente como a Semana 2 é.</string>
     <string name="guide_q_ready_next_session">Quando estou pronto para a próxima sessão?</string>
     <string name="guide_a_ready_next_session">Quando a dor muscular da sessão anterior tiver praticamente passado — geralmente de 1 a 2 dias. Alguma dor muscular de 24 a 48 horas após a corrida é normal (isso se chama DOMS, dor muscular de início tardio) e fica menos intensa conforme seu corpo se adapta nas primeiras semanas.\n\nSe você ainda estiver bastante dolorido ou rígido, tire um dia extra de descanso. Um dia a mais raramente faz diferença; correr com as pernas muito cansadas aumenta o risco de lesão.</string>
     <string name="guide_q_stretch">Preciso alongar?</string>
     <string name="guide_a_stretch">Alongamentos leves depois da corrida (não antes) podem ajudar na flexibilidade e reduzir a rigidez. Foque nas panturrilhas, posteriores de coxa, flexores de quadril e quadríceps — os músculos que fazem a maior parte do trabalho.\n\nAlongar antes de correr, quando os músculos ainda estão frios, é pouco útil e pode até causar lesões. A caminhada de aquecimento é uma preparação mais eficaz do que o alongamento estático.</string>
 
     <string name="guide_q_aerobic_fitness">Condicionamento aeróbico</string>
-    <string name="guide_a_aerobic_fitness">A capacidade do seu coração e pulmões de fornecer oxigênio aos músculos durante um exercício prolongado. O C25K constrói especificamente o condicionamento aeróbico — a base de toda atividade de resistência.</string>
+    <string name="guide_a_aerobic_fitness">A capacidade do seu coração e pulmões de fornecer oxigênio aos músculos durante um exercício prolongado. O programa constrói especificamente o condicionamento aeróbico — a base de toda atividade de resistência.</string>
     <string name="guide_q_interval_term">Intervalo</string>
-    <string name="guide_a_interval_term">Um período de esforço em uma intensidade específica por uma duração determinada. Cada sessão do C25K é estruturada como uma série de intervalos de corrida e caminhada — por exemplo, oito repetições de "correr 60 segundos, caminhar 90 segundos".</string>
+    <string name="guide_a_interval_term">Um período de esforço em uma intensidade específica por uma duração determinada. Cada sessão do programa é estruturada como uma série de intervalos de corrida e caminhada — por exemplo, oito repetições de "correr 60 segundos, caminhar 90 segundos".</string>
     <string name="guide_q_pace_term">Ritmo</string>
-    <string name="guide_a_pace_term">A velocidade com que você está correndo, geralmente expressa em minutos por quilômetro ou milha — por exemplo, 7:30 por km significa que você leva 7 minutos e 30 segundos para correr um quilômetro.\n\nNa maior parte do C25K, o ritmo não importa. Completar os intervalos, sim. Ignore o ritmo completamente até terminar o programa.</string>
+    <string name="guide_a_pace_term">A velocidade com que você está correndo, geralmente expressa em minutos por quilômetro ou milha — por exemplo, 7:30 por km significa que você leva 7 minutos e 30 segundos para correr um quilômetro.\n\nNa maior parte do programa, o ritmo não importa. Completar os intervalos, sim. Ignore o ritmo completamente até terminar o programa.</string>
     <string name="guide_q_doms">DOMS (dor muscular de início tardio)</string>
     <string name="guide_a_doms">Dor muscular que aparece de 24 a 48 horas após o exercício, causada por danos microscópicos nas fibras musculares enquanto elas se adaptam a um novo estresse. Normal, não é prejudicial, e fica bem menos intensa depois das primeiras semanas de treino.</string>
     <string name="guide_q_shin_splints">Canelite</string>
     <string name="guide_a_shin_splints">Dor ao longo da parte frontal ou interna da parte inferior da perna, comum em corredores iniciantes. Geralmente causada por fazer demais cedo demais, ou por correr com tênis gastos.\n\nSe você desenvolver canelite, descanse por 3 a 5 dias. Ao voltar, verifique seus tênis e certifique-se de que seu ritmo de corrida não está rápido demais. Dor persistente na canela deve ser avaliada por um fisioterapeuta.</string>
     <string name="guide_q_rpe">PSE (Percepção Subjetiva de Esforço)</string>
-    <string name="guide_a_rpe">Uma escala simples de 1 a 10 de quão difícil um esforço parece, onde 1 é ficar parado sentado e 10 é um sprint máximo que você não conseguiria sustentar por mais de alguns segundos.\n\nA maior parte da sua corrida no C25K deve parecer um 5–6: claramente um esforço, mas sustentável. Ritmo de conversa.</string>
+    <string name="guide_a_rpe">Uma escala simples de 1 a 10 de quão difícil um esforço parece, onde 1 é ficar parado sentado e 10 é um sprint máximo que você não conseguiria sustentar por mais de alguns segundos.\n\nA maior parte da sua corrida no programa deve parecer um 5–6: claramente um esforço, mas sustentável. Ritmo de conversa.</string>
     <string name="guide_q_calorie_estimate">Como as calorias queimadas são estimadas?</string>
     <string name="guide_a_calorie_estimate">É baseado na sua velocidade média, no seu peso corporal e no tempo em que você esteve em movimento, usando valores MET (Equivalente Metabólico de Tarefa) — uma medida padrão de quão exigente é uma atividade em relação à velocidade: calorias = MET × peso (kg) × duração (horas).\n\nÉ uma estimativa, não uma medição — ela não leva em conta seu nível de condicionamento físico, o terreno ou a frequência cardíaca, então trate-a como uma referência aproximada, não um número exato. Ela só aparece depois que você define seu peso nas Configurações, e esse valor nunca sai do seu dispositivo.</string>
 
@@ -300,7 +300,7 @@
     <string name="settings_tts_volume_quiet">Baixo</string>
     <string name="settings_tts_volume_loud">Alto</string>
     <string name="settings_tts_test_voice">Testar voz</string>
-    <string name="settings_tts_test_phrase">Os avisos de voz do C2K estão funcionando.</string>
+    <string name="settings_tts_test_phrase">Os avisos de voz do Starting Line estão funcionando.</string>
     <string name="settings_tts_test_initializing">Inicializando a conversão de texto em fala…</string>
     <string name="settings_tts_test_speaking">Reproduzindo aviso de teste…</string>
     <string name="settings_tts_test_completed">Teste concluído. Se você não ouviu, verifique o volume de mídia e a saída de áudio.</string>
@@ -318,7 +318,7 @@
 
     <!-- Battery optimization warning -->
     <string name="battery_opt_title">Otimização de bateria</string>
-    <string name="battery_opt_message">Para treinos mais confiáveis, permita que o C2K funcione em segundo plano. Toque para abrir as configurações de bateria.</string>
+    <string name="battery_opt_message">Para treinos mais confiáveis, permita que o Starting Line funcione em segundo plano. Toque para abrir as configurações de bateria.</string>
     <string name="battery_opt_open_settings">Abrir configurações</string>
     <string name="battery_opt_dismiss">Dispensar</string>
 
@@ -393,12 +393,12 @@
     <string name="coaching_c210k_w14">60 minutos — sua corrida de formatura do 10K. Vá em frente!</string>
 
     <!-- Coaching tips - Bridge to 10K -->
-    <string name="coaching_b210k_w1">Restabelecendo o hábito depois do C25K. Corra tranquilo, ainda não precisa forçar.</string>
+    <string name="coaching_b210k_w1">Restabelecendo o hábito depois do “De iniciante aos 5 km”. Corra tranquilo, ainda não precisa forçar.</string>
     <string name="coaching_b210k_w2">Dois blocos mais longos com um pequeno descanso. Busque um ritmo constante nas duas corridas.</string>
     <string name="coaching_b210k_w3">Aumentando o volume total. Foque em um esforço consistente nos dois intervalos.</string>
     <string name="coaching_b210k_w4">Quase 45 minutos de corrida. Você está construindo condicionamento real para o 10K.</string>
     <string name="coaching_b210k_w5">50 minutos esta semana. A corrida de formatura de 60 minutos completos está a uma semana de distância.</string>
-    <string name="coaching_b210k_w6">60 minutos — a linha de chegada do B210K. Muito bem!</string>
+    <string name="coaching_b210k_w6">60 minutos — a linha de chegada da “Ponte para os 10K”. Muito bem!</string>
 
     <!-- Coaching tips - One Hour Runner -->
     <string name="coaching_ohr_w1">33 minutos de corrida confortável e tranquila. Não se preocupe com o ritmo, apenas termine.</string>
@@ -422,15 +422,15 @@
     <string name="backup_export_done">Backup salvo</string>
     <string name="backup_export_failed">Não foi possível salvar o backup</string>
     <string name="backup_import_nothing_new">Nenhum treino novo neste backup</string>
-    <string name="backup_import_failed">Este arquivo não é um backup do C2K</string>
-    <string name="backup_import_too_new">Este backup é de uma versão mais recente do C2K. Atualize o app e tente novamente.</string>
+    <string name="backup_import_failed">Este arquivo não é um backup do Starting Line</string>
+    <string name="backup_import_too_new">Este backup é de uma versão mais recente do Starting Line. Atualize o app e tente novamente.</string>
     <plurals name="backup_import_done">
         <item quantity="one">%1$d treino importado</item>
         <item quantity="many">%1$d treinos importados</item>
         <item quantity="other">%1$d treinos importados</item>
     </plurals>
 
-    <!-- Celebration after finishing a program or week 3, and the Rate C2K link -->
+    <!-- Celebration after finishing a program or week 3, and the Rate Starting Line link -->
     <string name="celebration_title">Você concluiu %1$s!</string>
     <string name="celebration_message">Você fez todos os treinos do programa. Parabéns!</string>
     <string name="celebration_totals">Total do programa</string>
@@ -441,9 +441,9 @@
     <string name="share_card_background">Fundo %1$d</string>
     <string name="share_card_close">Fechar</string>
     <string name="celebration_share">Compartilhar</string>
-    <string name="celebration_share_text">Acabei de concluir %1$s com o C2K, um treinador de corrida gratuito e de código aberto, sem anúncios nem rastreamento: https://hackerapps.com/apps/c2k/</string>
-    <string name="settings_rate">Avaliar o C2K</string>
+    <string name="celebration_share_text">Acabei de concluir %1$s com o Starting Line, um treinador de corrida gratuito e de código aberto, sem anúncios nem rastreamento: https://hackerapps.com/apps/c2k/</string>
+    <string name="settings_rate">Avaliar o Starting Line</string>
     <string name="celebration_week_three_title">Semana 3 concluída!</string>
-    <string name="celebration_week_three_message">Se o C2K está ajudando você, compartilhar ou avaliar o app ajuda outros iniciantes a encontrá-lo.</string>
-    <string name="celebration_share_text_week_three">Já estou há três semanas no %1$s com o C2K, um treinador de corrida gratuito e de código aberto, sem anúncios nem rastreamento: https://hackerapps.com/apps/c2k/</string>
+    <string name="celebration_week_three_message">Se o Starting Line está ajudando você, compartilhar ou avaliar o app ajuda outros iniciantes a encontrá-lo.</string>
+    <string name="celebration_share_text_week_three">Já estou há três semanas no %1$s com o Starting Line, um treinador de corrida gratuito e de código aberto, sem anúncios nem rastreamento: https://hackerapps.com/apps/c2k/</string>
 </resources>

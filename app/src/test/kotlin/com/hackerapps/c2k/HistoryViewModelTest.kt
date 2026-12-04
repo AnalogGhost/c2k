@@ -135,7 +135,7 @@ class HistoryViewModelTest {
     @Test
     fun gpx_includes_program_week_and_day_in_name() {
         val gpx = HistoryViewModel.generateGpx(session(week = 3, day = 2), emptyList())
-        assertTrue(gpx.contains("<name>C2K W3D2"))
+        assertTrue(gpx.contains("<name>Starting Line W3D2"))
     }
 
     @Test

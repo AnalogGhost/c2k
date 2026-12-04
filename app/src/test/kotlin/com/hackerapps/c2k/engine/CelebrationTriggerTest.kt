@@ -68,7 +68,7 @@ class CelebrationTriggerTest {
     }
 
     @Test
-    fun `Pre-C25K week 3 is its program completion`() {
+    fun `5K Starter week 3 is its program completion`() {
         assertEquals(Celebration.PROGRAM_FINISHED, celebration(finished, Programs.PreC25K, 3, 3))
     }
 

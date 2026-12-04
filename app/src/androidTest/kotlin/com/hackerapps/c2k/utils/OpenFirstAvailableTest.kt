@@ -8,7 +8,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
 
-/** How the Rate C2K link falls back when no app opens the store link. */
+/** How the Rate Starting Line link falls back when no app opens the store link. */
 @RunWith(AndroidJUnit4::class)
 class OpenFirstAvailableTest {
 

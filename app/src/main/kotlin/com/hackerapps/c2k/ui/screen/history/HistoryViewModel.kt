@@ -115,10 +115,10 @@ class HistoryViewModel(app: Application) : AndroidViewModel(app) {
             val dateFormat = SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss'Z'", Locale.US).apply {
                 timeZone = TimeZone.getTimeZone("UTC")
             }
-            val name = "C2K W${session.week}D${session.day} ${dateFormat.format(Date(session.startedAt))}"
+            val name = "Starting Line W${session.week}D${session.day} ${dateFormat.format(Date(session.startedAt))}"
             val sb = StringBuilder()
             sb.appendLine("""<?xml version="1.0" encoding="UTF-8"?>""")
-            sb.appendLine("""<gpx version="1.1" creator="C2K" xmlns="http://www.topografix.com/GPX/1/1">""")
+            sb.appendLine("""<gpx version="1.1" creator="Starting Line" xmlns="http://www.topografix.com/GPX/1/1">""")
             sb.appendLine("""  <trk><name>$name</name><trkseg>""")
             for (pt in points) {
                 val time = dateFormat.format(Date(pt.recordedAt))
