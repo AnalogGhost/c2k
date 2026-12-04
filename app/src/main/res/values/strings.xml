@@ -431,9 +431,9 @@
     <string name="share_card_background">Background %1$d</string>
     <string name="share_card_close">Close</string>
     <string name="celebration_share">Share</string>
-    <string name="celebration_share_text">I just finished %1$s with Starting Line, a free open-source running coach with no ads or tracking: https://hackerapps.com/apps/c2k/</string>
+    <string name="celebration_share_text">I just finished %1$s with Starting Line, a free open-source running coach with no ads or tracking: https://hackerapps.com/apps/starting-line/</string>
     <string name="settings_rate">Rate Starting Line</string>
     <string name="celebration_week_three_title">Week 3 done!</string>
     <string name="celebration_week_three_message">If Starting Line is helping, sharing or rating it helps other beginners find it.</string>
-    <string name="celebration_share_text_week_three">I\'m three weeks into %1$s with Starting Line, a free open-source running coach with no ads or tracking: https://hackerapps.com/apps/c2k/</string>
+    <string name="celebration_share_text_week_three">I\'m three weeks into %1$s with Starting Line, a free open-source running coach with no ads or tracking: https://hackerapps.com/apps/starting-line/</string>
 </resources>

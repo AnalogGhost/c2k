@@ -454,9 +454,9 @@
     <string name="share_card_background">Фон %1$d</string>
     <string name="share_card_close">Закрыть</string>
     <string name="celebration_share">Поделиться</string>
-    <string name="celebration_share_text">Я только что завершил(а) программу «%1$s» в Starting Line — бесплатном тренере по бегу с открытым кодом, без рекламы и слежки: https://hackerapps.com/apps/c2k/</string>
+    <string name="celebration_share_text">Я только что завершил(а) программу «%1$s» в Starting Line — бесплатном тренере по бегу с открытым кодом, без рекламы и слежки: https://hackerapps.com/apps/starting-line/</string>
     <string name="settings_rate">Оценить Starting Line</string>
     <string name="celebration_week_three_title">Неделя 3 пройдена!</string>
     <string name="celebration_week_three_message">Если Starting Line вам помогает, поделитесь им или оцените его — так его найдут другие новички.</string>
-    <string name="celebration_share_text_week_three">Я уже три недели занимаюсь по программе «%1$s» в Starting Line — бесплатном тренере по бегу с открытым кодом, без рекламы и слежки: https://hackerapps.com/apps/c2k/</string>
+    <string name="celebration_share_text_week_three">Я уже три недели занимаюсь по программе «%1$s» в Starting Line — бесплатном тренере по бегу с открытым кодом, без рекламы и слежки: https://hackerapps.com/apps/starting-line/</string>
 </resources>

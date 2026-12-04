@@ -432,9 +432,9 @@
     <string name="share_card_background">Arka plan %1$d</string>
     <string name="share_card_close">Kapat</string>
     <string name="celebration_share">Paylaş</string>
-    <string name="celebration_share_text">Starting Line ile %1$s programını bitirdim. Starting Line reklamsız, takipsiz, ücretsiz ve açık kaynaklı bir koşu koçu: https://hackerapps.com/apps/c2k/</string>
+    <string name="celebration_share_text">Starting Line ile %1$s programını bitirdim. Starting Line reklamsız, takipsiz, ücretsiz ve açık kaynaklı bir koşu koçu: https://hackerapps.com/apps/starting-line/</string>
     <string name="settings_rate">Starting Line\'ı değerlendir</string>
     <string name="celebration_week_three_title">3. hafta tamam!</string>
     <string name="celebration_week_three_message">Starting Line işine yarıyorsa, paylaşman veya değerlendirmen diğer yeni başlayanların onu bulmasına yardım eder.</string>
-    <string name="celebration_share_text_week_three">Starting Line ile %1$s programının üç haftasını tamamladım. Starting Line reklamsız, takipsiz, ücretsiz ve açık kaynaklı bir koşu koçu: https://hackerapps.com/apps/c2k/</string>
+    <string name="celebration_share_text_week_three">Starting Line ile %1$s programının üç haftasını tamamladım. Starting Line reklamsız, takipsiz, ücretsiz ve açık kaynaklı bir koşu koçu: https://hackerapps.com/apps/starting-line/</string>
 </resources>

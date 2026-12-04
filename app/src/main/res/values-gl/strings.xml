@@ -430,9 +430,9 @@
     <string name="share_card_background">Fondo %1$d</string>
     <string name="share_card_close">Pechar</string>
     <string name="celebration_share">Compartir</string>
-    <string name="celebration_share_text">Acabo de rematar %1$s con Starting Line, un adestrador de carreira gratuíto e de código aberto, sen anuncios nin rastrexo: https://hackerapps.com/apps/c2k/</string>
+    <string name="celebration_share_text">Acabo de rematar %1$s con Starting Line, un adestrador de carreira gratuíto e de código aberto, sen anuncios nin rastrexo: https://hackerapps.com/apps/starting-line/</string>
     <string name="settings_rate">Valorar Starting Line</string>
     <string name="celebration_week_three_title">Semana 3 feita!</string>
     <string name="celebration_week_three_message">Se Starting Line che está a axudar, compartilo ou valoralo axuda a outros principiantes a atopalo.</string>
-    <string name="celebration_share_text_week_three">Levo tres semanas de %1$s con Starting Line, un adestrador de carreira gratuíto e de código aberto, sen anuncios nin rastrexo: https://hackerapps.com/apps/c2k/</string>
+    <string name="celebration_share_text_week_three">Levo tres semanas de %1$s con Starting Line, un adestrador de carreira gratuíto e de código aberto, sen anuncios nin rastrexo: https://hackerapps.com/apps/starting-line/</string>
 </resources>

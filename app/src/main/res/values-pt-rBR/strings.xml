@@ -441,9 +441,9 @@
     <string name="share_card_background">Fundo %1$d</string>
     <string name="share_card_close">Fechar</string>
     <string name="celebration_share">Compartilhar</string>
-    <string name="celebration_share_text">Acabei de concluir %1$s com o Starting Line, um treinador de corrida gratuito e de código aberto, sem anúncios nem rastreamento: https://hackerapps.com/apps/c2k/</string>
+    <string name="celebration_share_text">Acabei de concluir %1$s com o Starting Line, um treinador de corrida gratuito e de código aberto, sem anúncios nem rastreamento: https://hackerapps.com/apps/starting-line/</string>
     <string name="settings_rate">Avaliar o Starting Line</string>
     <string name="celebration_week_three_title">Semana 3 concluída!</string>
     <string name="celebration_week_three_message">Se o Starting Line está ajudando você, compartilhar ou avaliar o app ajuda outros iniciantes a encontrá-lo.</string>
-    <string name="celebration_share_text_week_three">Já estou há três semanas no %1$s com o Starting Line, um treinador de corrida gratuito e de código aberto, sem anúncios nem rastreamento: https://hackerapps.com/apps/c2k/</string>
+    <string name="celebration_share_text_week_three">Já estou há três semanas no %1$s com o Starting Line, um treinador de corrida gratuito e de código aberto, sem anúncios nem rastreamento: https://hackerapps.com/apps/starting-line/</string>
 </resources>

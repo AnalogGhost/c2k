@@ -441,9 +441,9 @@
     <string name="share_card_background">Arrière-plan %1$d</string>
     <string name="share_card_close">Fermer</string>
     <string name="celebration_share">Partager</string>
-    <string name="celebration_share_text">Je viens de terminer %1$s avec Starting Line, un coach de course gratuit et open source, sans pub ni pistage : https://hackerapps.com/apps/c2k/</string>
+    <string name="celebration_share_text">Je viens de terminer %1$s avec Starting Line, un coach de course gratuit et open source, sans pub ni pistage : https://hackerapps.com/apps/starting-line/</string>
     <string name="settings_rate">Noter Starting Line</string>
     <string name="celebration_week_three_title">Semaine 3 terminée !</string>
     <string name="celebration_week_three_message">Si Starting Line vous aide, le partager ou le noter aide d\'autres débutants à le trouver.</string>
-    <string name="celebration_share_text_week_three">J\'en suis à trois semaines de %1$s avec Starting Line, un coach de course gratuit et open source, sans pub ni pistage : https://hackerapps.com/apps/c2k/</string>
+    <string name="celebration_share_text_week_three">J\'en suis à trois semaines de %1$s avec Starting Line, un coach de course gratuit et open source, sans pub ni pistage : https://hackerapps.com/apps/starting-line/</string>
 </resources>

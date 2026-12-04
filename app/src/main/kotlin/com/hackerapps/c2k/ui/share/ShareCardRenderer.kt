@@ -131,7 +131,7 @@ object ShareCardRenderer {
         var bottom = HEIGHT - left
 
         val footer = paint(12f, bold = false, alpha = 0.75f)
-        canvas.drawText("hackerapps.com/apps/c2k", left, bottom - footer.descent(), footer)
+        canvas.drawText("hackerapps.com/apps/starting-line", left, bottom - footer.descent(), footer)
         bottom -= footer.textSize + 16 * S
 
         val value = paint(24f, bold = true)

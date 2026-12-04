@@ -7,7 +7,7 @@ import android.net.Uri
 import com.hackerapps.c2k.BuildConfig
 
 /** The page a share links to; it covers Android (F-Droid and Play) and iOS. */
-const val WEBSITE_URL = "https://hackerapps.com/apps/c2k/"
+const val WEBSITE_URL = "https://hackerapps.com/apps/starting-line/"
 
 /**
  * Opens C2K's page in the store this build is from (Google Play or F-Droid), falling back to the
