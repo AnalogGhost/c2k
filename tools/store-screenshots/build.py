@@ -130,12 +130,12 @@ def slide_body(locale, slide, head, sub):
     text = f'<div class="text"><h1>{headline(head)}</h1><p>{html.escape(sub)}</p></div>'
     main = source(locale, slide["main"])
     if "watch" in slide:
-        devices = (placed(phone(main, 540, "C2K workout screen during a walk interval"), 40, DEVICE_TOP, -11)
-                   + placed(watch(source(locale, slide["watch"]), 460, "Smartwatch showing a C2K walk alert"),
+        devices = (placed(phone(main, 540, "Starting Line workout screen during a walk interval"), 40, DEVICE_TOP, -11)
+                   + placed(watch(source(locale, slide["watch"]), 460, "Smartwatch showing a Starting Line walk alert"),
                             520, DEVICE_TOP + 300, 7))
     else:
-        devices = (placed(phone(source(locale, slide["back"]), 540, "C2K screen"), 40, DEVICE_TOP + 60, -11)
-                   + placed(phone(main, 600, "C2K screen"), 440, DEVICE_TOP, 7))
+        devices = (placed(phone(source(locale, slide["back"]), 540, "Starting Line screen"), 40, DEVICE_TOP + 60, -11)
+                   + placed(phone(main, 600, "Starting Line screen"), 440, DEVICE_TOP, 7))
     return text + devices
 
 
