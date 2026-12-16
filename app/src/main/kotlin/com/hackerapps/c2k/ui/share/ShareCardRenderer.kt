@@ -18,7 +18,7 @@ import android.text.StaticLayout
 import android.text.TextPaint
 import androidx.core.content.FileProvider
 import com.hackerapps.c2k.R
-import com.hackerapps.c2k.ui.programNameRes
+import com.hackerapps.c2k.data.model.CustomWorkout
 import com.hackerapps.c2k.ui.screen.history.formatDuration
 import java.io.File
 import java.text.DateFormat
@@ -180,7 +180,7 @@ object ShareCardRenderer {
     }
 
     private fun programName(context: Context, stats: ShareCardStats) =
-        programNameRes(stats.programId)?.let { context.getString(it) } ?: stats.programId
+        com.hackerapps.c2k.ui.programName(context, stats.programId)
 
     private fun headline(context: Context, stats: ShareCardStats): String =
         if (stats.finishedProgram) context.getString(R.string.celebration_title, programName(context, stats))
@@ -188,7 +188,7 @@ object ShareCardRenderer {
 
     private fun subtitle(context: Context, stats: ShareCardStats): String {
         val date = DateFormat.getDateInstance(DateFormat.MEDIUM).format(Date(stats.startedAt))
-        if (stats.finishedProgram) return date
+        if (stats.finishedProgram || CustomWorkout.isCustom(stats.programId)) return date
         return "${context.getString(R.string.history_week_day, stats.week, stats.day)}  ·  $date"
     }
 

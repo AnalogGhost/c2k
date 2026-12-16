@@ -52,6 +52,12 @@ class ShareCardTest {
     }
 
     @Test
+    fun `a finished custom workout is never a finished program`() {
+        val custom = session(1, 1, completed = true).copy(programId = "CUSTOM_180_60_8_11")
+        assertFalse(ShareCardStats.of(custom).finishedProgram)
+    }
+
+    @Test
     fun `too few points or standing still give no outline`() {
         assertEquals(emptyList<OutlinePoint>(), RouteOutline.normalized(emptyList(), emptyList()))
         assertEquals(emptyList<OutlinePoint>(), RouteOutline.normalized(listOf(51.5), listOf(-0.1)))

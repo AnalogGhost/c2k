@@ -9,6 +9,7 @@ import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
+import com.hackerapps.c2k.ui.screen.history.buildCsv
 
 class HistoryViewModelTest {
 
@@ -136,6 +137,19 @@ class HistoryViewModelTest {
     fun gpx_includes_program_week_and_day_in_name() {
         val gpx = HistoryViewModel.generateGpx(session(week = 3, day = 2), emptyList())
         assertTrue(gpx.contains("<name>Starting Line W3D2"))
+    }
+
+    @Test
+    fun gpx_names_a_custom_workout_by_its_pattern() {
+        val gpx = HistoryViewModel.generateGpx(session().copy(programId = "CUSTOM_180_60_8_11"), emptyList())
+        assertTrue(gpx, gpx.contains("<name>Starting Line Run 3:00, walk 1:00 × 8 "))
+    }
+
+    @Test
+    fun csv_quotes_a_custom_workout_name_so_its_comma_stays_in_one_column() {
+        val csv = buildCsv(listOf(session(), session().copy(programId = "CUSTOM_180_60_8_11"))).lines()
+        assertTrue(csv[1], csv[1].startsWith("c25k,"))
+        assertTrue(csv[2], csv[2].startsWith("\"Run 3:00, walk 1:00 × 8\",1,1,"))
     }
 
     @Test

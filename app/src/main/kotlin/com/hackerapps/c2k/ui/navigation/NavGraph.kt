@@ -7,6 +7,7 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import com.hackerapps.c2k.ui.screen.contributors.ContributorsScreen
+import com.hackerapps.c2k.ui.screen.custom.CustomWorkoutScreen
 import com.hackerapps.c2k.ui.screen.guide.GuideScreen
 import com.hackerapps.c2k.ui.screen.history.HistoryScreen
 import com.hackerapps.c2k.ui.screen.home.HomeScreen
@@ -22,6 +23,7 @@ object Routes {
     const val SETTINGS = "settings"
     const val GUIDE         = "guide"
     const val CONTRIBUTORS  = "contributors"
+    const val CUSTOM        = "custom"
 
     fun program(programId: String) = "program/$programId"
     fun workout(programId: String, week: Int, day: Int) = "workout/$programId/$week/$day"
@@ -42,7 +44,8 @@ fun NavGraph() {
                 onOpenHistory        = { navController.navigate(Routes.HISTORY) },
                 onOpenSettings       = { navController.navigate(Routes.SETTINGS) },
                 onOpenGuide          = { navController.navigate(Routes.GUIDE) },
-                onOpenContributors   = { navController.navigate(Routes.CONTRIBUTORS) }
+                onOpenContributors   = { navController.navigate(Routes.CONTRIBUTORS) },
+                onOpenCustomWorkout  = { navController.navigate(Routes.CUSTOM) }
             )
         }
 
@@ -77,6 +80,13 @@ fun NavGraph() {
                 onOpenProgram = { programId ->
                     navController.navigate(Routes.program(programId)) { popUpTo(Routes.HOME) }
                 }
+            )
+        }
+
+        composable(Routes.CUSTOM) {
+            CustomWorkoutScreen(
+                onStartWorkout = { programId -> navController.navigate(Routes.workout(programId, 1, 1)) },
+                onBack = { navController.popBackStack() }
             )
         }
 

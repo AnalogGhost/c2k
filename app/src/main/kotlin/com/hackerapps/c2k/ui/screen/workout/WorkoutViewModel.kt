@@ -212,7 +212,8 @@ class WorkoutViewModel(
         currentProgramId = programId
         currentWeek = week
         currentDay = day
-        viewModelScope.launch { prefs.setLastProgramId(programId) }
+        // A custom workout leaves the home screen's "Continue" card on the runner's program.
+        if (Programs.isContinuable(programId)) viewModelScope.launch { prefs.setLastProgramId(programId) }
         checkBatteryOptimization()
         val app = getApplication<Application>()
         val intent = Intent(app, WorkoutService::class.java).apply {

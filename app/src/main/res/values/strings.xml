@@ -11,6 +11,20 @@
     <!-- Home screen -->
     <string name="home_title">Starting Line</string>
     <string name="home_choose_program">Choose a program</string>
+    <string name="custom_workout_title">Custom workout</string>
+    <string name="custom_workout_desc">Build your own run/walk workout: choose the run time, walk time and number of repeats.</string>
+    <string name="custom_workout_run">Run</string>
+    <string name="custom_workout_walk">Walk</string>
+    <string name="custom_workout_walk_none">None</string>
+    <string name="custom_workout_repeats">Repeats</string>
+    <string name="custom_workout_warmup">5-minute warm-up walk</string>
+    <string name="custom_workout_cooldown">5-minute cool-down walk</string>
+    <string name="custom_workout_saved">Saved workouts</string>
+    <string name="custom_workout_delete">Delete workout</string>
+    <string name="custom_workout_less">%1$s: less</string>
+    <string name="custom_workout_more">%1$s: more</string>
+    <string name="custom_workout_name">Run %1$s, walk %2$s × %3$d</string>
+    <string name="custom_workout_name_continuous">Run %1$s</string>
     <string name="home_recent_workouts">Recent workouts</string>
     <string name="home_workout_active">Workout in progress — tap to return</string>
     <string name="home_continue_workout">Continue: %1$s · Week %2$d, Day %3$d</string>
@@ -170,11 +184,14 @@
     <string name="program_ohr_desc">13-week progression from 30 to 60 minutes of continuous running.</string>
     <string name="program_5ki">5K Improver</string>
     <string name="program_5ki_desc">8-week speed and stamina program for runners who can already complete 5K.</string>
+    <string name="program_bhm">Bridge to Half Marathon</string>
+    <string name="program_bhm_desc">12-week bridge from a 60-minute run to a 2-hour long run, the base for a first half marathon.</string>
 
     <!-- Program prerequisites -->
     <string name="program_prereq_after_c25k">After completing Beginner to 5K</string>
     <string name="program_prereq_after_b210k_or_c25k">After completing Bridge to 10K or Beginner to 5K</string>
     <string name="program_prereq_for_5k_runners">For runners who can already complete 5K</string>
+    <string name="program_prereq_for_60min_runners">For runners who can run for 60 minutes</string>
 
     <!-- Guide -->
     <string name="guide_title">Guide</string>
@@ -404,6 +421,11 @@
     <string name="coaching_5ki_w4">Combination workout: longer intervals with a finishing run. This builds race stamina.</string>
     <string name="coaching_5ki_w6">Two 15-minute runs — solid aerobic work that will translate directly to a faster 5K.</string>
     <string name="coaching_5ki_w8">Graduation run: 30 minutes at 5K effort. See how far you get — it should feel good.</string>
+    <string name="coaching_bhm_w1">Two easy runs and a long run each week. On the long run, walk for 1 minute after every 9 minutes of running, from the start.</string>
+    <string name="coaching_bhm_w4">A lighter week. Shorter runs give your body time to absorb the first three weeks.</string>
+    <string name="coaching_bhm_w6">The long run passes 90 minutes. Take water with you and keep the pace easy enough to talk.</string>
+    <string name="coaching_bhm_w10">Two hours on your feet: the longest run of the program. Go slowly and take every walk break.</string>
+    <string name="coaching_bhm_w12">A lighter week to recover. You now have the base for a first half marathon.</string>
 
     <!-- Backup export and import -->
     <string name="settings_backup">Backup</string>

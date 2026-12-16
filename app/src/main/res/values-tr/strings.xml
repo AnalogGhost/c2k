@@ -11,6 +11,20 @@
     <!-- Home screen -->
     <string name="home_title">Starting Line</string>
     <string name="home_choose_program">Bir program seçin</string>
+    <string name="custom_workout_title">Özel antrenman</string>
+    <string name="custom_workout_desc">Kendi koşu/yürüyüş antrenmanınızı oluşturun: koşu süresini, yürüyüş süresini ve tekrar sayısını seçin.</string>
+    <string name="custom_workout_run">Koşu</string>
+    <string name="custom_workout_walk">Yürüyüş</string>
+    <string name="custom_workout_walk_none">Yok</string>
+    <string name="custom_workout_repeats">Tekrar</string>
+    <string name="custom_workout_warmup">5 dakikalık ısınma yürüyüşü</string>
+    <string name="custom_workout_cooldown">5 dakikalık soğuma yürüyüşü</string>
+    <string name="custom_workout_saved">Kayıtlı antrenmanlar</string>
+    <string name="custom_workout_delete">Antrenmanı sil</string>
+    <string name="custom_workout_less">%1$s: azalt</string>
+    <string name="custom_workout_more">%1$s: artır</string>
+    <string name="custom_workout_name">Koşu %1$s, yürüyüş %2$s × %3$d</string>
+    <string name="custom_workout_name_continuous">Koşu %1$s</string>
     <string name="home_recent_workouts">Son antrenmanlar</string>
     <string name="home_workout_active">Antrenman sürüyor — dönmek için dokunun</string>
     <string name="home_continue_workout">Devam et: %1$s · %2$d. Hafta, %3$d. Gün</string>
@@ -169,11 +183,14 @@
     <string name="program_ohr_desc">30 dakikadan 60 dakikaya kesintisiz koşu için 13 haftalık ilerleme programı.</string>
     <string name="program_5ki">5K Geliştirici</string>
     <string name="program_5ki_desc">Halihazırda 5K koşabilen koşucular için 8 haftalık hız ve dayanıklılık programı.</string>
+    <string name="program_bhm">Yarı Maratona Köprü</string>
+    <string name="program_bhm_desc">60 dakikalık koşudan 2 saatlik uzun koşuya 12 haftalık köprü programı; ilk yarı maratonunuz için temel.</string>
 
     <!-- Program prerequisites -->
     <string name="program_prereq_after_c25k">Yeni Başlayanlara 5K tamamlandıktan sonra</string>
     <string name="program_prereq_after_b210k_or_c25k">10K\'ya Köprü veya Yeni Başlayanlara 5K tamamlandıktan sonra</string>
     <string name="program_prereq_for_5k_runners">Halihazırda 5K koşabilen koşucular için</string>
+    <string name="program_prereq_for_60min_runners">60 dakika koşabilenler için</string>
 
     <!-- Guide -->
     <string name="guide_title">Rehber</string>
@@ -405,6 +422,11 @@
     <string name="coaching_5ki_w4">Kombinasyon antrenmanı: bitiriş koşusu ile daha uzun aralıklar. Bu, yarış dayanıklılığı kazandırır.</string>
     <string name="coaching_5ki_w6">İki adet 15 dakikalık koşu — doğrudan daha hızlı bir 5K\'ya dönüşecek sağlam aerobik çalışma.</string>
     <string name="coaching_5ki_w8">Mezuniyet koşusu: 5K yarış eforunda 30 dakika. Ne kadar ilerleyebildiğinizi görün — harika hissettirmeli.</string>
+    <string name="coaching_bhm_w1">Her hafta iki hafif koşu ve bir uzun koşu. Uzun koşuda en baştan itibaren her 9 dakikalık koşudan sonra 1 dakika yürüyün.</string>
+    <string name="coaching_bhm_w4">Daha hafif bir hafta. Kısa koşular, vücudunuza ilk üç haftayı sindirmesi için zaman tanır.</string>
+    <string name="coaching_bhm_w6">Uzun koşu 90 dakikayı geçiyor. Yanınıza su alın ve konuşabileceğiniz kadar rahat bir tempoda koşun.</string>
+    <string name="coaching_bhm_w10">Ayakta iki saat: programın en uzun koşusu. Yavaş gidin ve her yürüme molasını kullanın.</string>
+    <string name="coaching_bhm_w12">Toparlanmak için daha hafif bir hafta. Artık ilk yarı maratonunuz için temeliniz hazır.</string>
 
     <!-- Backup export and import -->
     <string name="settings_backup">Yedek</string>

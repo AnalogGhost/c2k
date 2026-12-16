@@ -11,6 +11,20 @@
     <!-- Home screen -->
     <string name="home_title">Starting Line</string>
     <string name="home_choose_program">Programm wählen</string>
+    <string name="custom_workout_title">Eigenes Training</string>
+    <string name="custom_workout_desc">Stell dein eigenes Lauf-Geh-Training zusammen: Laufzeit, Gehzeit und Anzahl der Wiederholungen.</string>
+    <string name="custom_workout_run">Laufen</string>
+    <string name="custom_workout_walk">Gehen</string>
+    <string name="custom_workout_walk_none">Keine</string>
+    <string name="custom_workout_repeats">Wiederholungen</string>
+    <string name="custom_workout_warmup">5 Minuten Aufwärmen (Gehen)</string>
+    <string name="custom_workout_cooldown">5 Minuten Abkühlen (Gehen)</string>
+    <string name="custom_workout_saved">Gespeicherte Trainings</string>
+    <string name="custom_workout_delete">Training löschen</string>
+    <string name="custom_workout_less">%1$s: weniger</string>
+    <string name="custom_workout_more">%1$s: mehr</string>
+    <string name="custom_workout_name">Laufen %1$s, Gehen %2$s × %3$d</string>
+    <string name="custom_workout_name_continuous">Laufen %1$s</string>
     <string name="home_recent_workouts">Letzte Trainingseinheiten</string>
     <string name="home_workout_active">Training läuft – tippen, um zurückzukehren</string>
     <string name="home_continue_workout">Fortsetzen: %1$s · Woche %2$d, Tag %3$d</string>
@@ -166,11 +180,14 @@
     <string name="program_ohr_desc">13-wöchige Steigerung von 30 auf 60 Minuten durchgehendes Laufen.</string>
     <string name="program_5ki">5K Verbesserer</string>
     <string name="program_5ki_desc">8-wöchiges Tempo- und Ausdauerprogramm für Läufer, die bereits 5 km durchlaufen können.</string>
+    <string name="program_bhm">Brücke zum Halbmarathon</string>
+    <string name="program_bhm_desc">12-wöchige Brücke von 60 Minuten Laufen zu einem 2-stündigen langen Lauf, die Grundlage für deinen ersten Halbmarathon.</string>
 
     <!-- Program prerequisites -->
     <string name="program_prereq_after_c25k">Nach Abschluss von „Einsteiger bis 5K“</string>
     <string name="program_prereq_after_b210k_or_c25k">Nach Abschluss von „Brücke zu 10K“ oder „Einsteiger bis 5K“</string>
     <string name="program_prereq_for_5k_runners">Für Läufer, die bereits 5 km schaffen</string>
+    <string name="program_prereq_for_60min_runners">Für alle, die 60 Minuten am Stück laufen können</string>
 
     <!-- Guide -->
     <string name="guide_title">Leitfaden</string>
@@ -400,6 +417,11 @@
     <string name="coaching_5ki_w4">Kombi-Training: längere Intervalle mit einem Schlusslauf. Das baut Renn-Ausdauer auf.</string>
     <string name="coaching_5ki_w6">Zwei 15-Minuten-Läufe — solide aerobe Arbeit, die sich direkt in ein schnelleres 5K übersetzt.</string>
     <string name="coaching_5ki_w8">Abschlusslauf: 30 Minuten im 5K-Tempo. Schau, wie weit du kommst — es sollte sich gut anfühlen.</string>
+    <string name="coaching_bhm_w1">Zwei lockere Läufe und ein langer Lauf pro Woche. Geh beim langen Lauf von Anfang an nach je 9 Minuten Laufen 1 Minute.</string>
+    <string name="coaching_bhm_w4">Eine leichtere Woche. Kürzere Läufe geben deinem Körper Zeit, die ersten drei Wochen zu verarbeiten.</string>
+    <string name="coaching_bhm_w6">Der lange Lauf geht über 90 Minuten. Nimm Wasser mit und lauf so locker, dass du dich unterhalten kannst.</string>
+    <string name="coaching_bhm_w10">Zwei Stunden auf den Beinen: der längste Lauf des Programms. Lauf langsam und nimm jede Gehpause mit.</string>
+    <string name="coaching_bhm_w12">Eine leichtere Woche zur Erholung. Jetzt hast du die Grundlage für deinen ersten Halbmarathon.</string>
 
     <!-- Backup export and import -->
     <string name="settings_backup">Sicherung</string>

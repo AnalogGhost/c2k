@@ -50,6 +50,14 @@ object CoachingTips {
         8 to R.string.coaching_5ki_w8
     )
 
+    private val bhm = mapOf(
+        1  to R.string.coaching_bhm_w1,
+        4  to R.string.coaching_bhm_w4,
+        6  to R.string.coaching_bhm_w6,
+        10 to R.string.coaching_bhm_w10,
+        12 to R.string.coaching_bhm_w12
+    )
+
     @StringRes
     fun tip(programId: String, week: Int): Int? = when (programId) {
         Programs.ID_C25K  -> c25k[week]
@@ -57,6 +65,7 @@ object CoachingTips {
         Programs.ID_B210K -> b210k[week]
         Programs.ID_OHR   -> ohr[week]
         Programs.ID_5KI   -> fiveKi[week]
+        Programs.ID_BHM   -> bhm[week]
         else -> null
     }
 }

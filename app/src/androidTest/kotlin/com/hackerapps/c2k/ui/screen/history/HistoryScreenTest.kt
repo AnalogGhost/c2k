@@ -115,6 +115,18 @@ class HistoryScreenTest {
     }
 
     @Test
+    fun a_custom_workout_is_listed_by_its_pattern_without_a_week_and_day() {
+        runBlocking {
+            val id = repo().startSession("CUSTOM_180_60_8_11", week = 1, day = 1)
+            repo().finishSession(id, durationSeconds = 600, distanceMeters = 1000f, completed = true)
+        }
+        setContent()
+        val name = string(R.string.custom_workout_name, "3:00", "1:00", 8)
+        composeRule.waitUntilAssertion { scrollTo(hasText(name)) }
+        composeRule.onNode(hasText(string(R.string.history_week_day, 1, 1), substring = true)).assertDoesNotExist()
+    }
+
+    @Test
     fun completed_session_appears_in_the_list() {
         runBlocking {
             val id = repo().startSession(PROGRAM_ID, week = 2, day = 3)

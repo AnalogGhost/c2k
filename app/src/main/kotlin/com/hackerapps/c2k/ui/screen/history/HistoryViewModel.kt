@@ -13,6 +13,7 @@ import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import com.hackerapps.c2k.C2KApp
 import com.hackerapps.c2k.data.db.entity.WorkoutSessionEntity
+import com.hackerapps.c2k.data.model.CustomWorkout
 import com.hackerapps.c2k.data.db.entity.RoutePointEntity
 import com.hackerapps.c2k.data.prefs.UserPreferences
 import com.hackerapps.c2k.engine.CalorieCalculator
@@ -115,7 +116,8 @@ class HistoryViewModel(app: Application) : AndroidViewModel(app) {
             val dateFormat = SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss'Z'", Locale.US).apply {
                 timeZone = TimeZone.getTimeZone("UTC")
             }
-            val name = "Starting Line W${session.week}D${session.day} ${dateFormat.format(Date(session.startedAt))}"
+            val workout = CustomWorkout.parse(session.programId)?.englishName ?: "W${session.week}D${session.day}"
+            val name = "Starting Line $workout ${dateFormat.format(Date(session.startedAt))}"
             val sb = StringBuilder()
             sb.appendLine("""<?xml version="1.0" encoding="UTF-8"?>""")
             sb.appendLine("""<gpx version="1.1" creator="Starting Line" xmlns="http://www.topografix.com/GPX/1/1">""")

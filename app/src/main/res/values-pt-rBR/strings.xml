@@ -11,6 +11,20 @@
     <!-- Home screen -->
     <string name="home_title">Starting Line</string>
     <string name="home_choose_program">Escolha um programa</string>
+    <string name="custom_workout_title">Treino personalizado</string>
+    <string name="custom_workout_desc">Monte seu próprio treino de corrida e caminhada: escolha o tempo de corrida, o de caminhada e o número de repetições.</string>
+    <string name="custom_workout_run">Correr</string>
+    <string name="custom_workout_walk">Caminhar</string>
+    <string name="custom_workout_walk_none">Nenhuma</string>
+    <string name="custom_workout_repeats">Repetições</string>
+    <string name="custom_workout_warmup">Aquecimento de 5 minutos caminhando</string>
+    <string name="custom_workout_cooldown">Desaquecimento de 5 minutos caminhando</string>
+    <string name="custom_workout_saved">Treinos salvos</string>
+    <string name="custom_workout_delete">Excluir treino</string>
+    <string name="custom_workout_less">%1$s: menos</string>
+    <string name="custom_workout_more">%1$s: mais</string>
+    <string name="custom_workout_name">Correr %1$s, caminhar %2$s × %3$d</string>
+    <string name="custom_workout_name_continuous">Correr %1$s</string>
     <string name="home_recent_workouts">Treinos recentes</string>
     <string name="home_workout_active">Treino em andamento — toque para voltar</string>
     <string name="home_continue_workout">Continuar: %1$s · Semana %2$d, Dia %3$d</string>
@@ -174,11 +188,14 @@
     <string name="program_ohr_desc">Progressão de 13 semanas de 30 a 60 minutos de corrida contínua.</string>
     <string name="program_5ki">Melhoria no 5K</string>
     <string name="program_5ki_desc">Programa de 8 semanas de velocidade e resistência para corredores que já conseguem completar 5 km.</string>
+    <string name="program_bhm">Ponte para a meia maratona</string>
+    <string name="program_bhm_desc">Ponte de 12 semanas de uma corrida de 60 minutos até um longão de 2 horas, a base para a primeira meia maratona.</string>
 
     <!-- Program prerequisites -->
     <string name="program_prereq_after_c25k">Após concluir o “De iniciante aos 5 km”</string>
     <string name="program_prereq_after_b210k_or_c25k">Após concluir a “Ponte para os 10K” ou o “De iniciante aos 5 km”</string>
     <string name="program_prereq_for_5k_runners">Para corredores que já conseguem completar 5 km</string>
+    <string name="program_prereq_for_60min_runners">Para quem já consegue correr 60 minutos</string>
 
     <!-- Guide -->
     <string name="guide_title">Guia</string>
@@ -413,6 +430,11 @@
     <string name="coaching_5ki_w4">Treino combinado: intervalos mais longos com uma corrida final. Isso constrói resistência de prova.</string>
     <string name="coaching_5ki_w6">Duas corridas de 15 minutos — um trabalho aeróbico sólido que vai se traduzir diretamente em um 5K mais rápido.</string>
     <string name="coaching_5ki_w8">Corrida de formatura: 30 minutos no esforço de 5K. Veja até onde você chega — deve ser uma boa sensação.</string>
+    <string name="coaching_bhm_w1">Duas corridas leves e um longão por semana. No longão, caminhe 1 minuto a cada 9 minutos de corrida, desde o início.</string>
+    <string name="coaching_bhm_w4">Uma semana mais leve. Corridas mais curtas dão tempo ao corpo para absorver as três primeiras semanas.</string>
+    <string name="coaching_bhm_w6">O longão passa de 90 minutos. Leve água e mantenha um ritmo leve o bastante para conversar.</string>
+    <string name="coaching_bhm_w10">Duas horas em movimento: a corrida mais longa do programa. Vá devagar e faça todas as pausas para caminhar.</string>
+    <string name="coaching_bhm_w12">Uma semana mais leve para recuperar. Agora você tem a base para a primeira meia maratona.</string>
 
     <!-- Backup export and import -->
     <string name="settings_backup">Backup</string>

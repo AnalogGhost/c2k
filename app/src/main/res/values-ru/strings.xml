@@ -11,6 +11,20 @@
     <!-- Home screen -->
     <string name="home_title">Starting Line</string>
     <string name="home_choose_program">Выберите программу</string>
+    <string name="custom_workout_title">Своя тренировка</string>
+    <string name="custom_workout_desc">Составьте свою тренировку из бега и ходьбы: время бега, время ходьбы и число повторов.</string>
+    <string name="custom_workout_run">Бег</string>
+    <string name="custom_workout_walk">Ходьба</string>
+    <string name="custom_workout_walk_none">Нет</string>
+    <string name="custom_workout_repeats">Повторы</string>
+    <string name="custom_workout_warmup">Разминка 5 минут шагом</string>
+    <string name="custom_workout_cooldown">Заминка 5 минут шагом</string>
+    <string name="custom_workout_saved">Сохранённые тренировки</string>
+    <string name="custom_workout_delete">Удалить тренировку</string>
+    <string name="custom_workout_less">%1$s: меньше</string>
+    <string name="custom_workout_more">%1$s: больше</string>
+    <string name="custom_workout_name">Бег %1$s, ходьба %2$s × %3$d</string>
+    <string name="custom_workout_name_continuous">Бег %1$s</string>
     <string name="home_recent_workouts">Недавние тренировки</string>
     <string name="home_workout_active">Идёт тренировка — нажмите для возврата</string>
     <string name="home_continue_workout">Продолжить: %1$s · Неделя %2$d, День %3$d</string>
@@ -181,11 +195,14 @@
     <string name="program_ohr_desc">Прогрессивный план на 13 недель с переходом от 30 к 60 минутам непрерывного бега.</string>
     <string name="program_5ki">Улучшенный бег на 5 км</string>
     <string name="program_5ki_desc">План на 8 недель по повышению скорости и выносливости для тех, кто уже может завершить план Бега на 5 км.</string>
+    <string name="program_bhm">Переход к полумарафону</string>
+    <string name="program_bhm_desc">Переходный план на 12 недель: от 60 минут бега до длительной пробежки на 2 часа — основа для первого полумарафона.</string>
 
     <!-- Program prerequisites -->
     <string name="program_prereq_after_c25k">После завершения Бега на 5 км</string>
     <string name="program_prereq_after_b210k_or_c25k">После завершения Бега на 10 км или Бега на 5 км</string>
     <string name="program_prereq_for_5k_runners">Для тех, кто уже может завершить план Бега на 5 км</string>
+    <string name="program_prereq_for_60min_runners">Для тех, кто может бежать 60 минут</string>
 
     <!-- Guide -->
     <string name="guide_title">Подсказки</string>
@@ -425,6 +442,11 @@
     <string name="coaching_5ki_w4">Комбинированная тренировка: более продолжительные интервалы с бегом на финише. Это улучшает выносливость при соревновательном беге.</string>
     <string name="coaching_5ki_w6">2 пятнадцатиминутных пробежки — достойная аэробная нагрузка, которая напрямую приведёт к более быстрому бегу на 5 км.</string>
     <string name="coaching_5ki_w8">Выпускной забег: 30 минут при усилиях как при беге на 5 км. Узнайте, насколько далеко вы пробежите — должно ощущаться здорово.</string>
+    <string name="coaching_bhm_w1">Две лёгкие пробежки и одна длительная в неделю. На длительной пробежке с самого начала идите шагом 1 минуту после каждых 9 минут бега.</string>
+    <string name="coaching_bhm_w4">Облегчённая неделя. Короткие пробежки дают телу время усвоить нагрузку первых трёх недель.</string>
+    <string name="coaching_bhm_w6">Длительная пробежка длится больше 90 минут. Возьмите с собой воду и держите темп, при котором можно разговаривать.</string>
+    <string name="coaching_bhm_w10">Два часа на ногах — самая длинная пробежка программы. Бегите медленно и не пропускайте ни одной паузы на шаг.</string>
+    <string name="coaching_bhm_w12">Облегчённая неделя для восстановления. Теперь у вас есть база для первого полумарафона.</string>
 
     <!-- Backup export and import -->
     <string name="settings_backup">Резервная копия</string>

@@ -11,6 +11,20 @@
     <!-- Home screen -->
     <string name="home_title">Starting Line</string>
     <string name="home_choose_program">Choisir un programme</string>
+    <string name="custom_workout_title">Séance personnalisée</string>
+    <string name="custom_workout_desc">Créez votre propre séance course/marche : durée de course, durée de marche et nombre de répétitions.</string>
+    <string name="custom_workout_run">Courir</string>
+    <string name="custom_workout_walk">Marcher</string>
+    <string name="custom_workout_walk_none">Aucune</string>
+    <string name="custom_workout_repeats">Répétitions</string>
+    <string name="custom_workout_warmup">Échauffement de 5 minutes en marchant</string>
+    <string name="custom_workout_cooldown">Retour au calme de 5 minutes en marchant</string>
+    <string name="custom_workout_saved">Séances enregistrées</string>
+    <string name="custom_workout_delete">Supprimer la séance</string>
+    <string name="custom_workout_less">%1$s : moins</string>
+    <string name="custom_workout_more">%1$s : plus</string>
+    <string name="custom_workout_name">Courir %1$s, marcher %2$s × %3$d</string>
+    <string name="custom_workout_name_continuous">Courir %1$s</string>
     <string name="home_recent_workouts">Séances récentes</string>
     <string name="home_workout_active">Séance en cours — touchez pour y retourner</string>
     <string name="home_continue_workout">Continuer : %1$s · Semaine %2$d, Jour %3$d</string>
@@ -174,11 +188,14 @@
     <string name="program_ohr_desc">Progression de 13 semaines de 30 à 60 minutes de course continue.</string>
     <string name="program_5ki">Amélioration 5K</string>
     <string name="program_5ki_desc">Programme de vitesse et d\'endurance de 8 semaines pour les coureurs capables de finir un 5 km.</string>
+    <string name="program_bhm">Pont vers le semi-marathon</string>
+    <string name="program_bhm_desc">Transition de 12 semaines d\'une course de 60 minutes à une sortie longue de 2 heures, la base d\'un premier semi-marathon.</string>
 
     <!-- Program prerequisites -->
     <string name="program_prereq_after_c25k">Après avoir terminé « Débutant jusqu\'au 5 km »</string>
     <string name="program_prereq_after_b210k_or_c25k">Après avoir terminé « Pont vers 10K » ou « Débutant jusqu\'au 5 km »</string>
     <string name="program_prereq_for_5k_runners">Pour les coureurs capables de finir un 5 km</string>
+    <string name="program_prereq_for_60min_runners">Pour ceux qui peuvent courir 60 minutes</string>
 
     <!-- Guide -->
     <string name="guide_title">Guide</string>
@@ -413,6 +430,11 @@
     <string name="coaching_5ki_w4">Séance combinée : des intervalles plus longs avec une course finale. Cela renforce l\'endurance de course.</string>
     <string name="coaching_5ki_w6">Deux courses de 15 minutes — un solide travail aérobie qui se traduira directement par un 5 km plus rapide.</string>
     <string name="coaching_5ki_w8">Course de remise des diplômes : 30 minutes à l\'effort d\'un 5 km. Voyez jusqu\'où vous allez — ça devrait bien se passer.</string>
+    <string name="coaching_bhm_w1">Deux courses faciles et une sortie longue par semaine. Pendant la sortie longue, marchez 1 minute toutes les 9 minutes de course, dès le début.</string>
+    <string name="coaching_bhm_w4">Une semaine plus légère. Des courses plus courtes laissent à votre corps le temps d\'assimiler les trois premières semaines.</string>
+    <string name="coaching_bhm_w6">La sortie longue dépasse 90 minutes. Emportez de l\'eau et gardez une allure qui vous permet de parler.</string>
+    <string name="coaching_bhm_w10">Deux heures sur vos jambes : la course la plus longue du programme. Allez doucement et prenez chaque pause marchée.</string>
+    <string name="coaching_bhm_w12">Une semaine plus légère pour récupérer. Vous avez maintenant la base pour un premier semi-marathon.</string>
 
     <!-- Backup export and import -->
     <string name="settings_backup">Sauvegarde</string>

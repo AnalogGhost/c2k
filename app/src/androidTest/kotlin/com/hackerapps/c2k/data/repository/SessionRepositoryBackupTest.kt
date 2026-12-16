@@ -118,6 +118,14 @@ class SessionRepositoryBackupTest {
     }
 
     @Test
+    fun custom_workouts_survive_export_and_import() = runTest {
+        source.addSession(startedAt = 1_000_000L, programId = "CUSTOM_180_60_8_11")
+        source.addSession(startedAt = 2_000_000L, programId = "CUSTOM_not_valid")
+        assertEquals(1, transfer())
+        assertEquals(listOf("CUSTOM_180_60_8_11"), target.sessionDao().getAll().map { it.programId })
+    }
+
+    @Test
     fun a_file_that_is_not_a_backup_is_rejected() {
         assertThrows(Backup.InvalidBackupException::class.java) { Backup.decode("not json") }
         assertThrows(Backup.InvalidBackupException::class.java) { Backup.decode("""{"sessions": []}""") }

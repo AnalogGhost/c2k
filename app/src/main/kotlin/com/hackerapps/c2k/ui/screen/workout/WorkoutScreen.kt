@@ -71,7 +71,9 @@ import com.hackerapps.c2k.service.WorkoutService
 import com.hackerapps.c2k.ui.component.RequestActivityRecognitionPermission
 import com.hackerapps.c2k.ui.component.RequestLocationPermission
 import com.hackerapps.c2k.ui.component.RequestNotificationPermission
+import com.hackerapps.c2k.ui.programName
 import com.hackerapps.c2k.ui.programNameRes
+import com.hackerapps.c2k.data.model.CustomWorkout
 import androidx.compose.material3.OutlinedCard
 import androidx.compose.ui.res.pluralStringResource
 import com.hackerapps.c2k.data.model.ProgramSummary
@@ -129,8 +131,7 @@ fun WorkoutScreen(
     var showStopDialog by remember { mutableStateOf(false) }
     var showShareCard by remember { mutableStateOf(false) }
 
-    val nameResId = remember(programId) { programNameRes(programId) }
-    val programName = nameResId?.let { stringResource(it) } ?: programId
+    val programName = programName(programId)
 
     val completed = workoutState as? WorkoutState.Completed
     if (showShareCard && completed != null) {
@@ -224,7 +225,10 @@ fun WorkoutScreen(
     Scaffold(
         topBar = {
             TopAppBar(title = {
-                Text(stringResource(R.string.workout_title, programName, stringResource(R.string.history_week_day, week, day)))
+                Text(
+                    if (CustomWorkout.isCustom(programId)) programName
+                    else stringResource(R.string.workout_title, programName, stringResource(R.string.history_week_day, week, day))
+                )
             })
         }
     ) { padding ->

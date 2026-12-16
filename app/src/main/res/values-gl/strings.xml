@@ -11,6 +11,20 @@
     <!-- Home screen -->
     <string name="home_title">Starting Line</string>
     <string name="home_choose_program">Elixe un programa</string>
+    <string name="custom_workout_title">Adestramento personalizado</string>
+    <string name="custom_workout_desc">Crea o teu propio adestramento de correr e camiñar: escolle o tempo de carreira, o de camiñada e o número de repeticións.</string>
+    <string name="custom_workout_run">Correr</string>
+    <string name="custom_workout_walk">Camiñar</string>
+    <string name="custom_workout_walk_none">Ningunha</string>
+    <string name="custom_workout_repeats">Repeticións</string>
+    <string name="custom_workout_warmup">Quecemento de 5 minutos camiñando</string>
+    <string name="custom_workout_cooldown">Volta á calma de 5 minutos camiñando</string>
+    <string name="custom_workout_saved">Adestramentos gardados</string>
+    <string name="custom_workout_delete">Eliminar adestramento</string>
+    <string name="custom_workout_less">%1$s: menos</string>
+    <string name="custom_workout_more">%1$s: máis</string>
+    <string name="custom_workout_name">Correr %1$s, camiñar %2$s × %3$d</string>
+    <string name="custom_workout_name_continuous">Correr %1$s</string>
     <string name="home_recent_workouts">Adestramentos recentes</string>
     <string name="home_workout_active">Realizando un adestramento — toca para volver</string>
     <string name="home_continue_workout">Continuar: %1$s · Semana %2$d, Día %3$d</string>
@@ -169,11 +183,14 @@
     <string name="program_ohr_desc">progresión de 13 semanas desde 30 a 60 minutos de carreira continua.</string>
     <string name="program_5ki">Mellora o 5K</string>
     <string name="program_5ki_desc">programa de 8 semanas para gañar velocidade e potencia en persoas que xa completaron 5K.</string>
+    <string name="program_bhm">Cambiar á media maratón</string>
+    <string name="program_bhm_desc">transición de 12 semanas desde 60 minutos de carreira ata unha saída longa de 2 horas, a base para a túa primeira media maratón.</string>
 
     <!-- Program prerequisites -->
     <string name="program_prereq_after_c25k">Despois de completar «De principiante ao 5K»</string>
     <string name="program_prereq_after_b210k_or_c25k">Despois de completar «Cambiar ao 10K» ou «De principiante ao 5K»</string>
     <string name="program_prereq_for_5k_runners">Para corredoras que xa completaron 5K</string>
+    <string name="program_prereq_for_60min_runners">Para quen pode correr 60 minutos</string>
 
     <!-- Guide -->
     <string name="guide_title">Dúbidas/PMF</string>
@@ -403,6 +420,11 @@
     <string name="coaching_5ki_w4">Adestramento combinados: intervalos longos cunha carreira ao final. A forza necesaria para a carreira.</string>
     <string name="coaching_5ki_w6">Dous segmentos de 15 minutos — traballo aeróbico sólido que se traduce directamente nun 5K máis rápido.</string>
     <string name="coaching_5ki_w8">Carreira de graduación: 30 minutos a ritmo de 5K. Mira que lonxe chegaches — congratúlate!.</string>
+    <string name="coaching_bhm_w1">Dúas carreiras suaves e unha saída longa cada semana. Na saída longa, camiña 1 minuto cada 9 minutos de carreira, desde o comezo.</string>
+    <string name="coaching_bhm_w4">Unha semana máis suave. As carreiras máis curtas dan tempo ao teu corpo para asimilar as tres primeiras semanas.</string>
+    <string name="coaching_bhm_w6">A saída longa supera os 90 minutos. Leva auga e mantén un ritmo que che permita falar.</string>
+    <string name="coaching_bhm_w10">Dúas horas en movemento: a carreira máis longa do programa. Vai amodo e fai todas as pausas para camiñar.</string>
+    <string name="coaching_bhm_w12">Unha semana máis suave para recuperarte. Xa tes a base para a túa primeira media maratón.</string>
 
     <!-- Backup export and import -->
     <string name="settings_backup">Copia de seguranza</string>

@@ -48,14 +48,21 @@ class ProgramSummaryTest {
     }
 
     @Test
-    fun `every program but One Hour Runner suggests another`() {
+    fun `every program but Bridge to Half Marathon suggests another`() {
         val ids = Programs.all().map { it.programId }
         for (id in ids) {
             val next = Programs.nextPrograms(after = id)
             assertFalse(id, id in next)
-            assertEquals(id, id == Programs.ID_OHR, next.isEmpty())
+            assertEquals(id, id == Programs.ID_BHM, next.isEmpty())
             assertTrue(id, ids.containsAll(next))
         }
+    }
+
+    @Test
+    fun `One Hour Runner and the 10K programs lead to Bridge to Half Marathon`() {
+        assertEquals(listOf(Programs.ID_BHM), Programs.nextPrograms(after = Programs.ID_OHR))
+        assertTrue(Programs.ID_BHM in Programs.nextPrograms(after = Programs.ID_B210K))
+        assertTrue(Programs.ID_BHM in Programs.nextPrograms(after = Programs.ID_C210K))
     }
 
     @Test

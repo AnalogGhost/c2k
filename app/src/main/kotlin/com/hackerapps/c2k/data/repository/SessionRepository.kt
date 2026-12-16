@@ -156,14 +156,13 @@ open class SessionRepository(private val db: AppDatabase) {
      * Adds a backup's workouts to the history, all or none. Merges rather than replaces: a workout
      * already here (same program and start time) is skipped, so importing the same file twice, or
      * into a phone that's already been used, does no harm. Workouts from a program this version
-     * doesn't have are skipped too. Returns how many workouts were added.
+     * doesn't have are skipped too (custom workouts are kept). Returns how many workouts were added.
      */
     suspend fun importBackup(backup: Backup): Int = db.withTransaction {
         val existing = db.sessionDao().getAll().map { it.programId to it.startedAt }.toMutableSet()
-        val knownPrograms = Programs.all().map { it.programId }.toSet()
         var added = 0
         for (session in backup.sessions) {
-            if (session.programId !in knownPrograms || session.week < 1 || session.day < 1) continue
+            if (!Programs.isKnown(session.programId) || session.week < 1 || session.day < 1) continue
             if (!existing.add(session.programId to session.startedAt)) continue
             val id = db.sessionDao().insert(
                 WorkoutSessionEntity(

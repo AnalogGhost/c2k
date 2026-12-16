@@ -75,7 +75,8 @@ class HomeScreenTest {
         onOpenHistory: () -> Unit = {},
         onOpenSettings: () -> Unit = {},
         onOpenGuide: () -> Unit = {},
-        onOpenContributors: () -> Unit = {}
+        onOpenContributors: () -> Unit = {},
+        onOpenCustomWorkout: () -> Unit = {}
     ) {
         composeRule.setContent {
             val app = ApplicationProvider.getApplicationContext<Application>()
@@ -86,6 +87,7 @@ class HomeScreenTest {
                 onOpenSettings = onOpenSettings,
                 onOpenGuide = onOpenGuide,
                 onOpenContributors = onOpenContributors,
+                onOpenCustomWorkout = onOpenCustomWorkout,
                 vm = HomeViewModel(app)
             )
         }
@@ -134,6 +136,31 @@ class HomeScreenTest {
                 .performScrollToNode(hasText(string(R.string.home_recent_workouts)))
         }
         composeRule.onNodeWithText(string(R.string.home_recent_workouts)).assertExists()
+    }
+
+    @Test
+    fun the_custom_workout_card_opens_the_builder() {
+        var opened = false
+        setContent(onOpenCustomWorkout = { opened = true })
+        composeRule.onNodeWithTag("home_screen_list")
+            .performScrollToNode(hasText(string(R.string.custom_workout_desc)))
+        composeRule.onNodeWithTag("home_custom_workout").performSemanticsAction(SemanticsActions.OnClick)
+        composeRule.runOnIdle { assertEquals(true, opened) }
+    }
+
+    @Test
+    fun a_recent_custom_workout_shows_its_pattern_without_a_week_and_day() {
+        runBlocking {
+            val id = repo().startSession("CUSTOM_180_60_8_11", week = 1, day = 1)
+            repo().finishSession(id, durationSeconds = 600, distanceMeters = 1000f, completed = true)
+        }
+        setContent()
+        val name = string(R.string.custom_workout_name, "3:00", "1:00", 8)
+        composeRule.waitUntilAssertion {
+            composeRule.onNodeWithTag("home_screen_list").performScrollToNode(hasText(name))
+        }
+        composeRule.onNodeWithText(name).assertExists()
+        composeRule.onNodeWithText(string(R.string.history_week_day, 1, 1), substring = true).assertDoesNotExist()
     }
 
     @Test

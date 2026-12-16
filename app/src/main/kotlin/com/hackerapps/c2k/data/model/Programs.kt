@@ -8,6 +8,7 @@ object Programs {
     const val ID_B210K  = "B210K"
     const val ID_OHR    = "OHR"
     const val ID_5KI    = "5KI"
+    const val ID_BHM    = "BHM"
 
     val PreC25K:       WorkoutPlan by lazy { buildPreC25K() }
     val C25K:          WorkoutPlan by lazy { buildC25K() }
@@ -15,6 +16,7 @@ object Programs {
     val B210K:         WorkoutPlan by lazy { buildB210K() }
     val OneHourRunner: WorkoutPlan by lazy { buildOneHourRunner() }
     val FiveKImprover: WorkoutPlan by lazy { buildFiveKImprover() }
+    val BridgeToHalf:  WorkoutPlan by lazy { buildBridgeToHalf() }
 
     fun byId(id: String): WorkoutPlan = when (id) {
         ID_PRE_C25K -> PreC25K
@@ -23,19 +25,30 @@ object Programs {
         ID_B210K -> B210K
         ID_OHR   -> OneHourRunner
         ID_5KI   -> FiveKImprover
-        else     -> error("Unknown program: $id")
+        ID_BHM   -> BridgeToHalf
+        else     -> CustomWorkout.parse(id)?.toPlan() ?: error("Unknown program: $id")
     }
+
+    /**
+     * Whether starting [id] makes it the home screen's "Continue" program. A custom workout
+     * doesn't, so the card stays on the runner's program.
+     */
+    fun isContinuable(id: String): Boolean = !CustomWorkout.isCustom(id)
+
+    /** Whether this version can run [id]: a built-in program or a valid custom workout. */
+    fun isKnown(id: String): Boolean = all().any { it.programId == id } || CustomWorkout.parse(id) != null
 
     /** The programs to suggest once the program [after] is finished, the closest fit first. */
     fun nextPrograms(after: String): List<String> = when (after) {
         ID_PRE_C25K -> listOf(ID_C25K)
         ID_C25K -> listOf(ID_B210K, ID_5KI)
-        ID_B210K, ID_C210K -> listOf(ID_OHR, ID_5KI)
+        ID_B210K, ID_C210K -> listOf(ID_OHR, ID_BHM, ID_5KI)
+        ID_OHR -> listOf(ID_BHM)
         ID_5KI -> listOf(ID_B210K)
         else -> emptyList()
     }
 
-    fun all(): List<WorkoutPlan> = listOf(PreC25K, C25K, C210K, B210K, OneHourRunner, FiveKImprover)
+    fun all(): List<WorkoutPlan> = listOf(PreC25K, C25K, C210K, B210K, OneHourRunner, FiveKImprover, BridgeToHalf)
 
     // ── helpers ──────────────────────────────────────────────────────────────
 
@@ -280,5 +293,51 @@ object Programs {
         return WorkoutPlan(ID_5KI, "5K Improver",
             "8-week speed and stamina program for runners who can already complete 5K.", weeks,
             prerequisite = "For runners who can already complete 5K")
+    }
+
+    // ── Bridge to Half Marathon ──────────────────────────────────────────────
+    // 12 weeks for runners who can already run for 60 minutes (issue #55). Two shorter
+    // continuous runs and one long run a week. The long run has a 1-minute walk after every
+    // 9 minutes of running and builds to 2 hours in week 10, then tapers over weeks 11-12 so
+    // a runner could race at the end. Weeks 4 and 8 are lighter. No long run is more than 10%
+    // longer than the longest of the previous 30 days: single-run spikes beyond that went with
+    // more overuse injuries in Frandsen et al., BJSM 2025. Time-based like every other program,
+    // so it promises time on feet, not a race distance.
+
+    /** A long run of [minutes] in total: run 9 / walk 1 blocks, ending on a 5–14 minute run. */
+    private fun longRun(minutes: Int): List<Interval> = buildList {
+        add(warmup())
+        val blocks = (minutes - 5) / 10
+        repeat(blocks) { add(run(540)); add(walk(60)) }
+        add(run((minutes - blocks * 10) * 60))
+        add(cooldown())
+    }
+
+    private fun shortRun(minutes: Int): List<Interval> =
+        listOf(warmup(), run(minutes * 60), cooldown())
+
+    private fun buildBridgeToHalf(): WorkoutPlan {
+        // (day 1, day 2, long run) in minutes, excluding warm-up and cool-down.
+        val schedule = listOf(
+            Triple(30, 30, 65),
+            Triple(30, 35, 70),
+            Triple(35, 35, 77),
+            Triple(30, 30, 60),    // lighter
+            Triple(35, 40, 84),
+            Triple(40, 40, 92),
+            Triple(40, 40, 100),
+            Triple(30, 30, 75),    // lighter
+            Triple(40, 45, 110),
+            Triple(40, 40, 120),   // longest
+            Triple(30, 35, 75),    // taper
+            Triple(30, 30, 60)     // taper
+        )
+        val weeks = schedule.mapIndexed { i, (d1, d2, long) ->
+            val week = i + 1
+            listOf(day(week, 1, shortRun(d1)), day(week, 2, shortRun(d2)), day(week, 3, longRun(long)))
+        }
+        return WorkoutPlan(ID_BHM, "Bridge to Half Marathon",
+            "12-week bridge from a 60-minute run to a 2-hour long run, the base for a first half marathon.", weeks,
+            prerequisite = "For runners who can run for 60 minutes")
     }
 }

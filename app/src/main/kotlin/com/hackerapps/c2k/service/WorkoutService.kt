@@ -350,7 +350,9 @@ class WorkoutService : Service() {
             val cueStyle          = prefs.cueStyle.first()
             val skipWarmup        = prefs.skipWarmup.first()
             val skipCooldown      = prefs.skipCooldown.first()
-            val effectiveWorkoutDay = workoutDay.skipping(warmup = skipWarmup, cooldown = skipCooldown)
+            val effectiveWorkoutDay =
+                if (testWorkoutDayOverride != null) workoutDay.skipping(warmup = skipWarmup, cooldown = skipCooldown)
+                else Programs.byId(programId).workoutDay(week, day, skipWarmup, skipCooldown)
 
             val hasLocationPermission = ContextCompat.checkSelfPermission(
                 this@WorkoutService, android.Manifest.permission.ACCESS_FINE_LOCATION

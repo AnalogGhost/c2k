@@ -51,6 +51,7 @@ import com.hackerapps.c2k.data.model.WorkoutPlan
 import com.hackerapps.c2k.engine.ProgressionSuggestion
 import com.hackerapps.c2k.service.WorkoutService
 import com.hackerapps.c2k.ui.programDescRes
+import com.hackerapps.c2k.ui.programDayLabel
 import com.hackerapps.c2k.ui.programNameRes
 import com.hackerapps.c2k.ui.programPrereqRes
 import com.hackerapps.c2k.ui.screen.program.WorkoutPreviewSheet
@@ -71,6 +72,7 @@ fun HomeScreen(
     onOpenSettings: () -> Unit,
     onOpenGuide: () -> Unit,
     onOpenContributors: () -> Unit,
+    onOpenCustomWorkout: () -> Unit = {},
     vm: HomeViewModel = viewModel()
 ) {
     val state by vm.uiState.collectAsStateWithLifecycle()
@@ -185,6 +187,10 @@ fun HomeScreen(
                 ProgramCard(plan = plan, onClick = { onSelectProgram(plan.programId) })
             }
 
+            item {
+                CustomWorkoutCard(onClick = onOpenCustomWorkout)
+            }
+
             if (state.recentSessions.isNotEmpty()) {
                 item {
                     Spacer(Modifier.height(8.dp))
@@ -248,6 +254,29 @@ private fun ProgramCard(plan: WorkoutPlan, onClick: () -> Unit) {
                     color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.7f)
                 )
             }
+        }
+    }
+}
+
+@Composable
+private fun CustomWorkoutCard(onClick: () -> Unit) {
+    Card(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clickable(onClick = onClick)
+            .testTag("home_custom_workout")
+    ) {
+        Column(Modifier.padding(16.dp)) {
+            Text(
+                stringResource(R.string.custom_workout_title),
+                style = MaterialTheme.typography.headlineMedium
+            )
+            Spacer(Modifier.height(4.dp))
+            Text(
+                stringResource(R.string.custom_workout_desc),
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.7f)
+            )
         }
     }
 }
@@ -365,8 +394,7 @@ private fun ProgressionSuggestionCard(
 
 @Composable
 private fun RecentSessionRow(session: WorkoutSessionEntity) {
-    val nameRes = programNameRes(session.programId)
-    val displayName = nameRes?.let { stringResource(it) } ?: session.programId
+    val label = programDayLabel(session.programId, session.week, session.day, nameFirst = false)
     val date = SimpleDateFormat("EEE d MMM", Locale.getDefault())
         .format(Date(session.startedAt))
     Row(
@@ -379,7 +407,7 @@ private fun RecentSessionRow(session: WorkoutSessionEntity) {
         // between them (SpaceBetween alone collapses to zero gap once the two texts' combined
         // natural width exceeds the row).
         Text(
-            "${stringResource(R.string.history_week_day, session.week, session.day)}  •  $displayName",
+            label,
             modifier = Modifier.weight(1f),
             maxLines = 1,
             overflow = TextOverflow.Ellipsis

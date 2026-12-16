@@ -31,6 +31,17 @@ data class WorkoutPlan(
     val totalWeeks: Int get() = weeks.size
 
     /**
+     * The day as it will actually be run, with the skip warm-up/cool-down settings applied. A
+     * custom workout's own warm-up and cool-down switches already say what the runner wants, so
+     * the settings leave it alone.
+     */
+    fun workoutDay(week: Int, day: Int, skipWarmup: Boolean, skipCooldown: Boolean): WorkoutDay {
+        val workoutDay = weeks[week - 1][day - 1]
+        return if (CustomWorkout.isCustom(programId)) workoutDay
+        else workoutDay.skipping(warmup = skipWarmup, cooldown = skipCooldown)
+    }
+
+    /**
      * The (week, day) to suggest next: the first uncompleted day *after* the latest completed
      * one, in plan order. Scanning for the earliest gap instead would point users who
      * deliberately skip ahead (e.g. start at week 3 because weeks 1-2 are too easy) back at

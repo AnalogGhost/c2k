@@ -57,7 +57,8 @@ import com.hackerapps.c2k.engine.CalorieCalculator
 import com.hackerapps.c2k.engine.MonthlySummary
 import com.hackerapps.c2k.engine.PeriodTotals
 import com.hackerapps.c2k.engine.WeeklySummary
-import com.hackerapps.c2k.ui.programNameRes
+import com.hackerapps.c2k.ui.programDayLabel
+import com.hackerapps.c2k.data.model.CustomWorkout
 import com.hackerapps.c2k.ui.theme.GreenText
 import com.hackerapps.c2k.ui.theme.RunOrangeText
 import com.hackerapps.c2k.ui.theme.RunOrange
@@ -430,8 +431,7 @@ private fun SessionCard(
     onExportGpx: () -> Unit,
     onShare: () -> Unit
 ) {
-    val nameRes = programNameRes(session.programId)
-    val displayName = nameRes?.let { stringResource(it) } ?: session.programId
+    val label = programDayLabel(session.programId, session.week, session.day)
     val date = SimpleDateFormat("EEE d MMM yyyy  HH:mm", Locale.getDefault())
         .format(Date(session.startedAt))
     Card(modifier = Modifier.fillMaxWidth()) {
@@ -452,7 +452,7 @@ private fun SessionCard(
                     // icon, so a wrapped second line renders back under the icon instead of
                     // staying indented under the first line.
                     Text(
-                        "$displayName  •  ${stringResource(R.string.history_week_day, session.week, session.day)}",
+                        label,
                         style = MaterialTheme.typography.titleMedium,
                         modifier = Modifier.weight(1f)
                     )
@@ -499,11 +499,13 @@ private fun SessionCard(
     }
 }
 
-private fun buildCsv(sessions: List<WorkoutSessionEntity>): String {
+internal fun buildCsv(sessions: List<WorkoutSessionEntity>): String {
     val header = "Program,Week,Day,Date,Duration,Distance_m,Completed"
     val dateFormat = SimpleDateFormat("yyyy-MM-dd HH:mm", Locale.getDefault())
     val rows = sessions.map { s ->
-        val name = Programs.all().find { it.programId == s.programId }?.displayName ?: s.programId
+        val name = Programs.all().find { it.programId == s.programId }?.displayName
+            ?: CustomWorkout.parse(s.programId)?.englishName?.let { "\"$it\"" }
+            ?: s.programId
         val date = dateFormat.format(Date(s.startedAt))
         "$name,${s.week},${s.day},$date,${formatDuration(s.durationSeconds)},${s.distanceMeters.toInt()},${s.completed}"
     }

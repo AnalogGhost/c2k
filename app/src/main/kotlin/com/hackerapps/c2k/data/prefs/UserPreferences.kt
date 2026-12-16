@@ -1,6 +1,7 @@
 package com.hackerapps.c2k.data.prefs
 
 import android.content.Context
+import com.hackerapps.c2k.data.model.CustomWorkout
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.booleanPreferencesKey
@@ -41,6 +42,8 @@ class UserPreferences(private val context: Context) {
         val COUNTDOWN_WARNINGS = booleanPreferencesKey("countdown_warnings")
         val KEEP_SCREEN_ON     = booleanPreferencesKey("keep_screen_on")
         val LAST_PROGRAM_ID          = stringPreferencesKey("last_program_id")
+        // The runner's saved custom workouts, as comma-separated CustomWorkout ids, newest first.
+        val CUSTOM_WORKOUTS          = stringPreferencesKey("custom_workouts")
         val BATTERY_PROMPT_DISMISSED = booleanPreferencesKey("battery_prompt_dismissed")
         // Set once week 3 has been celebrated, so the share/rate card never comes round again.
         val WEEK_THREE_CELEBRATED    = booleanPreferencesKey("week3_celebrated")
@@ -97,6 +100,20 @@ class UserPreferences(private val context: Context) {
 
     val lastProgramId: Flow<String?> = data
         .map { it[LAST_PROGRAM_ID] }
+
+    val customWorkouts: Flow<List<CustomWorkout>> = data
+        .map { decodeCustomWorkouts(it[CUSTOM_WORKOUTS]) }
+
+    /** Saves [workout] to the top of the list, moving it up if it's already there. */
+    suspend fun saveCustomWorkout(workout: CustomWorkout) =
+        context.dataStore.edit {
+            it[CUSTOM_WORKOUTS] = encodeCustomWorkouts(withSaved(decodeCustomWorkouts(it[CUSTOM_WORKOUTS]), workout))
+        }
+
+    suspend fun deleteCustomWorkout(workout: CustomWorkout) =
+        context.dataStore.edit {
+            it[CUSTOM_WORKOUTS] = encodeCustomWorkouts(decodeCustomWorkouts(it[CUSTOM_WORKOUTS]) - workout)
+        }
 
     val batteryPromptDismissed: Flow<Boolean> = data
         .map { it[BATTERY_PROMPT_DISMISSED] ?: false }
@@ -299,3 +316,14 @@ enum class VibrationStrength {
             entries.firstOrNull { it.name == value } ?: MEDIUM
     }
 }
+
+internal const val MAX_CUSTOM_WORKOUTS = 20
+
+/** [workout] at the top of [saved], moved up if it's already there, keeping the newest [MAX_CUSTOM_WORKOUTS]. */
+internal fun withSaved(saved: List<CustomWorkout>, workout: CustomWorkout): List<CustomWorkout> =
+    (listOf(workout) + saved.filter { it != workout }).take(MAX_CUSTOM_WORKOUTS)
+
+internal fun encodeCustomWorkouts(list: List<CustomWorkout>): String = list.joinToString(",") { it.id }
+
+internal fun decodeCustomWorkouts(stored: String?): List<CustomWorkout> =
+    stored.orEmpty().split(',').mapNotNull { CustomWorkout.parse(it) }.distinct()

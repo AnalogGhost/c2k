@@ -1,5 +1,6 @@
 package com.hackerapps.c2k.engine
 
+import com.hackerapps.c2k.data.model.CustomWorkout
 import com.hackerapps.c2k.data.model.WorkoutPlan
 
 /** What the completed-workout screen celebrates, if anything. */
@@ -25,6 +26,8 @@ object CelebrationTrigger {
         weekThreeCelebrated: Boolean
     ): Celebration? {
         if (state !is WorkoutState.Completed || state.skippedRun) return null
+        // A custom workout is a one-day plan; finishing it isn't finishing a program.
+        if (CustomWorkout.isCustom(plan.programId)) return null
         if (week == plan.totalWeeks && day == plan.weeks.last().last().day) return Celebration.PROGRAM_FINISHED
         if (!weekThreeCelebrated && plan.weeks.size >= 3 && week == 3 && day == plan.weeks[2].last().day) {
             return Celebration.WEEK_THREE

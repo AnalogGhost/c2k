@@ -2,6 +2,7 @@ package com.hackerapps.c2k.ui.share
 
 import com.hackerapps.c2k.data.db.entity.RoutePointEntity
 import com.hackerapps.c2k.data.db.entity.WorkoutSessionEntity
+import com.hackerapps.c2k.data.model.CustomWorkout
 import com.hackerapps.c2k.data.model.Programs
 import kotlin.math.cos
 import kotlin.math.max
@@ -29,7 +30,7 @@ data class ShareCardStats(
             val lastDay = session.week == plan.totalWeeks && session.day == plan.weeks.last().last().day
             return ShareCardStats(
                 programId = session.programId, week = session.week, day = session.day,
-                finishedProgram = session.completed && lastDay,
+                finishedProgram = session.completed && lastDay && !CustomWorkout.isCustom(session.programId),
                 durationSeconds = session.durationSeconds, distanceMeters = session.distanceMeters,
                 startedAt = session.startedAt
             )

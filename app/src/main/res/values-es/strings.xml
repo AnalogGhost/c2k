@@ -11,6 +11,20 @@
     <!-- Home screen -->
     <string name="home_title">Starting Line</string>
     <string name="home_choose_program">Elige un programa</string>
+    <string name="custom_workout_title">Entrenamiento personalizado</string>
+    <string name="custom_workout_desc">Crea tu propio entrenamiento de correr y caminar: elige el tiempo de carrera, el de caminata y el número de repeticiones.</string>
+    <string name="custom_workout_run">Correr</string>
+    <string name="custom_workout_walk">Caminar</string>
+    <string name="custom_workout_walk_none">Nada</string>
+    <string name="custom_workout_repeats">Repeticiones</string>
+    <string name="custom_workout_warmup">Calentamiento de 5 minutos caminando</string>
+    <string name="custom_workout_cooldown">Vuelta a la calma de 5 minutos caminando</string>
+    <string name="custom_workout_saved">Entrenamientos guardados</string>
+    <string name="custom_workout_delete">Eliminar entrenamiento</string>
+    <string name="custom_workout_less">%1$s: menos</string>
+    <string name="custom_workout_more">%1$s: más</string>
+    <string name="custom_workout_name">Correr %1$s, caminar %2$s × %3$d</string>
+    <string name="custom_workout_name_continuous">Correr %1$s</string>
     <string name="home_recent_workouts">Entrenamientos recientes</string>
     <string name="home_workout_active">Entrenamiento en marcha — toca para volver</string>
     <string name="home_continue_workout">Continuar: %1$s · Semana %2$d, Día %3$d</string>
@@ -173,11 +187,14 @@
     <string name="program_ohr_desc">13 semanas para progresar de 30 a 60 minutos de carrera continua.</string>
     <string name="program_5ki">Mejorar el 5K</string>
     <string name="program_5ki_desc">programa de 8 semanas de velocidad y energía para quienes han completado un 5K.</string>
+    <string name="program_bhm">Cambiar a media maratón</string>
+    <string name="program_bhm_desc">transición de 12 semanas desde 60 minutos de carrera hasta una tirada larga de 2 horas, la base para tu primera media maratón.</string>
 
     <!-- Program prerequisites -->
     <string name="program_prereq_after_c25k">Después de completar «De principiante a 5K»</string>
     <string name="program_prereq_after_b210k_or_c25k">Después de completar «Cambiar a 10K» o «De principiante a 5K»</string>
     <string name="program_prereq_for_5k_runners">Para quienes ya han completado un 5K</string>
+    <string name="program_prereq_for_60min_runners">Para quienes pueden correr 60 minutos</string>
 
     <!-- Guide -->
     <string name="guide_title">Guía</string>
@@ -412,6 +429,11 @@
     <string name="coaching_5ki_w4">Entrenamiento combiando: los intervalos largos con una carrera final. Aumenta la vitalidad.</string>
     <string name="coaching_5ki_w6">Dos carreras de 15 minutos — un trabajo aeróbico sólido que se traduce directamente a un 5K más rápido.</string>
     <string name="coaching_5ki_w8">Carrera de graduación: 30 minutos en un esfuerzo de 5K. Aprecia lo lejos que has llegado — disfruta de haberlo conseguido.</string>
+    <string name="coaching_bhm_w1">Dos carreras suaves y una tirada larga cada semana. En la tirada larga, camina 1 minuto cada 9 minutos de carrera, desde el principio.</string>
+    <string name="coaching_bhm_w4">Una semana más suave. Las carreras más cortas dan tiempo a tu cuerpo para asimilar las tres primeras semanas.</string>
+    <string name="coaching_bhm_w6">La tirada larga supera los 90 minutos. Lleva agua y mantén un ritmo que te permita hablar.</string>
+    <string name="coaching_bhm_w10">Dos horas en movimiento: la carrera más larga del programa. Ve despacio y haz todas las pausas para caminar.</string>
+    <string name="coaching_bhm_w12">Una semana más suave para recuperarte. Ya tienes la base para tu primera media maratón.</string>
 
     <!-- Backup export and import -->
     <string name="settings_backup">Copia de seguridad</string>

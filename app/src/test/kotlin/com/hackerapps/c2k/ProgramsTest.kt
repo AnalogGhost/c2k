@@ -159,6 +159,65 @@ class ProgramsTest {
     }
 
     @Test
+    fun bridge_to_half_has_12_weeks() {
+        assertEquals(12, Programs.BridgeToHalf.totalWeeks)
+    }
+
+    @Test
+    fun bridge_to_half_short_days_are_continuous_runs() {
+        Programs.BridgeToHalf.weeks.forEach { week ->
+            week.take(2).forEach { day ->
+                assertEquals(
+                    "W${day.week}D${day.day}",
+                    listOf(IntervalType.WARMUP, IntervalType.RUN, IntervalType.COOLDOWN),
+                    day.intervals.map { it.type }
+                )
+            }
+        }
+    }
+
+    @Test
+    fun bridge_to_half_long_runs_walk_1_minute_every_9() {
+        val longRuns = Programs.BridgeToHalf.weeks.map { it[2] }
+        val totals = longRuns.map { day ->
+            day.intervals.filter { it.type == IntervalType.RUN || it.type == IntervalType.WALK }.sumOf { it.durationSeconds } / 60
+        }
+        assertEquals(listOf(65, 70, 77, 60, 84, 92, 100, 75, 110, 120, 75, 60), totals)
+        longRuns.forEach { day ->
+            val middle = day.intervals.drop(1).dropLast(1)
+            assertEquals(IntervalType.WARMUP, day.intervals.first().type)
+            assertEquals(IntervalType.COOLDOWN, day.intervals.last().type)
+            assertEquals("long run ends on a run, W${day.week}", IntervalType.RUN, middle.last().type)
+            middle.dropLast(1).forEach {
+                assertEquals("W${day.week}", if (it.type == IntervalType.RUN) 540 else 60, it.durationSeconds)
+            }
+            assertTrue("W${day.week}", middle.last().durationSeconds in 300..840)
+        }
+    }
+
+    @Test
+    fun bridge_to_half_peaks_at_2_hours_in_week_10_then_tapers() {
+        val longest = Programs.BridgeToHalf.weeks.map { it[2].totalDurationSeconds }
+        assertEquals(9, longest.indexOf(longest.max()))
+        assertEquals((120 + 10) * 60, longest[9])
+        assertTrue(longest[10] < longest[9] && longest[11] < longest[10])
+    }
+
+    // Frandsen et al., BJSM 2025: a single run more than 10% longer than the longest of the
+    // previous 30 days went with more overuse injuries. The plan's first long run starts from
+    // the 60-minute run its prerequisite asks for.
+    @Test
+    fun bridge_to_half_no_long_run_jumps_more_than_10_percent_over_the_last_30_days() {
+        val longRuns = listOf(60 * 60) + Programs.BridgeToHalf.weeks.map { week ->
+            week[2].intervals.filter { it.type == IntervalType.RUN || it.type == IntervalType.WALK }.sumOf { it.durationSeconds }
+        }
+        for (i in 1 until longRuns.size) {
+            val previous = longRuns.subList(maxOf(0, i - 4), i).max()
+            assertTrue("week $i: ${longRuns[i] / 60} min after ${previous / 60}", longRuns[i] <= previous * 1.1)
+        }
+    }
+
+    @Test
     fun all_programs_each_week_has_3_days() {
         Programs.all().forEach { plan ->
             plan.weeks.forEachIndexed { i, week ->
