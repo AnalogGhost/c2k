@@ -28,6 +28,7 @@
     <string name="home_recent_workouts">Son antrenmanlar</string>
     <string name="home_workout_active">Antrenman sürüyor — dönmek için dokunun</string>
     <string name="home_continue_workout">Devam et: %1$s · %2$d. Hafta, %3$d. Gün</string>
+    <string name="home_continue_dismiss">Gizle</string>
     <string name="progression_title">Bu antrenman zor mu geliyor?</string>
     <plurals name="progression_body_repeat_week">
         <item quantity="one">Bu antrenmanı %1$d kez erken bitirdiniz. %2$d. haftayı tekrarlamak hazırlanmanıza yardımcı olabilir.</item>

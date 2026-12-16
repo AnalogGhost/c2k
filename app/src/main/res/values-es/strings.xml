@@ -28,6 +28,7 @@
     <string name="home_recent_workouts">Entrenamientos recientes</string>
     <string name="home_workout_active">Entrenamiento en marcha — toca para volver</string>
     <string name="home_continue_workout">Continuar: %1$s · Semana %2$d, Día %3$d</string>
+    <string name="home_continue_dismiss">Ocultar</string>
     <string name="progression_title">¿Te está costando este entrenamiento?</string>
     <plurals name="progression_body_repeat_week">
         <item quantity="one">Has parado este entrenamiento antes de tiempo %1$d vez. Repetir la semana %2$d puede ayudarte a prepararte.</item>

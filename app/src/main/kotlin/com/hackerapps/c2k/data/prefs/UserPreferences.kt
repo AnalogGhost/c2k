@@ -155,6 +155,10 @@ class UserPreferences(private val context: Context) {
     suspend fun setLastProgramId(id: String) =
         context.dataStore.edit { it[LAST_PROGRAM_ID] = id }
 
+    /** Hides the home screen's Continue card until the runner next starts a program. */
+    suspend fun clearLastProgramId() =
+        context.dataStore.edit { it.remove(LAST_PROGRAM_ID) }
+
     suspend fun setBatteryPromptDismissed() =
         context.dataStore.edit { it[BATTERY_PROMPT_DISMISSED] = true }
 

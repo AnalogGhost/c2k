@@ -28,6 +28,7 @@
     <string name="home_recent_workouts">Adestramentos recentes</string>
     <string name="home_workout_active">Realizando un adestramento — toca para volver</string>
     <string name="home_continue_workout">Continuar: %1$s · Semana %2$d, Día %3$d</string>
+    <string name="home_continue_dismiss">Ocultar</string>
     <string name="progression_title">Está a custarche este adestramento?</string>
     <plurals name="progression_body_repeat_week">
         <item quantity="one">Paraches este adestramento antes de tempo %1$d vez. Repetir a semana %2$d pode axudarche a prepararte.</item>

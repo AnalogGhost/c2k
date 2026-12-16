@@ -81,16 +81,7 @@ fun HistoryScreen(
     val monthlySummary by vm.monthlySummary.collectAsStateWithLifecycle()
     val weightKg by vm.weightKg.collectAsStateWithLifecycle()
     val context = LocalContext.current
-    var shareTarget by remember { mutableStateOf<WorkoutSessionEntity?>(null) }
-
-    shareTarget?.let { session ->
-        ShareCardDialog(
-            stats = ShareCardStats.of(session),
-            loadRoute = { vm.routeOutline(session.id) },
-            message = null,
-            onDismiss = { shareTarget = null }
-        )
-    }
+    val actions = rememberSessionActions(vm)
 
     Scaffold(
         topBar = {
@@ -170,24 +161,7 @@ fun HistoryScreen(
                 item { Spacer(Modifier.height(4.dp)) }
 
                 items(sessions, key = { it.id }) { session ->
-                    SwipeToDeleteSession(
-                        session = session,
-                        weightKg = weightKg,
-                        onDelete = { vm.deleteSession(session.id) },
-                        onShare = { shareTarget = session },
-                        onExportGpx = { hasRoute ->
-                            if (hasRoute) {
-                                vm.exportGpxFile(session) { file ->
-                                    val intent = GpxExport.shareIntent(
-                                        context, file, "Starting Line route W${session.week}D${session.day}"
-                                    )
-                                    context.startActivity(
-                                        Intent.createChooser(intent, context.getString(R.string.history_export_gpx_chooser))
-                                    )
-                                }
-                            }
-                        }
-                    )
+                    SwipeToDeleteSession(session = session, weightKg = weightKg, actions = actions)
                 }
                 item { Spacer(Modifier.height(16.dp)) }
             }
@@ -360,45 +334,23 @@ internal fun StatItem(value: String, label: String) {
 private fun SwipeToDeleteSession(
     session: WorkoutSessionEntity,
     weightKg: Float?,
-    onDelete: () -> Unit,
-    onShare: () -> Unit,
-    onExportGpx: (hasRoute: Boolean) -> Unit
+    actions: SessionActions
 ) {
-    var showConfirm by remember { mutableStateOf(false) }
-
     val dismissState = rememberSwipeToDismissBoxState(
         confirmValueChange = { value ->
-            if (value == SwipeToDismissBoxValue.EndToStart) showConfirm = true
+            if (value == SwipeToDismissBoxValue.EndToStart) actions.delete(session)
             false
         }
     )
-
-    if (showConfirm) {
-        AlertDialog(
-            onDismissRequest = { showConfirm = false },
-            title = { Text(stringResource(R.string.history_delete_title)) },
-            text = { Text(stringResource(R.string.history_delete_message)) },
-            confirmButton = {
-                TextButton(onClick = { onDelete(); showConfirm = false }) {
-                    Text(stringResource(R.string.history_delete_confirm))
-                }
-            },
-            dismissButton = {
-                TextButton(onClick = { showConfirm = false }) {
-                    Text(stringResource(R.string.history_delete_cancel))
-                }
-            }
-        )
-    }
 
     val deleteLabel = stringResource(R.string.history_delete_confirm)
     SwipeToDismissBox(
         state = dismissState,
         enableDismissFromStartToEnd = false,
-        // Swiping is the visual way to delete; screen-reader users get the same through the
-        // accessibility actions menu, which opens the same confirmation.
+        // Swiping and the card's ⋮ menu are the visual ways to delete; screen-reader users also
+        // get it in the accessibility actions menu. All three open the same confirmation.
         modifier = Modifier.semantics {
-            customActions = listOf(CustomAccessibilityAction(deleteLabel) { showConfirm = true; true })
+            customActions = listOf(CustomAccessibilityAction(deleteLabel) { actions.delete(session); true })
         },
         backgroundContent = {
             Box(
@@ -418,8 +370,7 @@ private fun SwipeToDeleteSession(
         SessionCard(
             session = session,
             weightKg = weightKg,
-            onExportGpx = { onExportGpx(session.distanceMeters > 0f) },
-            onShare = onShare
+            actions = actions
         )
     }
 }
@@ -428,8 +379,7 @@ private fun SwipeToDeleteSession(
 private fun SessionCard(
     session: WorkoutSessionEntity,
     weightKg: Float?,
-    onExportGpx: () -> Unit,
-    onShare: () -> Unit
+    actions: SessionActions
 ) {
     val label = programDayLabel(session.programId, session.week, session.day)
     val date = SimpleDateFormat("EEE d MMM yyyy  HH:mm", Locale.getDefault())
@@ -457,23 +407,7 @@ private fun SessionCard(
                         modifier = Modifier.weight(1f)
                     )
                 }
-                // GPX export button — only shown when the session has GPS distance recorded
-                if (session.distanceMeters > 0f) {
-                    IconButton(onClick = onExportGpx) {
-                        Icon(
-                            Icons.Default.Route,
-                            contentDescription = stringResource(R.string.history_export_gpx),
-                            tint = MaterialTheme.colorScheme.primary
-                        )
-                    }
-                }
-                IconButton(onClick = onShare, modifier = Modifier.testTag("history_share")) {
-                    Icon(
-                        Icons.Default.Share,
-                        contentDescription = stringResource(R.string.share_card_title),
-                        tint = MaterialTheme.colorScheme.primary
-                    )
-                }
+                SessionMenuButton(session, actions)
             }
             Spacer(Modifier.height(4.dp))
             Text(

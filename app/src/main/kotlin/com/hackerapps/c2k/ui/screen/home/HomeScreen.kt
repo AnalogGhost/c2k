@@ -1,6 +1,7 @@
 package com.hackerapps.c2k.ui.screen.home
 
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Column
@@ -13,6 +14,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.FitnessCenter
 import androidx.compose.material.icons.filled.History
 import androidx.compose.material.icons.filled.MenuBook
@@ -54,6 +56,10 @@ import com.hackerapps.c2k.ui.programDescRes
 import com.hackerapps.c2k.ui.programDayLabel
 import com.hackerapps.c2k.ui.programNameRes
 import com.hackerapps.c2k.ui.programPrereqRes
+import com.hackerapps.c2k.ui.screen.history.HistoryViewModel
+import com.hackerapps.c2k.ui.screen.history.SessionActions
+import com.hackerapps.c2k.ui.screen.history.SessionMenu
+import com.hackerapps.c2k.ui.screen.history.rememberSessionActions
 import com.hackerapps.c2k.ui.screen.program.WorkoutPreviewSheet
 import com.hackerapps.c2k.ui.theme.GreenText
 import com.hackerapps.c2k.ui.theme.RunOrangeText
@@ -73,9 +79,11 @@ fun HomeScreen(
     onOpenGuide: () -> Unit,
     onOpenContributors: () -> Unit,
     onOpenCustomWorkout: () -> Unit = {},
-    vm: HomeViewModel = viewModel()
+    vm: HomeViewModel = viewModel(),
+    historyVm: HistoryViewModel = viewModel()
 ) {
     val state by vm.uiState.collectAsStateWithLifecycle()
+    val sessionActions = rememberSessionActions(historyVm)
 
     // Preview sheet state for the "Continue" shortcut
     var showContinuePreview by remember { mutableStateOf(false) }
@@ -155,7 +163,8 @@ fun HomeScreen(
                 item {
                     ContinueWorkoutCard(
                         next = next,
-                        onClick = { showContinuePreview = true }
+                        onClick = { showContinuePreview = true },
+                        onDismiss = vm::dismissContinue
                     )
                 }
                 state.suggestion?.let { suggestion ->
@@ -201,7 +210,7 @@ fun HomeScreen(
                     Spacer(Modifier.height(4.dp))
                 }
                 items(state.recentSessions.take(5)) { session ->
-                    RecentSessionRow(session)
+                    RecentSessionRow(session, sessionActions)
                 }
             }
 
@@ -310,7 +319,7 @@ private fun ActiveWorkoutBanner(
 }
 
 @Composable
-private fun ContinueWorkoutCard(next: NextWorkout, onClick: () -> Unit) {
+private fun ContinueWorkoutCard(next: NextWorkout, onClick: () -> Unit, onDismiss: () -> Unit) {
     val displayName = programNameRes(next.programId)?.let { stringResource(it) } ?: next.displayName
     Card(
         modifier = Modifier
@@ -328,8 +337,12 @@ private fun ContinueWorkoutCard(next: NextWorkout, onClick: () -> Unit) {
             Icon(Icons.Default.PlayArrow, contentDescription = null)
             Text(
                 stringResource(R.string.home_continue_workout, displayName, next.week, next.day),
-                style = MaterialTheme.typography.bodyLarge
+                style = MaterialTheme.typography.bodyLarge,
+                modifier = Modifier.weight(1f)
             )
+            IconButton(onClick = onDismiss, modifier = Modifier.testTag("home_continue_dismiss")) {
+                Icon(Icons.Default.Close, contentDescription = stringResource(R.string.home_continue_dismiss))
+            }
         }
     }
 }
@@ -393,25 +406,33 @@ private fun ProgressionSuggestionCard(
 }
 
 @Composable
-private fun RecentSessionRow(session: WorkoutSessionEntity) {
+private fun RecentSessionRow(session: WorkoutSessionEntity, actions: SessionActions) {
     val label = programDayLabel(session.programId, session.week, session.day, nameFirst = false)
     val date = SimpleDateFormat("EEE d MMM", Locale.getDefault())
         .format(Date(session.startedAt))
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .padding(vertical = 4.dp),
-        horizontalArrangement = Arrangement.spacedBy(8.dp)
-    ) {
-        // weight(1f) + ellipsis so a long program name can never crowd the date out with no gap
-        // between them (SpaceBetween alone collapses to zero gap once the two texts' combined
-        // natural width exceeds the row).
-        Text(
-            label,
-            modifier = Modifier.weight(1f),
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis
-        )
-        Text(date, color = MaterialTheme.colorScheme.onBackground.copy(alpha = 0.7f))
+    var menuOpen by remember { mutableStateOf(false) }
+    val menuLabel = stringResource(R.string.cd_more_options)
+    // A tap opens the same menu as a History card's ⋮ (issue #56).
+    Box {
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .clickable(onClickLabel = menuLabel) { menuOpen = true }
+                .testTag("home_recent_session")
+                .padding(vertical = 4.dp),
+            horizontalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
+            // weight(1f) + ellipsis so a long program name can never crowd the date out with no gap
+            // between them (SpaceBetween alone collapses to zero gap once the two texts' combined
+            // natural width exceeds the row).
+            Text(
+                label,
+                modifier = Modifier.weight(1f),
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis
+            )
+            Text(date, color = MaterialTheme.colorScheme.onBackground.copy(alpha = 0.7f))
+        }
+        SessionMenu(session, actions, expanded = menuOpen, onDismiss = { menuOpen = false })
     }
 }

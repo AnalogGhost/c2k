@@ -28,6 +28,7 @@
     <string name="home_recent_workouts">Letzte Trainingseinheiten</string>
     <string name="home_workout_active">Training läuft – tippen, um zurückzukehren</string>
     <string name="home_continue_workout">Fortsetzen: %1$s · Woche %2$d, Tag %3$d</string>
+    <string name="home_continue_dismiss">Ausblenden</string>
     <string name="progression_title">Fällt dir dieses Training schwer?</string>
     <plurals name="progression_body_repeat_week">
         <item quantity="one">Du hast dieses Training %1$d-mal vorzeitig beendet. Woche %2$d zu wiederholen hilft dir, dich darauf vorzubereiten.</item>

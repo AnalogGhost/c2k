@@ -6,6 +6,8 @@ import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.getOrNull
 import android.app.Application
+import org.junit.Assert.assertEquals
+import androidx.compose.ui.test.hasTestTag
 import androidx.activity.ComponentActivity
 import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertTextEquals
@@ -341,5 +343,48 @@ class HistoryScreenTest {
         }
         composeRule.onNodeWithText(string(R.string.history_stats_pace)).assertExists()
         composeRule.onNodeWithText(string(R.string.history_stats_longest)).assertExists()
+    }
+
+    @Test
+    fun a_session_can_be_deleted_from_its_menu() {
+        runBlocking {
+            val id = repo().startSession(PROGRAM_ID, week = 2, day = 3)
+            repo().finishSession(id, durationSeconds = 600, distanceMeters = 0f, completed = true)
+        }
+        setContent()
+        val label = string(R.string.history_week_day, 2, 3)
+        composeRule.waitUntilAssertion { scrollTo(hasTestTag("session_menu")) }
+
+        composeRule.onNodeWithTag("session_menu").performClick()
+        composeRule.onNodeWithTag("session_share").assertExists()
+        // No GPS, so no route to export.
+        composeRule.onNodeWithTag("session_export_gpx").assertDoesNotExist()
+        composeRule.onNodeWithTag("session_delete").performClick()
+        composeRule.onNodeWithText(string(R.string.history_delete_confirm)).performClick()
+
+        composeRule.waitUntilAssertion {
+            composeRule.onNodeWithText(label, substring = true).assertDoesNotExist()
+        }
+    }
+
+    @Test
+    fun deleting_the_only_run_in_the_last_program_clears_continue_but_not_while_runs_remain() {
+        val prefs = UserPreferences(ApplicationProvider.getApplicationContext())
+        val vm = HistoryViewModel(ApplicationProvider.getApplicationContext())
+        val (first, second) = runBlocking {
+            prefs.setLastProgramId(PROGRAM_ID)
+            val a = repo().startSession(PROGRAM_ID, week = 1, day = 1)
+            repo().finishSession(a, durationSeconds = 600, distanceMeters = 0f, completed = false)
+            val b = repo().startSession(PROGRAM_ID, week = 1, day = 2)
+            repo().finishSession(b, durationSeconds = 600, distanceMeters = 0f, completed = false)
+            repo().observeAllSessions().first().let { all -> all.single { it.id == a } to all.single { it.id == b } }
+        }
+
+        vm.deleteSession(first)
+        composeRule.waitUntil(5_000) { runBlocking { repo().getSessions(PROGRAM_ID).size == 1 } }
+        assertEquals(PROGRAM_ID, runBlocking { prefs.lastProgramId.first() })
+
+        vm.deleteSession(second)
+        composeRule.waitUntil(5_000) { runBlocking { prefs.lastProgramId.first() == null } }
     }
 }

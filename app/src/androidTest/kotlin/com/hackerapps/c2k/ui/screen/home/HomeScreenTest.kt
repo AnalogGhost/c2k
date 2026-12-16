@@ -3,6 +3,7 @@ package com.hackerapps.c2k.ui.screen.home
 import android.app.Application
 import androidx.activity.ComponentActivity
 import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.ComposeTestRule
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
@@ -260,5 +261,41 @@ class HomeScreenTest {
             composeRule.onNodeWithTag("progression_suggestion").assertDoesNotExist()
         }
         composeRule.onNodeWithText(continueText(3, 2)).assertExists()
+    }
+
+    @Test
+    fun the_continue_card_can_be_dismissed() {
+        runBlocking {
+            prefs().setLastProgramId("C25K")
+            val id = repo().startSession("C25K", week = 1, day = 1)
+            repo().finishSession(id, durationSeconds = 600, distanceMeters = 1000f, completed = true)
+        }
+        setContent()
+        composeRule.waitUntilAssertion { composeRule.onNodeWithText(continueText(1, 2)).assertExists() }
+
+        composeRule.onNodeWithTag("home_continue_dismiss").performClick()
+
+        composeRule.waitUntilAssertion { composeRule.onNodeWithText(continueText(1, 2)).assertDoesNotExist() }
+        assertEquals(null, runBlocking { prefs().lastProgramId.first() })
+    }
+
+    @Test
+    fun tapping_a_recent_run_offers_share_and_delete() {
+        runBlocking {
+            val id = repo().startSession("C25K", week = 1, day = 1)
+            repo().finishSession(id, durationSeconds = 600, distanceMeters = 1000f, completed = true)
+        }
+        setContent()
+        composeRule.waitUntilAssertion {
+            composeRule.onNodeWithTag("home_screen_list").performScrollToNode(hasTestTag("home_recent_session"))
+        }
+
+        composeRule.onNodeWithTag("home_recent_session").performClick()
+        composeRule.onNodeWithTag("session_share").assertExists()
+        composeRule.onNodeWithTag("session_export_gpx").assertExists()
+        composeRule.onNodeWithTag("session_delete").performClick()
+        composeRule.onNodeWithText(string(R.string.history_delete_confirm)).performClick()
+
+        composeRule.waitUntilAssertion { composeRule.onNodeWithTag("home_recent_session").assertDoesNotExist() }
     }
 }

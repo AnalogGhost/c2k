@@ -28,6 +28,7 @@
     <string name="home_recent_workouts">Недавние тренировки</string>
     <string name="home_workout_active">Идёт тренировка — нажмите для возврата</string>
     <string name="home_continue_workout">Продолжить: %1$s · Неделя %2$d, День %3$d</string>
+    <string name="home_continue_dismiss">Скрыть</string>
     <string name="progression_title">Эта тренировка даётся тяжело?</string>
     <plurals name="progression_body_repeat_week">
         <item quantity="one">Вы прервали эту тренировку досрочно %1$d раз. Повторите неделю %2$d, чтобы подготовиться к ней.</item>

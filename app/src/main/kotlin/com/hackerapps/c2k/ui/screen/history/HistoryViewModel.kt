@@ -8,6 +8,7 @@ import kotlinx.coroutines.withContext
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
@@ -74,8 +75,15 @@ class HistoryViewModel(app: Application) : AndroidViewModel(app) {
         MonthlySummaryCalculator.compute(emptyList(), System.currentTimeMillis())
     )
 
-    fun deleteSession(sessionId: Long) {
-        viewModelScope.launch { repo.deleteSession(sessionId) }
+    fun deleteSession(session: WorkoutSessionEntity) {
+        viewModelScope.launch {
+            repo.deleteSession(session.id)
+            // Deleting the only run in a program (often a test run, issue #56) also takes the
+            // home screen's Continue card for that program away.
+            if (prefs.lastProgramId.first() == session.programId && repo.getSessions(session.programId).isEmpty()) {
+                prefs.clearLastProgramId()
+            }
+        }
     }
 
     /** The session's GPS track as an outline for the share image; empty without GPS. */

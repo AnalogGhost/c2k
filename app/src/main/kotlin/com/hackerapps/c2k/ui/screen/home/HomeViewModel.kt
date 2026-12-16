@@ -93,6 +93,11 @@ class HomeViewModel(app: Application) : AndroidViewModel(app) {
         viewModelScope.launch { prefs.setLastProgramId(Programs.ID_PRE_C25K) }
     }
 
+    /** Hides the Continue card until the runner next starts a program (issue #56). */
+    fun dismissContinue() {
+        viewModelScope.launch { prefs.clearLastProgramId() }
+    }
+
     fun dismissSuggestion() {
         viewModelScope.launch { prefs.setProgressionDismissedAt(System.currentTimeMillis()) }
     }

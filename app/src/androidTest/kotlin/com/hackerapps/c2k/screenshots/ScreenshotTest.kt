@@ -269,7 +269,8 @@ class ScreenshotTest {
         capture("05_history")
 
         // The share image for the newest workout, the first in the list.
-        composeRule.onAllNodesWithTag("history_share")[0].performScrollTo().performClick()
+        composeRule.onAllNodesWithTag("session_menu")[0].performScrollTo().performClick()
+        composeRule.onNodeWithTag("session_share").performClick()
         composeRule.waitUntilAssertion {
             composeRule.onNodeWithTag("share_card_preview").assertExists()
         }
