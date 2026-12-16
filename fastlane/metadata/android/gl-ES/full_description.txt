@@ -1,4 +1,4 @@
-Starting Line é un adestrador de carreira sen conexión que leva a principiantes desde a súa primeira carreira ata correr 5K, 10K e máis alá. Inclúe os seis programas de adestramento, sen subscrición, sen compras na app e sen conta. As indicacións por voz guíante en cada adestramento sen ter que mirar o móbil, e os teus adestramentos quedan no teu dispositivo salvo que exportes unha copia de seguranza. Starting Line é gratuíto e de código aberto, sen anuncios nin rastrexo.
+Starting Line é un adestrador de carreira sen conexión que leva a principiantes desde a súa primeira carreira ata correr 5K, 10K e máis alá. Inclúe os sete programas de adestramento, sen subscrición, sen compras na app e sen conta. As indicacións por voz guíante en cada adestramento sen ter que mirar o móbil, e os teus adestramentos quedan no teu dispositivo salvo que exportes unha copia de seguranza. Starting Line é gratuíto e de código aberto, sen anuncios nin rastrexo.
 
 Programas:
 • Iniciación ao 5K — inicio suave de 3 semanas para principiantes absolutos
@@ -6,6 +6,7 @@ Programas:
 • De principiante ao 10K — programa de 14 semanas, continuación de De principiante ao 5K
 • Cambiar ao 10K — ponte de 6 semanas para quen completou De principiante ao 5K
 • One Hour Runner — progresión de 13 semanas de 30 a 60 minutos de carreira continua
+• Bridge to Half Marathon — ponte de 12 semanas dunha carreira de 60 minutos a unha tirada longa de 2 horas
 • 5K Improver — programa de 8 semanas de velocidade e resistencia para quen xa pode completar 5K
 
 Características:
@@ -19,6 +20,7 @@ Características:
 • Temporizador en segundo plano — funciona coa pantalla apagada
 • Rexistro con GPS (optativo) — grava a distancia e ritmo; funciona igualmente sen GPS
 • Modo cinta de andar — para adestrar en interiores sen GPS
+• Adestramentos personalizados — escolle o teu tempo de carreira, de camiñada e as repeticións
 • Omite o quecemento ou o arrefecemento — en Axustes ou cun toque durante o adestramento
 • Móvete entre intervalos — avanza, ou volve atrás para repetir unha carreira, durante o adestramento
 • Historial de adestramentos — xeira semanal, rexistro de sesións, totais, mellor ritmo, carreira máis longa e calorías estimadas
@@ -26,7 +28,7 @@ Características:
 • Copia de seguranza — garda o teu historial e as túas rutas nun ficheiro e impórtao nun móbil novo
 • Un paso atrás cando custa — se deixas o mesmo adestramento a medias dúas veces, Starting Line suxire repetir a semana anterior
 • Guía de carreira integrada — preguntas frecuentes sobre ritmo, equipamento e terminoloxía
-• Dispoñible en 8 idiomas — inglés, alemán, español, francés, galego, portugués (Brasil), ruso, turco
+• Dispoñible en 8 idiomas
 • Funciona sen conexión á rede — non precisa acceso a internet
 • Non precisa servizos propietarios — compatible con GrapheneOS e dispositivos centrados na privacidade
 

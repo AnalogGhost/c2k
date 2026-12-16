@@ -1,4 +1,4 @@
-Starting Line ist ein Offline-Lauftrainer, der Einsteiger vom ersten Lauf bis zum 5K-, 10K-Lauf und darüber hinaus begleitet. Alle sechs Trainingsprogramme sind enthalten, ohne Abo, ohne In-App-Käufe und ohne Konto. Sprachansagen führen dich durch jedes Training, ohne dass du aufs Handy schauen musst, und deine Trainings bleiben auf deinem Gerät, außer du exportierst ein Backup. Starting Line ist kostenlos und Open Source, ohne Werbung und ohne Tracking.
+Starting Line ist ein Offline-Lauftrainer, der Einsteiger vom ersten Lauf bis zum 5K-, 10K-Lauf und darüber hinaus begleitet. Alle sieben Trainingsprogramme sind enthalten, ohne Abo, ohne In-App-Käufe und ohne Konto. Sprachansagen führen dich durch jedes Training, ohne dass du aufs Handy schauen musst, und deine Trainings bleiben auf deinem Gerät, außer du exportierst ein Backup. Starting Line ist kostenlos und Open Source, ohne Werbung und ohne Tracking.
 
 Programme:
 • 5K-Einstieg — 3-wöchiger sanfter Einstieg für absolute Anfänger
@@ -6,6 +6,7 @@ Programme:
 • Einsteiger bis 10K — 14-wöchiges Programm, Fortsetzung von Einsteiger bis 5K
 • Brücke zu 10K — 6-wöchige Brücke für Absolventen von Einsteiger bis 5K
 • One Hour Runner — 13-wöchige Steigerung von 30 auf 60 Minuten Dauerlauf
+• Bridge to Half Marathon — 12-wöchige Brücke von einem 60-Minuten-Lauf zu einem 2-stündigen langen Lauf
 • 5K Improver — 8-wöchiges Tempo- und Ausdauerprogramm für Läufer, die bereits 5K schaffen
 
 Funktionen:
@@ -19,6 +20,7 @@ Funktionen:
 • Trainings-Timer im Hintergrund — läuft weiter, auch wenn der Bildschirm aus ist
 • GPS-Tracking (optional) — zeichnet Distanz und Tempo auf; funktioniert auch ohne GPS
 • Laufbandmodus — für Läufe drinnen ohne GPS
+• Eigene Trainings — Laufzeit, Gehzeit und Wiederholungen selbst festlegen
 • Aufwärmen oder Abkühlen überspringen — in den Einstellungen oder mit einem Tipp während des Trainings
 • Zwischen Intervallen wechseln — während des Trainings vorspringen oder zurückgehen, um einen Lauf zu wiederholen
 • Trainingsverlauf — Wochenserie, Sitzungsprotokoll, Summen, bestes Tempo, längster Lauf und geschätzter Kalorienverbrauch

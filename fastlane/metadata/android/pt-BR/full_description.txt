@@ -1,4 +1,4 @@
-O Starting Line é um treinador de corrida offline que leva iniciantes da primeira corrida até correr 5 km, 10 km e além. Os seis programas de treino estão incluídos, sem assinatura, sem compras no app e sem conta. As instruções por voz te guiam em cada treino sem precisar olhar o celular, e seus treinos ficam no seu dispositivo, a menos que você exporte um backup. O Starting Line é gratuito e de código aberto, sem anúncios e sem rastreamento.
+O Starting Line é um treinador de corrida offline que leva iniciantes da primeira corrida até correr 5 km, 10 km e além. Os sete programas de treino estão incluídos, sem assinatura, sem compras no app e sem conta. As instruções por voz te guiam em cada treino sem precisar olhar o celular, e seus treinos ficam no seu dispositivo, a menos que você exporte um backup. O Starting Line é gratuito e de código aberto, sem anúncios e sem rastreamento.
 
 Programas:
 • Iniciação aos 5 km — início suave de 3 semanas para iniciantes absolutos
@@ -6,6 +6,7 @@ Programas:
 • De iniciante aos 10 km — programa de 14 semanas, continuação do De iniciante aos 5 km
 • Ponte para os 10K — ponte de 6 semanas para quem concluiu o De iniciante aos 5 km
 • One Hour Runner — progressão de 13 semanas de 30 a 60 minutos de corrida contínua
+• Bridge to Half Marathon — ponte de 12 semanas de uma corrida de 60 minutos a um longão de 2 horas
 • 5K Improver — programa de 8 semanas de velocidade e resistência para corredores que já completam 5K
 
 Recursos:
@@ -19,6 +20,7 @@ Recursos:
 • Cronômetro de treino em segundo plano — continua com a tela desligada
 • Rastreamento por GPS (opcional) — registra distância e ritmo; também funciona sem GPS
 • Modo esteira — para treinos internos sem GPS
+• Treinos personalizados — defina seu tempo de corrida, de caminhada e as repetições
 • Pule o aquecimento ou o desaquecimento — nas Configurações ou com um toque durante o treino
 • Navegue entre intervalos — avance, ou volte para repetir uma corrida, durante o treino
 • Histórico de treinos — sequência semanal, registro de sessões, totais, melhor ritmo, corrida mais longa e calorias estimadas

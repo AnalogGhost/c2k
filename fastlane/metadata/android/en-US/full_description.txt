@@ -1,4 +1,4 @@
-Starting Line is an offline running coach that takes beginners from their first run to 5K, 10K, and beyond. All six training programs are included, with no subscription, no in-app purchases, and no account. Voice cues coach you through every workout without looking at your phone, and your workouts stay on your device unless you export a backup. Starting Line is free and open source, with no ads and no tracking.
+Starting Line is an offline running coach that takes beginners from their first run to 5K, 10K, and beyond. All seven training programs are included, with no subscription, no in-app purchases, and no account. Voice cues coach you through every workout without looking at your phone, and your workouts stay on your device unless you export a backup. Starting Line is free and open source, with no ads and no tracking.
 
 Programs:
 • 5K Starter — 3-week gentle lead-in for absolute beginners
@@ -6,6 +6,7 @@ Programs:
 • Beginner to 10K — 14-week program, continues from Beginner to 5K
 • Bridge to 10K — 6-week bridge for Beginner to 5K graduates
 • One Hour Runner — 13-week progression from 30 to 60 minutes continuous running
+• Bridge to Half Marathon — 12-week bridge from a 60-minute run to a 2-hour long run
 • 5K Improver — 8-week speed and stamina program for runners who can already complete 5K
 
 Features:
@@ -19,6 +20,7 @@ Features:
 • Background workout timer — continues with screen off
 • GPS tracking (optional) — records distance and pace; works without GPS too
 • Treadmill mode — indoor runs without GPS
+• Custom workouts — set your own run time, walk time and repeats
 • Skip the warm-up or cool-down — in Settings, or with one tap during a workout
 • Move between intervals — skip ahead, or go back to repeat a run, during a workout
 • Workout history — weekly streak, session log, totals, best pace, longest run and calorie estimates
