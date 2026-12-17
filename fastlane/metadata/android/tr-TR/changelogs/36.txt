@@ -1,0 +1,3 @@
+• Yeni program: Yarı Maratona Köprü. 12 hafta, haftada üç koşu; 60 dakikalık koşudan 2 saatlik uzun koşuya. 1 Saat Koşucusu, 10K'ya Köprü ve Yeni Başlayanlara 10K'dan sonra önerilir.
+• Özel antrenmanlar: koşu süresini, yürüyüş süresini, tekrar sayısını ve ısınmayı kendin belirle. Son 20 antrenman tekrar koşabilmen için kaydedilir.
+• Geçmiş'teki bir menüden ya da ana ekranda dokunarak bir koşuyu sil, paylaş veya dışa aktar. "Devam et" kartı artık gizlenebilir.

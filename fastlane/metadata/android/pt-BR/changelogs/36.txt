@@ -1,0 +1,3 @@
+• Novo programa: Ponte para a meia maratona. 12 semanas, três corridas por semana, de uma corrida de 60 minutos a um longão de 2 horas. Sugerido depois de Corredor de uma hora, Ponte para os 10K e De iniciante aos 10 km.
+• Treinos personalizados: defina tempo de corrida, de caminhada, repetições e aquecimento. Os últimos 20 ficam salvos.
+• Exclua, compartilhe ou exporte uma corrida por um menu no Histórico ou tocando nela na tela inicial. Agora dá para ocultar o cartão "Continuar".

@@ -1,0 +1,3 @@
+• Nuevo programa: Cambiar a media maratón. 12 semanas, tres carreras por semana, de una carrera de 60 minutos a una tirada larga de 2 horas. Se sugiere después de Corre Una Hora, Cambiar a 10K y De principiante a 10K.
+• Entrenamientos personalizados: elige tu tiempo de carrera, de caminata, las repeticiones y el calentamiento. Se guardan los últimos 20.
+• Borra, comparte o exporta una carrera desde un menú en Historial o tocándola en el inicio. Ahora puedes ocultar la tarjeta «Continuar».
