@@ -17,6 +17,8 @@ import android.text.Layout
 import android.text.StaticLayout
 import android.text.TextPaint
 import androidx.core.content.FileProvider
+import androidx.core.graphics.createBitmap
+import androidx.core.graphics.withTranslation
 import com.hackerapps.c2k.R
 import com.hackerapps.c2k.data.model.CustomWorkout
 import com.hackerapps.c2k.ui.screen.history.formatDuration
@@ -64,7 +66,7 @@ object ShareCardRenderer {
         background: ShareBackground,
         customPhoto: Bitmap?
     ): Bitmap {
-        val bitmap = Bitmap.createBitmap(WIDTH, HEIGHT, Bitmap.Config.ARGB_8888)
+        val bitmap = createBitmap(WIDTH, HEIGHT)
         val canvas = Canvas(bitmap)
         drawBackdrop(context, canvas, background, customPhoto)
         drawContent(context, canvas, stats, route, sticker = background == ShareBackground.Sticker)
@@ -154,10 +156,7 @@ object ShareCardRenderer {
         val headline = StaticLayout.Builder.obtain(headlineText, 0, headlineText.length, headlinePaint, textWidth)
             .setAlignment(Layout.Alignment.ALIGN_NORMAL).setMaxLines(3).build()
         bottom -= headline.height
-        canvas.save()
-        canvas.translate(left, bottom)
-        headline.draw(canvas)
-        canvas.restore()
+        canvas.withTranslation(left, bottom) { headline.draw(this) }
 
         if (route.size > 1) {
             val side = 140 * S

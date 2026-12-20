@@ -3,7 +3,7 @@ package com.hackerapps.c2k.utils
 import android.content.ActivityNotFoundException
 import android.content.Context
 import android.content.Intent
-import android.net.Uri
+import androidx.core.net.toUri
 import com.hackerapps.c2k.BuildConfig
 
 /** The page a share links to; it covers Android (F-Droid and Play) and iOS. */
@@ -15,7 +15,7 @@ const val WEBSITE_URL = "https://hackerapps.com/apps/starting-line/"
  */
 fun Context.openStorePage() {
     openFirstAvailable(listOf(BuildConfig.STORE_URL, BuildConfig.STORE_WEB_URL)) { url ->
-        startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)))
+        startActivity(Intent(Intent.ACTION_VIEW, url.toUri()))
     }
 }
 
