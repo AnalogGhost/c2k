@@ -466,4 +466,20 @@
     <string name="reminder_title">Zeit für deinen Lauf</string>
     <string name="reminder_text_next_day">%1$s · Woche %2$d, Tag %3$d · %4$d Min.</string>
     <string name="reminder_text_generic">Heute ist einer deiner Lauftage. Wähle ein Programm und los geht\'s.</string>
+
+    <!-- Program picker -->
+    <string name="picker_title">Finde dein Programm</string>
+    <string name="picker_level_question">Wie lange kannst du ohne Pause laufen?</string>
+    <string name="picker_level_none">Noch keine Minute</string>
+    <string name="picker_level_minutes">Ein, zwei Minuten</string>
+    <string name="picker_level_half_hour">Etwa 30 Minuten oder 5 km</string>
+    <string name="picker_level_hour">Eine Stunde</string>
+    <string name="picker_goal_question">Was möchtest du als Nächstes schaffen?</string>
+    <string name="picker_goal_further">10 km laufen</string>
+    <string name="picker_goal_longer">Eine Stunde laufen</string>
+    <string name="picker_goal_faster">5 km schneller laufen</string>
+    <string name="picker_result_intro">Wir empfehlen dir</string>
+    <string name="picker_choose">Mit diesem Programm starten</string>
+    <string name="picker_see_all">Alle Programme ansehen</string>
+    <string name="home_help_me_choose">Hilf mir wählen</string>
 </resources>

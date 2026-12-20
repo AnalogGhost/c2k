@@ -480,4 +480,20 @@
     <string name="reminder_title">C\'est l\'heure de courir</string>
     <string name="reminder_text_next_day">%1$s · Semaine %2$d, Jour %3$d · %4$d min</string>
     <string name="reminder_text_generic">Aujourd\'hui est l\'un de vos jours de course. Choisissez un programme et c\'est parti.</string>
+
+    <!-- Program picker -->
+    <string name="picker_title">Trouvez votre programme</string>
+    <string name="picker_level_question">Combien de temps pouvez-vous courir sans vous arrêter ?</string>
+    <string name="picker_level_none">Pas encore une minute</string>
+    <string name="picker_level_minutes">Une ou deux minutes</string>
+    <string name="picker_level_half_hour">Environ 30 minutes, ou 5 km</string>
+    <string name="picker_level_hour">Une heure</string>
+    <string name="picker_goal_question">Que voulez-vous faire ensuite ?</string>
+    <string name="picker_goal_further">Courir 10 km</string>
+    <string name="picker_goal_longer">Courir une heure</string>
+    <string name="picker_goal_faster">Courir 5 km plus vite</string>
+    <string name="picker_result_intro">Nous vous suggérons de commencer par</string>
+    <string name="picker_choose">Commencer ce programme</string>
+    <string name="picker_see_all">Voir tous les programmes</string>
+    <string name="home_help_me_choose">M\'aider à choisir</string>
 </resources>

@@ -16,6 +16,7 @@ import androidx.test.uiautomator.UiDevice
 import com.hackerapps.c2k.C2KApp
 import com.hackerapps.c2k.R
 import com.hackerapps.c2k.data.prefs.UserPreferences
+import com.hackerapps.c2k.testing.SkipProgramPickerRule
 import com.hackerapps.c2k.ui.MainActivity
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
@@ -58,6 +59,9 @@ class ForegroundServiceDemoTest {
     )
 
     @get:Rule(order = 1)
+    val skipProgramPicker = SkipProgramPickerRule()
+
+    @get:Rule(order = 2)
     val composeRule = createAndroidComposeRule<MainActivity>()
 
     private val device: UiDevice by lazy {

@@ -79,6 +79,8 @@ class UserPreferences(private val context: Context) {
         // ISO day numbers, see RunReminders.encodeDays. Empty when the runner unpicks every day.
         val REMINDER_DAYS            = stringPreferencesKey("reminder_days")
         val REMINDER_MINUTE_OF_DAY   = intPreferencesKey("reminder_minute_of_day")
+        // Set once the first-launch program picker has been answered or skipped.
+        val PROGRAM_PICKER_DONE      = booleanPreferencesKey("program_picker_done")
     }
 
     private val data: Flow<Preferences> = context.dataStore.data.recoverReadErrors()
@@ -310,6 +312,12 @@ class UserPreferences(private val context: Context) {
         require(minuteOfDay in 0 until 24 * 60) { "Not a time of day: $minuteOfDay" }
         context.dataStore.edit { it[REMINDER_MINUTE_OF_DAY] = minuteOfDay }
     }
+
+    val programPickerDone: Flow<Boolean> = data
+        .map { it[PROGRAM_PICKER_DONE] ?: false }
+
+    suspend fun setProgramPickerDone(done: Boolean = true) =
+        context.dataStore.edit { it[PROGRAM_PICKER_DONE] = done }
 
     // Run when a program's progress is reset, so a repeated week doesn't outlive the history it
     // was based on.

@@ -471,4 +471,20 @@
     <string name="reminder_title">Koşu zamanı</string>
     <string name="reminder_text_next_day">%1$s · %2$d. Hafta, %3$d. Gün · %4$d dk</string>
     <string name="reminder_text_generic">Bugün koşu günlerinden biri. Bir program seç ve yola çık.</string>
+
+    <!-- Program picker -->
+    <string name="picker_title">Programını bul</string>
+    <string name="picker_level_question">Durmadan ne kadar koşabiliyorsun?</string>
+    <string name="picker_level_none">Henüz bir dakika bile değil</string>
+    <string name="picker_level_minutes">Bir iki dakika</string>
+    <string name="picker_level_half_hour">Yaklaşık 30 dakika ya da 5 km</string>
+    <string name="picker_level_hour">Bir saat</string>
+    <string name="picker_goal_question">Sırada ne yapmak istersin?</string>
+    <string name="picker_goal_further">10 km koşmak</string>
+    <string name="picker_goal_longer">Bir saat koşmak</string>
+    <string name="picker_goal_faster">5 km’yi daha hızlı koşmak</string>
+    <string name="picker_result_intro">Şununla başlamanı öneriyoruz</string>
+    <string name="picker_choose">Bu programla başla</string>
+    <string name="picker_see_all">Tüm programları gör</string>
+    <string name="home_help_me_choose">Seçmeme yardım et</string>
 </resources>

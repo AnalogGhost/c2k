@@ -470,4 +470,20 @@
     <string name="reminder_title">Time for your run</string>
     <string name="reminder_text_next_day">%1$s · Week %2$d, Day %3$d · %4$d min</string>
     <string name="reminder_text_generic">Today is one of your run days. Pick a program and head out.</string>
+
+    <!-- Program picker -->
+    <string name="picker_title">Find your program</string>
+    <string name="picker_level_question">How long can you run without stopping?</string>
+    <string name="picker_level_none">Not a minute yet</string>
+    <string name="picker_level_minutes">A minute or two</string>
+    <string name="picker_level_half_hour">About 30 minutes, or 5K</string>
+    <string name="picker_level_hour">An hour</string>
+    <string name="picker_goal_question">What would you like to do next?</string>
+    <string name="picker_goal_further">Run 10K</string>
+    <string name="picker_goal_longer">Run for an hour</string>
+    <string name="picker_goal_faster">Run 5K faster</string>
+    <string name="picker_result_intro">We suggest starting with</string>
+    <string name="picker_choose">Start with this program</string>
+    <string name="picker_see_all">See all programs</string>
+    <string name="home_help_me_choose">Help me choose</string>
 </resources>

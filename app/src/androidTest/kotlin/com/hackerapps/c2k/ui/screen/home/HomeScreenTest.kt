@@ -77,7 +77,8 @@ class HomeScreenTest {
         onOpenSettings: () -> Unit = {},
         onOpenGuide: () -> Unit = {},
         onOpenContributors: () -> Unit = {},
-        onOpenCustomWorkout: () -> Unit = {}
+        onOpenCustomWorkout: () -> Unit = {},
+        onOpenProgramPicker: () -> Unit = {}
     ) {
         composeRule.setContent {
             val app = ApplicationProvider.getApplicationContext<Application>()
@@ -89,6 +90,7 @@ class HomeScreenTest {
                 onOpenGuide = onOpenGuide,
                 onOpenContributors = onOpenContributors,
                 onOpenCustomWorkout = onOpenCustomWorkout,
+                onOpenProgramPicker = onOpenProgramPicker,
                 vm = HomeViewModel(app)
             )
         }
@@ -103,6 +105,16 @@ class HomeScreenTest {
     fun program_list_is_displayed() {
         setContent()
         composeRule.onNodeWithText(string(R.string.program_c25k)).assertExists()
+    }
+
+    @Test
+    fun help_me_choose_opens_the_program_picker() {
+        var opened = false
+        setContent(onOpenProgramPicker = { opened = true })
+
+        composeRule.onNodeWithTag("home_help_me_choose").performSemanticsAction(SemanticsActions.OnClick)
+
+        composeRule.runOnIdle { assertEquals(true, opened) }
     }
 
     @Test

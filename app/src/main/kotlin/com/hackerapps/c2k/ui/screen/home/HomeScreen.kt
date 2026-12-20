@@ -80,6 +80,7 @@ fun HomeScreen(
     onOpenGuide: () -> Unit,
     onOpenContributors: () -> Unit,
     onOpenCustomWorkout: () -> Unit = {},
+    onOpenProgramPicker: () -> Unit = {},
     vm: HomeViewModel = viewModel(),
     historyVm: HistoryViewModel = viewModel()
 ) {
@@ -186,11 +187,19 @@ fun HomeScreen(
             }
 
             item {
-                Text(
-                    stringResource(R.string.home_choose_program),
-                    style = MaterialTheme.typography.titleLarge
-                )
-                Spacer(Modifier.height(4.dp))
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Text(
+                        stringResource(R.string.home_choose_program),
+                        style = MaterialTheme.typography.titleLarge,
+                        modifier = Modifier.weight(1f)
+                    )
+                    TextButton(onClick = onOpenProgramPicker, modifier = Modifier.testTag("home_help_me_choose")) {
+                        Text(stringResource(R.string.home_help_me_choose))
+                    }
+                }
             }
 
             items(state.programs) { plan ->

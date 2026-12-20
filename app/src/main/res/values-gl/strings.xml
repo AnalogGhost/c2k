@@ -469,4 +469,20 @@
     <string name="reminder_title">É hora de correr</string>
     <string name="reminder_text_next_day">%1$s · Semana %2$d, Día %3$d · %4$d min</string>
     <string name="reminder_text_generic">Hoxe é un dos teus días de correr. Escolle un programa e sae.</string>
+
+    <!-- Program picker -->
+    <string name="picker_title">Atopa o teu programa</string>
+    <string name="picker_level_question">Canto tempo podes correr sen parar?</string>
+    <string name="picker_level_none">Aínda nin un minuto</string>
+    <string name="picker_level_minutes">Un ou dous minutos</string>
+    <string name="picker_level_half_hour">Uns 30 minutos, ou 5 km</string>
+    <string name="picker_level_hour">Unha hora</string>
+    <string name="picker_goal_question">Que che gustaría facer agora?</string>
+    <string name="picker_goal_further">Correr 10 km</string>
+    <string name="picker_goal_longer">Correr unha hora</string>
+    <string name="picker_goal_faster">Correr 5 km máis rápido</string>
+    <string name="picker_result_intro">Suxerímosche comezar con</string>
+    <string name="picker_choose">Comezar con este programa</string>
+    <string name="picker_see_all">Ver todos os programas</string>
+    <string name="home_help_me_choose">Axúdame a escoller</string>
 </resources>

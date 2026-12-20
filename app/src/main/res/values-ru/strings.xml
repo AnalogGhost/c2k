@@ -493,4 +493,20 @@
     <string name="reminder_title">Пора на пробежку</string>
     <string name="reminder_text_next_day">%1$s · Неделя %2$d, День %3$d · %4$d мин</string>
     <string name="reminder_text_generic">Сегодня один из ваших беговых дней. Выберите программу и вперёд.</string>
+
+    <!-- Program picker -->
+    <string name="picker_title">Подберите программу</string>
+    <string name="picker_level_question">Сколько вы можете бежать без остановки?</string>
+    <string name="picker_level_none">Пока и минуты не могу</string>
+    <string name="picker_level_minutes">Минуту-другую</string>
+    <string name="picker_level_half_hour">Около 30 минут, или 5 км</string>
+    <string name="picker_level_hour">Час</string>
+    <string name="picker_goal_question">Чего вы хотите добиться дальше?</string>
+    <string name="picker_goal_further">Пробежать 10 км</string>
+    <string name="picker_goal_longer">Бегать час</string>
+    <string name="picker_goal_faster">Бегать 5 км быстрее</string>
+    <string name="picker_result_intro">Советуем начать с программы</string>
+    <string name="picker_choose">Начать эту программу</string>
+    <string name="picker_see_all">Все программы</string>
+    <string name="home_help_me_choose">Помочь выбрать</string>
 </resources>
