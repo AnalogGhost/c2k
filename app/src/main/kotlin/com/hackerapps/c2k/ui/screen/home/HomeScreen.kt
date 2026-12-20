@@ -11,10 +11,12 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Close
+import androidx.compose.material.icons.filled.EmojiEvents
 import androidx.compose.material.icons.filled.FitnessCenter
 import androidx.compose.material.icons.filled.History
 import androidx.compose.material.icons.filled.MenuBook
@@ -55,6 +57,7 @@ import com.hackerapps.c2k.engine.ProgressionSuggestion
 import com.hackerapps.c2k.service.WorkoutService
 import com.hackerapps.c2k.ui.programDescRes
 import com.hackerapps.c2k.ui.programDayLabel
+import com.hackerapps.c2k.ui.programName
 import com.hackerapps.c2k.ui.programNameRes
 import com.hackerapps.c2k.ui.programPrereqRes
 import com.hackerapps.c2k.ui.screen.history.HistoryViewModel
@@ -156,6 +159,16 @@ fun HomeScreen(
                                 onContinueWorkout(it.programId, it.week, it.day)
                             }
                         }
+                    )
+                }
+            }
+
+            state.finishedProgram?.let { finished ->
+                item {
+                    FinishedProgramCard(
+                        finished = finished,
+                        onSelectProgram = onSelectProgram,
+                        onDismiss = vm::dismissContinue
                     )
                 }
             }
@@ -352,6 +365,47 @@ private fun ContinueWorkoutCard(next: NextWorkout, onClick: () -> Unit, onDismis
             )
             IconButton(onClick = onDismiss, modifier = Modifier.testTag("home_continue_dismiss")) {
                 Icon(Icons.Default.Close, contentDescription = stringResource(R.string.home_continue_dismiss))
+            }
+        }
+    }
+}
+
+@Composable
+private fun FinishedProgramCard(
+    finished: FinishedProgram,
+    onSelectProgram: (String) -> Unit,
+    onDismiss: () -> Unit
+) {
+    Card(
+        modifier = Modifier.fillMaxWidth().testTag("home_finished_program"),
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.secondaryContainer)
+    ) {
+        Column(Modifier.padding(16.dp)) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Icon(Icons.Default.EmojiEvents, contentDescription = null, tint = RunOrangeText)
+                Spacer(Modifier.width(12.dp))
+                Text(
+                    stringResource(R.string.celebration_title, programName(finished.programId)),
+                    style = MaterialTheme.typography.titleMedium,
+                    modifier = Modifier.weight(1f)
+                )
+                IconButton(onClick = onDismiss, modifier = Modifier.testTag("home_finished_dismiss")) {
+                    Icon(Icons.Default.Close, contentDescription = stringResource(R.string.home_continue_dismiss))
+                }
+            }
+            if (finished.nextPrograms.isEmpty()) {
+                Text(stringResource(R.string.home_finished_no_next), style = MaterialTheme.typography.bodyMedium)
+            } else {
+                Text(stringResource(R.string.celebration_next_title), style = MaterialTheme.typography.bodyMedium)
+                for (id in finished.nextPrograms) {
+                    Spacer(Modifier.height(8.dp))
+                    FilledTonalButton(
+                        onClick = { onSelectProgram(id) },
+                        modifier = Modifier.fillMaxWidth().testTag("home_finished_next_$id")
+                    ) {
+                        Text(programName(id))
+                    }
+                }
             }
         }
     }

@@ -120,4 +120,40 @@ class HomeViewModelTest {
         assertEquals(3, next?.week)
         assertEquals(1, next?.day)
     }
+
+    // --- finishedProgram ---
+
+    @Test
+    fun a_program_with_a_workout_left_is_not_finished() {
+        val p = plan(2)
+        val next = HomeViewModel.computeNextWorkout(p, setOf(1 to 1))
+        assertNull(HomeViewModel.finishedProgram(p, next))
+    }
+
+    @Test
+    fun a_new_program_is_not_finished() {
+        val p = plan(2)
+        assertNull(HomeViewModel.finishedProgram(p, HomeViewModel.computeNextWorkout(p, emptySet())))
+    }
+
+    @Test
+    fun once_the_last_day_is_done_the_program_is_finished_with_its_follow_ups() {
+        val p = com.hackerapps.c2k.data.model.Programs.C25K
+        val allDays = p.weeks.flatten().map { it.week to it.day }.toSet()
+        val finished = HomeViewModel.finishedProgram(p, HomeViewModel.computeNextWorkout(p, allDays))
+        assertEquals(
+            com.hackerapps.c2k.ui.screen.home.FinishedProgram(
+                p.programId,
+                com.hackerapps.c2k.data.model.Programs.nextPrograms(after = p.programId)
+            ),
+            finished
+        )
+    }
+
+    @Test
+    fun finishing_the_last_day_after_skipping_ahead_still_counts() {
+        val p = plan(2)
+        val finished = HomeViewModel.finishedProgram(p, HomeViewModel.computeNextWorkout(p, setOf(2 to 3)))
+        assertEquals("test", finished?.programId)
+    }
 }

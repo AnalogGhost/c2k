@@ -57,6 +57,7 @@ class HomeScreenTest {
             repo().observeAllSessions().first().forEach { repo().deleteSession(it.id) }
             // A repeated week or dismissal left by one test would change another's next workout.
             prefs().clearProgression()
+            prefs().clearLastProgramId()
         }
     }
 
@@ -105,6 +106,54 @@ class HomeScreenTest {
     fun program_list_is_displayed() {
         setContent()
         composeRule.onNodeWithText(string(R.string.program_c25k)).assertExists()
+    }
+
+    private fun finishProgram(programId: String) = runBlocking {
+        for (day in com.hackerapps.c2k.data.model.Programs.byId(programId).weeks.flatten()) {
+            val id = repo().startSession(programId, week = day.week, day = day.day)
+            repo().finishSession(id, durationSeconds = 600, distanceMeters = 0f, completed = true)
+        }
+        prefs().setLastProgramId(programId)
+    }
+
+    @Test
+    fun a_finished_program_suggests_what_to_run_next() {
+        finishProgram(com.hackerapps.c2k.data.model.Programs.ID_PRE_C25K)
+        var selected: String? = null
+        setContent(onSelectProgram = { selected = it })
+
+        composeRule.waitUntilAssertion {
+            composeRule.onNodeWithTag("home_finished_program").assertExists()
+        }
+        composeRule.onNodeWithText(string(R.string.celebration_title, string(R.string.program_pre_c25k))).assertExists()
+        composeRule.onNodeWithTag("home_continue_dismiss").assertDoesNotExist()
+
+        composeRule.onNodeWithTag("home_finished_next_C25K").performSemanticsAction(SemanticsActions.OnClick)
+        composeRule.runOnIdle { assertEquals("C25K", selected) }
+    }
+
+    @Test
+    fun a_program_with_no_follow_up_suggests_running_any_again() {
+        finishProgram(com.hackerapps.c2k.data.model.Programs.ID_BHM)
+        setContent()
+        composeRule.waitUntilAssertion {
+            composeRule.onNodeWithText(string(R.string.home_finished_no_next)).assertExists()
+        }
+    }
+
+    @Test
+    fun hiding_the_finished_card_clears_the_program() {
+        finishProgram(com.hackerapps.c2k.data.model.Programs.ID_PRE_C25K)
+        setContent()
+        composeRule.waitUntilAssertion {
+            composeRule.onNodeWithTag("home_finished_dismiss").assertExists()
+        }
+        composeRule.onNodeWithTag("home_finished_dismiss").performSemanticsAction(SemanticsActions.OnClick)
+
+        composeRule.waitUntilAssertion {
+            composeRule.onNodeWithTag("home_finished_program").assertDoesNotExist()
+        }
+        composeRule.waitUntil(10_000) { runBlocking { prefs().lastProgramId.first() == null } }
     }
 
     @Test

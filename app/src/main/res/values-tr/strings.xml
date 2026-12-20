@@ -487,4 +487,5 @@
     <string name="picker_choose">Bu programla başla</string>
     <string name="picker_see_all">Tüm programları gör</string>
     <string name="home_help_me_choose">Seçmeme yardım et</string>
+    <string name="home_finished_no_next">Herhangi bir programı yeniden koş ya da kendi antrenmanını oluştur.</string>
 </resources>

@@ -27,12 +27,18 @@ data class HomeUiState(
     val activeWorkoutInfo: WorkoutService.WorkoutInfo? = null,
     val nextWorkout: NextWorkout? = null,
     val suggestion: ProgressionSuggestion? = null,
-    val streak: Int = 0
+    val streak: Int = 0,
+    /** The runner's program, once its last workout is done; see [FinishedProgram]. */
+    val finishedProgram: FinishedProgram? = null
 )
+
+/** A program with nothing left to run, and the programs to suggest after it, closest fit first. */
+data class FinishedProgram(val programId: String, val nextPrograms: List<String>)
 
 private data class Progress(
     val nextWorkout: NextWorkout? = null,
-    val suggestion: ProgressionSuggestion? = null
+    val suggestion: ProgressionSuggestion? = null,
+    val finishedProgram: FinishedProgram? = null
 )
 
 class HomeViewModel(app: Application) : AndroidViewModel(app) {
@@ -53,7 +59,8 @@ class HomeViewModel(app: Application) : AndroidViewModel(app) {
             nextWorkout = next,
             suggestion = next?.let {
                 ProgressionAdvisor.suggest(plan, it.week, it.day, sessions, dismissedAt)
-            }
+            },
+            finishedProgram = finishedProgram(plan, next)
         )
     }
 
@@ -69,7 +76,8 @@ class HomeViewModel(app: Application) : AndroidViewModel(app) {
             workoutActive = active,
             activeWorkoutInfo = workoutInfo,
             nextWorkout = if (active) null else progress.nextWorkout,
-            suggestion = if (active) null else progress.suggestion
+            suggestion = if (active) null else progress.suggestion,
+            finishedProgram = if (active) null else progress.finishedProgram
         )
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), HomeUiState())
 
@@ -99,5 +107,13 @@ class HomeViewModel(app: Application) : AndroidViewModel(app) {
             repeated: RepeatedWeek? = null,
             sessions: List<WorkoutSessionEntity> = emptyList()
         ): NextWorkout? = NextWorkoutResolver.next(plan, completedDays, repeated, sessions)
+
+        /**
+         * The program is finished once nothing is left to run in it: [WorkoutPlan.nextWorkout]
+         * only runs out after the last day is done, since day one comes first for a new program.
+         */
+        internal fun finishedProgram(plan: WorkoutPlan, next: NextWorkout?): FinishedProgram? =
+            if (next != null) null
+            else FinishedProgram(plan.programId, Programs.nextPrograms(after = plan.programId))
     }
 }
