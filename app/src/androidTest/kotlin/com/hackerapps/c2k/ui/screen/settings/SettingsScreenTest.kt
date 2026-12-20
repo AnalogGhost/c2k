@@ -211,6 +211,18 @@ class SettingsScreenTest {
     }
 
     @Test
+    fun health_connect_is_offered_only_where_the_build_and_phone_have_it() {
+        setContent()
+        val app = ApplicationProvider.getApplicationContext<Application>()
+        val sync = (app as com.hackerapps.c2k.C2KApp).healthSync
+        if (sync.permissionRequest() != null && sync.isAvailable()) {
+            composeRule.onNodeWithTag("toggle_health_connect").performScrollTo().assertExists()
+        } else {
+            composeRule.onNodeWithTag("toggle_health_connect").assertDoesNotExist()
+        }
+    }
+
+    @Test
     fun a_rate_row_links_to_the_store() {
         setContent()
         composeRule.onNodeWithTag("button_rate").performScrollTo()

@@ -81,6 +81,7 @@ class UserPreferences(private val context: Context) {
         val REMINDER_MINUTE_OF_DAY   = intPreferencesKey("reminder_minute_of_day")
         // Set once the first-launch program picker has been answered or skipped.
         val PROGRAM_PICKER_DONE      = booleanPreferencesKey("program_picker_done")
+        val HEALTH_CONNECT_ENABLED   = booleanPreferencesKey("health_connect_enabled")
     }
 
     private val data: Flow<Preferences> = context.dataStore.data.recoverReadErrors()
@@ -312,6 +313,12 @@ class UserPreferences(private val context: Context) {
         require(minuteOfDay in 0 until 24 * 60) { "Not a time of day: $minuteOfDay" }
         context.dataStore.edit { it[REMINDER_MINUTE_OF_DAY] = minuteOfDay }
     }
+
+    val healthConnectEnabled: Flow<Boolean> = data
+        .map { it[HEALTH_CONNECT_ENABLED] ?: false }
+
+    suspend fun setHealthConnectEnabled(enabled: Boolean) =
+        context.dataStore.edit { it[HEALTH_CONNECT_ENABLED] = enabled }
 
     val programPickerDone: Flow<Boolean> = data
         .map { it[PROGRAM_PICKER_DONE] ?: false }

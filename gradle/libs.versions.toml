@@ -10,6 +10,7 @@ navigation = "2.8.9"
 coroutines = "1.9.0"
 datastore = "1.1.1"
 activityCompose = "1.10.1"
+healthConnect = "1.1.0"
 
 [libraries]
 compose-bom                      = { group = "androidx.compose",          name = "compose-bom",                    version.ref = "composeBom" }
@@ -35,6 +36,8 @@ room-testing                     = { group = "androidx.room",              name 
 
 kotlinx-coroutines-android       = { group = "org.jetbrains.kotlinx",     name = "kotlinx-coroutines-android",     version.ref = "coroutines" }
 kotlinx-coroutines-test          = { group = "org.jetbrains.kotlinx",     name = "kotlinx-coroutines-test",        version.ref = "coroutines" }
+
+health-connect-client            = { group = "androidx.health.connect",    name = "connect-client",                 version.ref = "healthConnect" }
 
 datastore-preferences            = { group = "androidx.datastore",         name = "datastore-preferences",          version.ref = "datastore" }
 

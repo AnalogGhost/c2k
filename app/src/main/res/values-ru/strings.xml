@@ -521,4 +521,14 @@
     <string name="widget_detail">Неделя %1$d, День %2$d · %3$d мин</string>
     <string name="shortcut_next_run_short">Пробежка</string>
     <string name="shortcut_next_run_long">Начать: Неделя %1$d, День %2$d</string>
+
+    <!-- Health Connect -->
+    <string name="settings_health_connect">Сохранять пробежки в Health Connect</string>
+    <string name="settings_health_connect_subtitle">Каждая завершённая пробежка со временем и дистанцией, чтобы её видели другие фитнес-приложения</string>
+    <string name="settings_health_connect_no_permission">Разрешение Health Connect выключено, поэтому пробежки туда не сохраняются.</string>
+    <string name="settings_health_connect_grant">Разрешить доступ</string>
+    <string name="health_privacy_title">Health Connect и ваши данные</string>
+    <string name="health_privacy_writes">Если включить «Сохранять пробежки в Health Connect», Starting Line записывает туда каждую завершённую пробежку: время начала и конца, программу и день, а также дистанцию, если её измерил GPS.</string>
+    <string name="health_privacy_no_reads">Starting Line ничего не читает из Health Connect. Если удалить пробежку из истории, она удаляется и из Health Connect.</string>
+    <string name="health_privacy_on_device">Health Connect хранит эти данные на телефоне. У Starting Line нет аккаунта и сервера, и приложение ничего не отправляет в интернет. Доступ можно отозвать в любой момент в Health Connect.</string>
 </resources>

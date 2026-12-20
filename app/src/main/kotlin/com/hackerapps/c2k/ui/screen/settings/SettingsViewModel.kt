@@ -120,6 +120,32 @@ class SettingsViewModel @JvmOverloads constructor(
         }
     }
 
+    val healthSync = (app as C2KApp).healthSync
+
+    val healthConnectEnabled = prefs.healthConnectEnabled
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), false)
+
+    // Rechecked when Settings opens and after each permission prompt, as the runner can withdraw
+    // it in Health Connect at any time.
+    private val _healthPermitted = MutableStateFlow(false)
+    val healthPermitted = _healthPermitted.asStateFlow()
+
+    fun refreshHealthPermission() {
+        viewModelScope.launch {
+            _healthPermitted.value = healthSync.isAvailable() && runCatching { healthSync.hasPermissions() }.getOrDefault(false)
+        }
+    }
+
+    fun setHealthConnectEnabled(enabled: Boolean) {
+        viewModelScope.launch { prefs.setHealthConnectEnabled(enabled) }
+    }
+
+    /** Turns saving on once the prompt grants everything; a refusal leaves it as it was. */
+    fun onHealthPermissionResult(granted: Boolean) {
+        _healthPermitted.value = granted
+        if (granted) setHealthConnectEnabled(true)
+    }
+
     val remindersEnabled = prefs.remindersEnabled
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), false)
 

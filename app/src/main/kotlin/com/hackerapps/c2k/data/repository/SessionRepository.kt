@@ -15,6 +15,15 @@ import com.hackerapps.c2k.location.DistanceCalculator
 // to verify WorkoutService's completion teardown still runs when the DB write throws.
 open class SessionRepository(private val db: AppDatabase) {
 
+    /** Told when a workout ends and when the runner deletes one; see C2KApp's health export. */
+    interface Listener {
+        fun onSessionFinished(session: WorkoutSessionEntity)
+        fun onSessionDeleted(sessionId: Long)
+    }
+
+    @Volatile
+    var listener: Listener? = null
+
     fun observeAllSessions(): Flow<List<WorkoutSessionEntity>> =
         db.sessionDao().observeAll()
 
@@ -40,14 +49,14 @@ open class SessionRepository(private val db: AppDatabase) {
         completed: Boolean
     ) {
         val existing = db.sessionDao().findById(sessionId) ?: return
-        db.sessionDao().update(
-            existing.copy(
-                completedAt = System.currentTimeMillis(),
-                durationSeconds = durationSeconds,
-                distanceMeters = distanceMeters,
-                completed = completed
-            )
+        val finished = existing.copy(
+            completedAt = System.currentTimeMillis(),
+            durationSeconds = durationSeconds,
+            distanceMeters = distanceMeters,
+            completed = completed
         )
+        db.sessionDao().update(finished)
+        listener?.onSessionFinished(finished)
     }
 
     /** Saves a running workout's progress so far, so it survives the app being closed. */
@@ -120,8 +129,10 @@ open class SessionRepository(private val db: AppDatabase) {
         }
     }
 
-    suspend fun deleteSession(sessionId: Long) =
+    suspend fun deleteSession(sessionId: Long) {
         db.sessionDao().deleteById(sessionId)
+        listener?.onSessionDeleted(sessionId)
+    }
 
     suspend fun resetProgress(programId: String) =
         db.sessionDao().deleteByProgramId(programId)

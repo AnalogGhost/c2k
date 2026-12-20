@@ -1,6 +1,13 @@
 package com.hackerapps.c2k
 
 import android.app.Application
+import android.util.Log
+import com.hackerapps.c2k.data.db.entity.WorkoutSessionEntity
+import com.hackerapps.c2k.data.health.HealthExporter
+import com.hackerapps.c2k.data.health.HealthSync
+import com.hackerapps.c2k.data.health.createHealthSync
+import com.hackerapps.c2k.ui.programDayLabel
+import com.hackerapps.c2k.utils.localized
 import com.hackerapps.c2k.data.db.AppDatabase
 import com.hackerapps.c2k.data.prefs.UserPreferences
 import com.hackerapps.c2k.data.repository.SessionRepository
@@ -17,7 +24,28 @@ import kotlinx.coroutines.launch
 class C2KApp : Application() {
 
     val database: AppDatabase by lazy { AppDatabase.create(this) }
-    val sessionRepository: SessionRepository by lazy { SessionRepository(database) }
+    val sessionRepository: SessionRepository by lazy {
+        SessionRepository(database).also { it.listener = healthListener }
+    }
+    val healthSync: HealthSync by lazy { createHealthSync(this) }
+    val healthExporter: HealthExporter by lazy {
+        HealthExporter(
+            sync = healthSync,
+            enabled = { UserPreferences(this).healthConnectEnabled.first() },
+            title = { programDayLabel(localized(), it.programId, it.week, it.day) },
+            onError = { Log.w("HealthExport", "Health Connect refused a write", it) }
+        )
+    }
+
+    // Off the caller's coroutine: a workout's teardown shouldn't wait on another app.
+    private val healthListener = object : SessionRepository.Listener {
+        override fun onSessionFinished(session: WorkoutSessionEntity) {
+            appScope.launch { healthExporter.exportFinished(session) }
+        }
+        override fun onSessionDeleted(sessionId: Long) {
+            appScope.launch { healthExporter.removeDeleted(sessionId) }
+        }
+    }
 
     private val appScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
 

@@ -113,6 +113,8 @@ fun SettingsScreen(
     val remindersEnabled     by vm.remindersEnabled.collectAsStateWithLifecycle()
     val reminderDays         by vm.reminderDays.collectAsStateWithLifecycle()
     val reminderMinuteOfDay  by vm.reminderMinuteOfDay.collectAsStateWithLifecycle()
+    val healthConnectEnabled by vm.healthConnectEnabled.collectAsStateWithLifecycle()
+    val healthPermitted      by vm.healthPermitted.collectAsStateWithLifecycle()
     val context = LocalContext.current
 
     val exportBackup = rememberLauncherForActivityResult(
@@ -133,6 +135,7 @@ fun SettingsScreen(
     }
     LaunchedEffect(Unit) {
         vm.refreshLanguage()
+        vm.refreshHealthPermission()
     }
 
     Scaffold(
@@ -448,6 +451,19 @@ fun SettingsScreen(
                 onUnitChange = vm::setWeightUnit
             )
             HorizontalDivider()
+            // Play builds with Health Connect on the phone only.
+            val healthRequest = vm.healthSync.permissionRequest()
+            if (healthRequest != null && vm.healthSync.isAvailable()) {
+                HealthConnectSetting(
+                    enabled = healthConnectEnabled,
+                    permitted = healthPermitted,
+                    permissions = vm.healthSync.permissions,
+                    permissionRequest = healthRequest,
+                    onEnabledChange = vm::setHealthConnectEnabled,
+                    onPermissionResult = vm::onHealthPermissionResult
+                )
+                HorizontalDivider()
+            }
             BackupSetting(
                 onExport = { exportBackup.launch(Backup.fileName(LocalDate.now())) },
                 // Some file managers label .json files as plain text or untyped.

@@ -499,4 +499,14 @@
     <string name="widget_detail">%1$d. Hafta, %2$d. Gün · %3$d dk</string>
     <string name="shortcut_next_run_short">Koşu</string>
     <string name="shortcut_next_run_long">%1$d. Hafta, %2$d. Günü başlat</string>
+
+    <!-- Health Connect -->
+    <string name="settings_health_connect">Koşuları Health Connect’e kaydet</string>
+    <string name="settings_health_connect_subtitle">Bitirdiğin her koşu, süresi ve mesafesiyle, diğer fitness uygulamaları görebilsin diye</string>
+    <string name="settings_health_connect_no_permission">Health Connect izni kapalı, bu yüzden koşular oraya kaydedilmiyor.</string>
+    <string name="settings_health_connect_grant">Erişime izin ver</string>
+    <string name="health_privacy_title">Health Connect ve verilerin</string>
+    <string name="health_privacy_writes">Koşuları Health Connect’e kaydet’i açtığında Starting Line bitirdiğin her koşuyu Health Connect’e yazar: başlangıç ve bitiş zamanı, program ve gün, GPS ölçtüyse mesafe.</string>
+    <string name="health_privacy_no_reads">Starting Line, Health Connect’ten hiçbir şey okumaz. Geçmişinden bir koşuyu silersen Health Connect’ten de kaldırılır.</string>
+    <string name="health_privacy_on_device">Health Connect bu verileri telefonunda tutar. Starting Line’ın hesabı ya da sunucusu yoktur ve internet üzerinden hiçbir şey göndermez. Erişimi istediğin zaman Health Connect’ten geri alabilirsin.</string>
 </resources>

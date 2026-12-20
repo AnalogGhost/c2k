@@ -153,6 +153,9 @@ dependencies {
     ksp(libs.room.compiler)
     implementation(libs.kotlinx.coroutines.android)
     implementation(libs.datastore.preferences)
+    // Play builds only: Health Connect isn't on F-Droid devices without Google's app, and F-Droid
+    // builds stay free of it.
+    "playImplementation"(libs.health.connect.client)
 
     debugImplementation(libs.compose.ui.tooling)
 

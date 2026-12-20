@@ -498,4 +498,14 @@
     <string name="widget_detail">Week %1$d, Day %2$d · %3$d min</string>
     <string name="shortcut_next_run_short">Next run</string>
     <string name="shortcut_next_run_long">Start Week %1$d, Day %2$d</string>
+
+    <!-- Health Connect -->
+    <string name="settings_health_connect">Save runs to Health Connect</string>
+    <string name="settings_health_connect_subtitle">Each run you finish, with its time and distance, so other fitness apps can see it</string>
+    <string name="settings_health_connect_no_permission">Health Connect permission is off, so runs aren\'t being saved there.</string>
+    <string name="settings_health_connect_grant">Allow access</string>
+    <string name="health_privacy_title">Health Connect and your data</string>
+    <string name="health_privacy_writes">When you turn on Save runs to Health Connect, Starting Line writes each run you finish to Health Connect: when it started and ended, the program and day, and the distance if GPS measured it.</string>
+    <string name="health_privacy_no_reads">Starting Line doesn\'t read anything from Health Connect. If you delete a run from your history, it\'s removed from Health Connect too.</string>
+    <string name="health_privacy_on_device">Health Connect keeps this data on your phone. Starting Line has no account or server and sends nothing over the internet. You can withdraw access at any time in Health Connect.</string>
 </resources>

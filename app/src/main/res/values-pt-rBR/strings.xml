@@ -508,4 +508,14 @@
     <string name="widget_detail">Semana %1$d, Dia %2$d · %3$d min</string>
     <string name="shortcut_next_run_short">Correr</string>
     <string name="shortcut_next_run_long">Começar Semana %1$d, Dia %2$d</string>
+
+    <!-- Health Connect -->
+    <string name="settings_health_connect">Salvar corridas no Health Connect</string>
+    <string name="settings_health_connect_subtitle">Cada corrida que você termina, com tempo e distância, para outros apps de exercício verem</string>
+    <string name="settings_health_connect_no_permission">A permissão do Health Connect está desativada, então as corridas não estão sendo salvas lá.</string>
+    <string name="settings_health_connect_grant">Permitir acesso</string>
+    <string name="health_privacy_title">Health Connect e seus dados</string>
+    <string name="health_privacy_writes">Quando você ativa Salvar corridas no Health Connect, o Starting Line grava cada corrida que você termina no Health Connect: início e fim, o programa e o dia, e a distância se o GPS a mediu.</string>
+    <string name="health_privacy_no_reads">O Starting Line não lê nada do Health Connect. Se você apagar uma corrida do histórico, ela também é removida do Health Connect.</string>
+    <string name="health_privacy_on_device">O Health Connect mantém esses dados no seu celular. O Starting Line não tem conta nem servidor e não envia nada pela internet. Você pode retirar o acesso a qualquer momento no Health Connect.</string>
 </resources>
