@@ -43,6 +43,7 @@ import com.hackerapps.c2k.data.model.WorkoutDay
 import com.hackerapps.c2k.data.prefs.CueStyle
 import com.hackerapps.c2k.data.prefs.UserPreferences
 import com.hackerapps.c2k.data.repository.SessionRepository
+import com.hackerapps.c2k.engine.LiveProgress
 import com.hackerapps.c2k.engine.SplitCueTracker
 import com.hackerapps.c2k.engine.WorkoutEngine
 import com.hackerapps.c2k.engine.WorkoutState
@@ -217,6 +218,9 @@ class WorkoutService : Service() {
     private lateinit var prefs: UserPreferences
     // Tag of the single cue notification currently posted, if any.
     private var cueTag: String? = null
+    // The intervals of the workout being run, after any skipped warm-up or cool-down, for the
+    // notification's progress bar.
+    private var liveIntervals: List<Interval> = emptyList()
 
     // The Job for handleStart()'s whole per-session setup, including the engine.state collector.
     // engine.stop() only cancels the tick loop, not this — without also cancelling this on manual
@@ -353,6 +357,7 @@ class WorkoutService : Service() {
             val effectiveWorkoutDay =
                 if (testWorkoutDayOverride != null) workoutDay.skipping(warmup = skipWarmup, cooldown = skipCooldown)
                 else Programs.byId(programId).workoutDay(week, day, skipWarmup, skipCooldown)
+            liveIntervals = effectiveWorkoutDay.intervals
 
             val hasLocationPermission = ContextCompat.checkSelfPermission(
                 this@WorkoutService, android.Manifest.permission.ACCESS_FINE_LOCATION
@@ -449,7 +454,7 @@ class WorkoutService : Service() {
                             }
                         }
                         is WorkoutState.Paused -> {
-                            updateNotificationPaused()
+                            updateNotificationPaused(state.snapshot)
                             // A paused run is the likeliest to be closed by Android: save it now.
                             checkpoint(state.snapshot)
                         }
@@ -700,29 +705,21 @@ class WorkoutService : Service() {
         )
     }
 
-    private fun buildNotification(text: String): Notification {
-        val openIntent = openAppIntent()
+    private fun buildNotification(text: String, live: LiveProgress? = null): Notification {
         val isPaused = ::engine.isInitialized && engine.state.value is WorkoutState.Paused
-        return NotificationCompat.Builder(this, CHANNEL_ID)
-            .setSmallIcon(R.drawable.ic_launcher_foreground)
-            .setContentTitle(getString(R.string.notification_title))
-            .setContentText(text)
-            .setContentIntent(openIntent)
-            .setOngoing(true)
-            .setSilent(true)
-            // No personal data here — just interval/time/progress — so show it in full on a
-            // locked screen instead of NotificationCompat's default VISIBILITY_PRIVATE, which
-            // Android redacts to "Content hidden" unless the user has separately opted in to
-            // showing all notification content on the lock screen.
-            .setVisibility(NotificationCompat.VISIBILITY_PUBLIC)
-            .addAction(
-                0,
-                if (isPaused) getString(R.string.notification_action_resume)
-                else getString(R.string.notification_action_pause),
-                actionPending(if (isPaused) ACTION_RESUME else ACTION_PAUSE)
+        return WorkoutNotification.build(
+            context = this,
+            channelId = CHANNEL_ID,
+            text = text,
+            live = live,
+            paused = isPaused,
+            open = openAppIntent(),
+            buttons = listOf(
+                if (isPaused) NotificationButton(getString(R.string.notification_action_resume), actionPending(ACTION_RESUME))
+                else NotificationButton(getString(R.string.notification_action_pause), actionPending(ACTION_PAUSE)),
+                NotificationButton(getString(R.string.notification_action_stop), actionPending(ACTION_STOP))
             )
-            .addAction(0, getString(R.string.notification_action_stop), actionPending(ACTION_STOP))
-            .build()
+        )
     }
 
     private fun updateNotification(state: WorkoutState.Active) {
@@ -735,12 +732,15 @@ class WorkoutService : Service() {
         )
         val text = "${intervalLabel(state.currentInterval.type)}  $time  •  $progress  •  $runsLeft"
         val nm = getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
-        nm.notify(NOTIFICATION_ID, buildNotification(text))
+        nm.notify(NOTIFICATION_ID, buildNotification(text, LiveProgress.of(liveIntervals, state)))
     }
 
-    private fun updateNotificationPaused() {
+    private fun updateNotificationPaused(snapshot: WorkoutState.Active) {
         val nm = getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
-        nm.notify(NOTIFICATION_ID, buildNotification(getString(R.string.workout_paused_notification)))
+        nm.notify(
+            NOTIFICATION_ID,
+            buildNotification(getString(R.string.workout_paused_notification), LiveProgress.of(liveIntervals, snapshot))
+        )
     }
 
     private fun intervalLabel(type: IntervalType): String = when (type) {

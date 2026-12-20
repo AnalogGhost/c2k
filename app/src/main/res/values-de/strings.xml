@@ -483,4 +483,5 @@
     <string name="picker_see_all">Alle Programme ansehen</string>
     <string name="home_help_me_choose">Hilf mir wählen</string>
     <string name="home_finished_no_next">Lauf ein Programm noch einmal oder stell dir dein eigenes Training zusammen.</string>
+    <string name="notification_chip_paused">Pause</string>
 </resources>

@@ -496,4 +496,5 @@
     <string name="picker_see_all">Ver todos los programas</string>
     <string name="home_help_me_choose">Ayúdame a elegir</string>
     <string name="home_finished_no_next">Repite cualquier programa o crea tu propio entrenamiento.</string>
+    <string name="notification_chip_paused">Pausa</string>
 </resources>

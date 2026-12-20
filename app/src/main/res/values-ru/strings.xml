@@ -510,4 +510,5 @@
     <string name="picker_see_all">Все программы</string>
     <string name="home_help_me_choose">Помочь выбрать</string>
     <string name="home_finished_no_next">Пройдите любую программу снова или составьте свою тренировку.</string>
+    <string name="notification_chip_paused">Пауза</string>
 </resources>

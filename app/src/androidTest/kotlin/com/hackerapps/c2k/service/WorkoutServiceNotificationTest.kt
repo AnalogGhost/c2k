@@ -240,6 +240,28 @@ class WorkoutServiceNotificationTest {
     }
 
     @Test
+    @androidx.test.filters.SdkSuppress(minSdkVersion = android.os.Build.VERSION_CODES.BAKLAVA)
+    fun a_running_workout_is_posted_as_a_live_update() {
+        WorkoutService.testWorkoutDayOverride = WorkoutDay(
+            week = 1, day = 1,
+            intervals = listOf(Interval(IntervalType.RUN, 30), Interval(IntervalType.WALK, 30))
+        )
+        startWorkout()
+
+        fun ongoing() = notificationManager.activeNotifications.firstOrNull { it.id == ongoingNotificationId }?.notification
+        assertTrue(
+            "Expected a progress-style ongoing notification, got: ${ongoing()?.extras}",
+            waitUntil {
+                ongoing()?.extras?.getString(Notification.EXTRA_TEMPLATE) == Notification.ProgressStyle::class.java.name
+            }
+        )
+        val n = ongoing()!!
+        assertTrue(n.extras.getBoolean(WorkoutNotification.EXTRA_REQUEST_PROMOTED_ONGOING))
+        assertTrue(n.hasPromotableCharacteristics())
+        assertTrue("chip shows the time left: ${n.shortCriticalText}", n.shortCriticalText?.matches(Regex("""0:\d\d""")) == true)
+    }
+
+    @Test
     fun ongoing_notification_shows_remaining_run_intervals() {
         // WARMUP first so the notification reflects both RUN intervals before either has started.
         WorkoutService.testWorkoutDayOverride = WorkoutDay(
