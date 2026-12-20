@@ -460,4 +460,15 @@
     <string name="celebration_week_three_title">3. hafta tamam!</string>
     <string name="celebration_week_three_message">Starting Line işine yarıyorsa, paylaşman veya değerlendirmen diğer yeni başlayanların onu bulmasına yardım eder.</string>
     <string name="celebration_share_text_week_three">Starting Line ile %1$s programının üç haftasını tamamladım. Starting Line reklamsız, takipsiz, ücretsiz ve açık kaynaklı bir koşu koçu: https://hackerapps.com/apps/starting-line/</string>
+
+    <!-- Run reminders -->
+    <string name="settings_reminders">Koşu hatırlatıcıları</string>
+    <string name="settings_reminders_subtitle">Koşmayı planladığın günlerde bir bildirim</string>
+    <string name="settings_reminder_time">Hatırlatma saati</string>
+    <string name="settings_reminders_no_days">Hatırlatma almak için en az bir gün seç.</string>
+    <string name="settings_reminders_notifications_off">Starting Line için bildirimler kapalı, bu yüzden hatırlatıcılar görünemez. Android ayarlarından aç.</string>
+    <string name="reminder_channel_name">Koşu hatırlatıcıları</string>
+    <string name="reminder_title">Koşu zamanı</string>
+    <string name="reminder_text_next_day">%1$s · %2$d. Hafta, %3$d. Gün · %4$d dk</string>
+    <string name="reminder_text_generic">Bugün koşu günlerinden biri. Bir program seç ve yola çık.</string>
 </resources>

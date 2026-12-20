@@ -28,7 +28,10 @@ import com.hackerapps.c2k.data.prefs.WeightUnit
 import com.hackerapps.c2k.engine.tone.Chime
 import com.hackerapps.c2k.engine.tone.TonePlayer
 import com.hackerapps.c2k.engine.tts.TtsManager
+import com.hackerapps.c2k.engine.RunReminders
+import com.hackerapps.c2k.service.RunReminderScheduler
 import com.hackerapps.c2k.service.VibrationPatterns
+import java.time.DayOfWeek
 import com.hackerapps.c2k.service.VibrationPlayer
 import com.hackerapps.c2k.engine.tts.DiagnosticTts
 import com.hackerapps.c2k.engine.tts.TtsDiagnosticResult
@@ -116,6 +119,32 @@ class SettingsViewModel @JvmOverloads constructor(
             }
         }
     }
+
+    val remindersEnabled = prefs.remindersEnabled
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), false)
+
+    val reminderDays = prefs.reminderDays
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), RunReminders.DEFAULT_DAYS)
+
+    val reminderMinuteOfDay = prefs.reminderMinuteOfDay
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), RunReminders.DEFAULT_MINUTE_OF_DAY)
+
+    // Each change sets the reminder alarm again, or cancels it.
+    private fun changeReminders(change: suspend () -> Unit) {
+        viewModelScope.launch {
+            change()
+            RunReminderScheduler.reschedule(getApplication())
+        }
+    }
+
+    fun setRemindersEnabled(enabled: Boolean) = changeReminders { prefs.setRemindersEnabled(enabled) }
+
+    fun toggleReminderDay(day: DayOfWeek) = changeReminders {
+        val days = prefs.reminderDays.first()
+        prefs.setReminderDays(if (day in days) days - day else days + day)
+    }
+
+    fun setReminderMinuteOfDay(minuteOfDay: Int) = changeReminders { prefs.setReminderMinuteOfDay(minuteOfDay) }
 
     val ttsEnabled = prefs.ttsEnabled
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), true)

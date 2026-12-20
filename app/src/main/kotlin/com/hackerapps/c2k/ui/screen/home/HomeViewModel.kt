@@ -10,22 +10,15 @@ import kotlinx.coroutines.launch
 import com.hackerapps.c2k.C2KApp
 import com.hackerapps.c2k.data.db.entity.WorkoutSessionEntity
 import com.hackerapps.c2k.data.model.Programs
-import com.hackerapps.c2k.data.model.WorkoutDay
 import com.hackerapps.c2k.data.model.WorkoutPlan
 import com.hackerapps.c2k.data.prefs.RepeatedWeek
 import com.hackerapps.c2k.data.prefs.UserPreferences
+import com.hackerapps.c2k.engine.NextWorkout
+import com.hackerapps.c2k.engine.NextWorkoutResolver
 import com.hackerapps.c2k.engine.ProgressionAdvisor
 import com.hackerapps.c2k.engine.ProgressionSuggestion
 import com.hackerapps.c2k.engine.StreakCalculator
 import com.hackerapps.c2k.service.WorkoutService
-
-data class NextWorkout(
-    val programId: String,
-    val displayName: String,
-    val week: Int,
-    val day: Int,
-    val workoutDay: WorkoutDay
-)
 
 data class HomeUiState(
     val programs: List<WorkoutPlan> = Programs.all(),
@@ -54,10 +47,7 @@ class HomeViewModel(app: Application) : AndroidViewModel(app) {
         repo.observeAllSessions()
     ) { lastProgId, repeated, dismissedAt, sessions ->
         val plan = Programs.all().find { it.programId == lastProgId } ?: return@combine Progress()
-        val completedDays = sessions
-            .filter { it.programId == plan.programId && it.completed }
-            .map { it.week to it.day }
-            .toSet()
+        val completedDays = NextWorkoutResolver.completedDays(plan, sessions)
         val next = computeNextWorkout(plan, completedDays, repeated, sessions)
         Progress(
             nextWorkout = next,
@@ -108,14 +98,6 @@ class HomeViewModel(app: Application) : AndroidViewModel(app) {
             completedDays: Set<Pair<Int, Int>>,
             repeated: RepeatedWeek? = null,
             sessions: List<WorkoutSessionEntity> = emptyList()
-        ): NextWorkout? {
-            // A week the runner chose to repeat comes first; once it's done again, the plan's
-            // usual next workout (the day they were stuck on) takes over.
-            val (week, day) = ProgressionAdvisor.nextInRepeatedWeek(plan, repeated, sessions)
-                ?: plan.nextWorkout(completedDays)
-                ?: return null
-            return NextWorkout(plan.programId, plan.displayName, week, day,
-                plan.weeks[week - 1][day - 1])
-        }
+        ): NextWorkout? = NextWorkoutResolver.next(plan, completedDays, repeated, sessions)
     }
 }

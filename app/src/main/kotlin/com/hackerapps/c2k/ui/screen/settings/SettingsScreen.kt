@@ -110,6 +110,9 @@ fun SettingsScreen(
     val weightUnit           by vm.weightUnit.collectAsStateWithLifecycle()
     val currentLanguageTag   by vm.currentLanguageTag.collectAsStateWithLifecycle()
     val backupMessage        by vm.backupMessage.collectAsStateWithLifecycle()
+    val remindersEnabled     by vm.remindersEnabled.collectAsStateWithLifecycle()
+    val reminderDays         by vm.reminderDays.collectAsStateWithLifecycle()
+    val reminderMinuteOfDay  by vm.reminderMinuteOfDay.collectAsStateWithLifecycle()
     val context = LocalContext.current
 
     val exportBackup = rememberLauncherForActivityResult(
@@ -160,6 +163,15 @@ fun SettingsScreen(
             LanguageSetting(
                 currentTag = currentLanguageTag,
                 onTagChange = vm::setLanguage
+            )
+            HorizontalDivider()
+            RemindersSetting(
+                enabled = remindersEnabled,
+                days = reminderDays,
+                minuteOfDay = reminderMinuteOfDay,
+                onEnabledChange = vm::setRemindersEnabled,
+                onToggleDay = vm::toggleReminderDay,
+                onTimeChange = vm::setReminderMinuteOfDay
             )
             HorizontalDivider()
             SettingsToggle(

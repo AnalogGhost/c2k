@@ -469,4 +469,15 @@
     <string name="celebration_week_three_title">Semaine 3 terminée !</string>
     <string name="celebration_week_three_message">Si Starting Line vous aide, le partager ou le noter aide d\'autres débutants à le trouver.</string>
     <string name="celebration_share_text_week_three">J\'en suis à trois semaines de %1$s avec Starting Line, un coach de course gratuit et open source, sans pub ni pistage : https://hackerapps.com/apps/starting-line/</string>
+
+    <!-- Run reminders -->
+    <string name="settings_reminders">Rappels de course</string>
+    <string name="settings_reminders_subtitle">Une notification les jours où vous prévoyez de courir</string>
+    <string name="settings_reminder_time">Heure du rappel</string>
+    <string name="settings_reminders_no_days">Choisissez au moins un jour pour recevoir des rappels.</string>
+    <string name="settings_reminders_notifications_off">Les notifications de Starting Line sont désactivées, les rappels ne peuvent donc pas s\'afficher. Activez-les dans les paramètres d\'Android.</string>
+    <string name="reminder_channel_name">Rappels de course</string>
+    <string name="reminder_title">C\'est l\'heure de courir</string>
+    <string name="reminder_text_next_day">%1$s · Semaine %2$d, Jour %3$d · %4$d min</string>
+    <string name="reminder_text_generic">Aujourd\'hui est l\'un de vos jours de course. Choisissez un programme et c\'est parti.</string>
 </resources>

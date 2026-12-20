@@ -50,6 +50,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import com.hackerapps.c2k.R
 import com.hackerapps.c2k.data.db.entity.WorkoutSessionEntity
 import com.hackerapps.c2k.data.model.WorkoutPlan
+import com.hackerapps.c2k.engine.NextWorkout
 import com.hackerapps.c2k.engine.ProgressionSuggestion
 import com.hackerapps.c2k.service.WorkoutService
 import com.hackerapps.c2k.ui.programDescRes

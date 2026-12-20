@@ -4,6 +4,7 @@ import android.app.Application
 import com.hackerapps.c2k.data.db.AppDatabase
 import com.hackerapps.c2k.data.prefs.UserPreferences
 import com.hackerapps.c2k.data.repository.SessionRepository
+import com.hackerapps.c2k.service.RunReminderScheduler
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -27,6 +28,8 @@ class C2KApp : Application() {
         // One-time cleanup of distances inflated by faulty GPS data recorded before the
         // implied-speed filter existed (issue #30). Flag is set only after a full pass, so
         // an interrupted run simply retries on next launch.
+        // Keeps the run reminder alarm in step with the settings, for instance after a restore.
+        appScope.launch { RunReminderScheduler.reschedule(this@C2KApp) }
         appScope.launch {
             val prefs = UserPreferences(this@C2KApp)
             if (!prefs.gpsDistancesRecomputed.first()) {

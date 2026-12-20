@@ -1,12 +1,18 @@
 package com.hackerapps.c2k.ui.screen.settings
 
+import android.Manifest
 import android.app.Application
+import androidx.test.rule.GrantPermissionRule
+import com.hackerapps.c2k.service.RunReminderScheduler
+import java.time.DayOfWeek
 import androidx.activity.ComponentActivity
 import androidx.compose.ui.test.assertContentDescriptionEquals
 import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.assertIsOff
 import androidx.compose.ui.test.assertIsOn
+import androidx.compose.ui.test.assertIsSelected
+import androidx.compose.ui.test.assertIsNotSelected
 import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assert
 import androidx.compose.ui.semantics.SemanticsActions
@@ -82,6 +88,10 @@ class SettingsScreenTest {
     @get:Rule
     val composeRule = createAndroidComposeRule<ComponentActivity>()
 
+    // Turning reminders on asks for it otherwise, and the system dialog would cover the screen.
+    @get:Rule
+    val notifications: GrantPermissionRule = GrantPermissionRule.grant(Manifest.permission.POST_NOTIFICATIONS)
+
     // Resets every setting to the same defaults SettingsViewModel falls back to, so tests are
     // isolated regardless of execution order (DataStore persists across tests within a run).
     @Before
@@ -113,6 +123,10 @@ class SettingsScreenTest {
             prefs.setSkipCooldown(false)
             prefs.setWeightKg(70f)
             prefs.setWeightUnit(WeightUnit.KG)
+            prefs.setRemindersEnabled(false)
+            prefs.setReminderDays(setOf(DayOfWeek.MONDAY, DayOfWeek.WEDNESDAY, DayOfWeek.FRIDAY))
+            prefs.setReminderMinuteOfDay(18 * 60)
+            RunReminderScheduler.reschedule(app)
         }
     }
 
@@ -137,6 +151,63 @@ class SettingsScreenTest {
         composeRule.onNodeWithText(string(R.string.settings_skip_cooldown)).assertExists()
         composeRule.onNodeWithText(string(R.string.settings_keep_screen_on)).assertExists()
         composeRule.onNodeWithText(string(R.string.settings_weight)).assertExists()
+    }
+
+    @Test
+    fun reminder_days_and_time_show_only_once_reminders_are_on() {
+        setContent()
+        composeRule.onNodeWithTag("reminder_time").assertDoesNotExist()
+
+        composeRule.onNodeWithTag("toggle_reminders").performScrollTo().performClick()
+
+        composeRule.waitUntilAssertion {
+            composeRule.onNodeWithTag("reminder_time").assertExists()
+        }
+        composeRule.onNodeWithTag("reminder_day_MONDAY").assertIsSelected()
+        composeRule.onNodeWithTag("reminder_day_TUESDAY").assertIsNotSelected()
+        val app = ApplicationProvider.getApplicationContext<Application>()
+        composeRule.waitUntil(10_000) { runBlocking { UserPreferences(app).remindersEnabled.first() } }
+        composeRule.waitUntil(10_000) { RunReminderScheduler.isScheduled(app) }
+    }
+
+    @Test
+    fun tapping_a_reminder_day_picks_or_unpicks_it() {
+        runBlocking {
+            UserPreferences(ApplicationProvider.getApplicationContext<Application>()).setRemindersEnabled(true)
+        }
+        setContent()
+        val prefs = UserPreferences(ApplicationProvider.getApplicationContext<Application>())
+
+        composeRule.onNodeWithTag("reminder_day_TUESDAY").performScrollTo().performClick()
+        composeRule.waitUntil(10_000) { runBlocking { DayOfWeek.TUESDAY in prefs.reminderDays.first() } }
+
+        composeRule.onNodeWithTag("reminder_day_MONDAY").performScrollTo().performClick()
+        composeRule.waitUntil(10_000) { runBlocking { DayOfWeek.MONDAY !in prefs.reminderDays.first() } }
+        composeRule.onNodeWithTag("reminder_day_TUESDAY").assertIsSelected()
+    }
+
+    @Test
+    fun unpicking_every_day_explains_that_no_reminder_will_come() {
+        runBlocking {
+            val prefs = UserPreferences(ApplicationProvider.getApplicationContext<Application>())
+            prefs.setRemindersEnabled(true)
+            prefs.setReminderDays(emptySet())
+        }
+        setContent()
+        composeRule.waitUntilAssertion {
+            composeRule.onNodeWithText(string(R.string.settings_reminders_no_days)).assertExists()
+        }
+    }
+
+    @Test
+    fun the_reminder_time_is_picked_in_a_dialog() {
+        runBlocking {
+            UserPreferences(ApplicationProvider.getApplicationContext<Application>()).setRemindersEnabled(true)
+        }
+        setContent()
+        composeRule.onNodeWithTag("reminder_time").performScrollTo().performClick()
+        composeRule.onNodeWithTag("reminder_time_confirm").assertExists().performClick()
+        composeRule.onNodeWithTag("reminder_time_confirm").assertDoesNotExist()
     }
 
     @Test

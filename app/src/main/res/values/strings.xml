@@ -459,4 +459,15 @@
     <string name="celebration_week_three_title">Week 3 done!</string>
     <string name="celebration_week_three_message">If Starting Line is helping, sharing or rating it helps other beginners find it.</string>
     <string name="celebration_share_text_week_three">I\'m three weeks into %1$s with Starting Line, a free open-source running coach with no ads or tracking: https://hackerapps.com/apps/starting-line/</string>
+
+    <!-- Run reminders -->
+    <string name="settings_reminders">Run reminders</string>
+    <string name="settings_reminders_subtitle">A notification on the days you plan to run</string>
+    <string name="settings_reminder_time">Reminder time</string>
+    <string name="settings_reminders_no_days">Pick at least one day to get reminders.</string>
+    <string name="settings_reminders_notifications_off">Notifications are off for Starting Line, so reminders can\'t appear. Turn them on in Android settings.</string>
+    <string name="reminder_channel_name">Run reminders</string>
+    <string name="reminder_title">Time for your run</string>
+    <string name="reminder_text_next_day">%1$s · Week %2$d, Day %3$d · %4$d min</string>
+    <string name="reminder_text_generic">Today is one of your run days. Pick a program and head out.</string>
 </resources>

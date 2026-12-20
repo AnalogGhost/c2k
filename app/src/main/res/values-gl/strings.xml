@@ -458,4 +458,15 @@
     <string name="celebration_week_three_title">Semana 3 feita!</string>
     <string name="celebration_week_three_message">Se Starting Line che está a axudar, compartilo ou valoralo axuda a outros principiantes a atopalo.</string>
     <string name="celebration_share_text_week_three">Levo tres semanas de %1$s con Starting Line, un adestrador de carreira gratuíto e de código aberto, sen anuncios nin rastrexo: https://hackerapps.com/apps/starting-line/</string>
+
+    <!-- Run reminders -->
+    <string name="settings_reminders">Recordatorios para correr</string>
+    <string name="settings_reminders_subtitle">Unha notificación os días que queres correr</string>
+    <string name="settings_reminder_time">Hora do recordatorio</string>
+    <string name="settings_reminders_no_days">Escolle polo menos un día para recibir recordatorios.</string>
+    <string name="settings_reminders_notifications_off">As notificacións de Starting Line están desactivadas, así que non aparecerán recordatorios. Actívaas nos axustes de Android.</string>
+    <string name="reminder_channel_name">Recordatorios para correr</string>
+    <string name="reminder_title">É hora de correr</string>
+    <string name="reminder_text_next_day">%1$s · Semana %2$d, Día %3$d · %4$d min</string>
+    <string name="reminder_text_generic">Hoxe é un dos teus días de correr. Escolle un programa e sae.</string>
 </resources>

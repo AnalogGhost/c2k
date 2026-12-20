@@ -2,6 +2,7 @@ package com.hackerapps.c2k.data.prefs
 
 import android.content.Context
 import com.hackerapps.c2k.data.model.CustomWorkout
+import com.hackerapps.c2k.engine.RunReminders
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.booleanPreferencesKey
@@ -18,6 +19,7 @@ import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.retry
 import java.io.IOException
+import java.time.DayOfWeek
 
 private val Context.dataStore: DataStore<Preferences> by preferencesDataStore(name = "c2k_prefs")
 
@@ -73,6 +75,10 @@ class UserPreferences(private val context: Context) {
         // "programId|week|sinceMillis", set when the runner accepts a suggestion to repeat a week.
         val REPEATED_WEEK            = stringPreferencesKey("repeated_week")
         val PROGRESSION_DISMISSED_AT = longPreferencesKey("progression_dismissed_at")
+        val REMINDERS_ENABLED        = booleanPreferencesKey("reminders_enabled")
+        // ISO day numbers, see RunReminders.encodeDays. Empty when the runner unpicks every day.
+        val REMINDER_DAYS            = stringPreferencesKey("reminder_days")
+        val REMINDER_MINUTE_OF_DAY   = intPreferencesKey("reminder_minute_of_day")
     }
 
     private val data: Flow<Preferences> = context.dataStore.data.recoverReadErrors()
@@ -283,6 +289,27 @@ class UserPreferences(private val context: Context) {
 
     suspend fun setProgressionDismissedAt(millis: Long) =
         context.dataStore.edit { it[PROGRESSION_DISMISSED_AT] = millis }
+
+    val remindersEnabled: Flow<Boolean> = data
+        .map { it[REMINDERS_ENABLED] ?: false }
+
+    suspend fun setRemindersEnabled(enabled: Boolean) =
+        context.dataStore.edit { it[REMINDERS_ENABLED] = enabled }
+
+    val reminderDays: Flow<Set<DayOfWeek>> = data
+        .map { RunReminders.decodeDays(it[REMINDER_DAYS]) }
+
+    suspend fun setReminderDays(days: Set<DayOfWeek>) =
+        context.dataStore.edit { it[REMINDER_DAYS] = RunReminders.encodeDays(days) }
+
+    /** Minutes after local midnight. */
+    val reminderMinuteOfDay: Flow<Int> = data
+        .map { prefs -> prefs[REMINDER_MINUTE_OF_DAY]?.takeIf { it in 0 until 24 * 60 } ?: RunReminders.DEFAULT_MINUTE_OF_DAY }
+
+    suspend fun setReminderMinuteOfDay(minuteOfDay: Int) {
+        require(minuteOfDay in 0 until 24 * 60) { "Not a time of day: $minuteOfDay" }
+        context.dataStore.edit { it[REMINDER_MINUTE_OF_DAY] = minuteOfDay }
+    }
 
     // Run when a program's progress is reset, so a repeated week doesn't outlive the history it
     // was based on.
