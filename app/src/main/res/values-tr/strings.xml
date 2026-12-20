@@ -489,4 +489,14 @@
     <string name="home_help_me_choose">Seçmeme yardım et</string>
     <string name="home_finished_no_next">Herhangi bir programı yeniden koş ya da kendi antrenmanını oluştur.</string>
     <string name="notification_chip_paused">Durdu</string>
+
+    <!-- Home-screen widget and quick start -->
+    <string name="widget_label">Sonraki koşu</string>
+    <string name="widget_description">Sonraki antrenmanın ve onu başlatan bir düğme</string>
+    <string name="widget_start">Başla</string>
+    <string name="widget_open">Aç</string>
+    <string name="widget_no_program">Başlamak için bir program seç</string>
+    <string name="widget_detail">%1$d. Hafta, %2$d. Gün · %3$d dk</string>
+    <string name="shortcut_next_run_short">Koşu</string>
+    <string name="shortcut_next_run_long">%1$d. Hafta, %2$d. Günü başlat</string>
 </resources>

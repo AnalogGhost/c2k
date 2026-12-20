@@ -12,6 +12,7 @@ import androidx.compose.ui.platform.LocalContext
 import com.hackerapps.c2k.C2KApp
 import com.hackerapps.c2k.data.prefs.UserPreferences
 import com.hackerapps.c2k.engine.ProgramRecommender
+import com.hackerapps.c2k.ui.QuickStart
 import com.hackerapps.c2k.ui.screen.picker.ProgramPickerScreen
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
@@ -56,7 +57,7 @@ suspend fun shouldOfferProgramPicker(context: Context): Boolean {
 }
 
 @Composable
-fun NavGraph() {
+fun NavGraph(quickStartRequested: Boolean = false, onQuickStartHandled: () -> Unit = {}) {
     val context = LocalContext.current
     // Decided once, before anything shows, so a new runner never sees home flash first. Saved, so
     // the graph keeps the same start destination when the activity is recreated.
@@ -76,6 +77,19 @@ fun NavGraph() {
         scope.launch { UserPreferences(context).setProgramPickerDone() }
         navController.navigate(Routes.HOME) { popUpTo(navController.graph.id) { inclusive = true } }
         programId?.let { navController.navigate(Routes.program(it)) }
+    }
+
+    // A widget, shortcut or reminder asked for the next workout: open it over home. With no
+    // workout to start (no program, or it's finished) home is the right place to land.
+    LaunchedEffect(quickStartRequested) {
+        if (!quickStartRequested) return@LaunchedEffect
+        QuickStart.target(context)?.let { target ->
+            navController.navigate(Routes.workout(target.programId, target.week, target.day)) {
+                popUpTo(Routes.HOME)
+                launchSingleTop = true
+            }
+        }
+        onQuickStartHandled()
     }
 
     NavHost(navController = navController, startDestination = start) {

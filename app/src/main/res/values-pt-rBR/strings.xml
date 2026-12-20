@@ -498,4 +498,14 @@
     <string name="home_help_me_choose">Me ajude a escolher</string>
     <string name="home_finished_no_next">Repita qualquer programa ou monte seu próprio treino.</string>
     <string name="notification_chip_paused">Pausa</string>
+
+    <!-- Home-screen widget and quick start -->
+    <string name="widget_label">Próxima corrida</string>
+    <string name="widget_description">Seu próximo treino, com um botão para começar</string>
+    <string name="widget_start">Começar</string>
+    <string name="widget_open">Abrir</string>
+    <string name="widget_no_program">Escolha um programa para começar</string>
+    <string name="widget_detail">Semana %1$d, Dia %2$d · %3$d min</string>
+    <string name="shortcut_next_run_short">Correr</string>
+    <string name="shortcut_next_run_long">Começar Semana %1$d, Dia %2$d</string>
 </resources>

@@ -116,6 +116,16 @@ class RunReminderSchedulerTest {
     }
 
     @Test
+    fun a_reminder_for_a_program_day_can_start_it_straight_away() {
+        val next = com.hackerapps.c2k.engine.NextWorkoutResolver.next(Programs.C25K, emptySet())
+        val n = RunReminderScheduler.buildNotification(app, com.hackerapps.c2k.engine.RunReminders.message(next))
+        assertEquals(listOf(app.getString(R.string.widget_start)), n.actions.map { it.title.toString() })
+
+        val generic = RunReminderScheduler.buildNotification(app, com.hackerapps.c2k.engine.ReminderMessage.Generic)
+        assertNull(generic.actions)
+    }
+
+    @Test
     fun without_a_program_the_reminder_is_a_plain_nudge() = runBlocking {
         prefs.setRemindersEnabled(true)
 

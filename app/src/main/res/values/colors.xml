@@ -1,4 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <color name="splash_background">#FFFFFFFF</color>
+    <!-- Home-screen widget. White on the button colour is 6:1. -->
+    <color name="widget_background">#FFFFFBFE</color>
+    <color name="widget_text">#FF1C1B1F</color>
+    <color name="widget_text_secondary">#FF49454F</color>
+    <color name="widget_button">#FFA8380A</color>
 </resources>

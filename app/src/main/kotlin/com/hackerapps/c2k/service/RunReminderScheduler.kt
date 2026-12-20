@@ -18,6 +18,7 @@ import com.hackerapps.c2k.engine.NextWorkoutResolver
 import com.hackerapps.c2k.engine.ReminderMessage
 import com.hackerapps.c2k.engine.RunReminders
 import com.hackerapps.c2k.ui.MainActivity
+import com.hackerapps.c2k.ui.QuickStart
 import com.hackerapps.c2k.ui.programName
 import com.hackerapps.c2k.utils.localized
 import kotlinx.coroutines.CoroutineScope
@@ -122,6 +123,15 @@ object RunReminderScheduler {
             .setContentIntent(open)
             .setAutoCancel(true)
             .setCategory(NotificationCompat.CATEGORY_REMINDER)
+            .apply {
+                if (message is ReminderMessage.NextDay) {
+                    val start = PendingIntent.getActivity(
+                        context, REQUEST_CODE + 1, QuickStart.intent(context),
+                        PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT
+                    )
+                    addAction(0, context.getString(R.string.widget_start), start)
+                }
+            }
             .build()
     }
 

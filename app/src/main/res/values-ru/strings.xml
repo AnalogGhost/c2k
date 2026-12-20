@@ -511,4 +511,14 @@
     <string name="home_help_me_choose">Помочь выбрать</string>
     <string name="home_finished_no_next">Пройдите любую программу снова или составьте свою тренировку.</string>
     <string name="notification_chip_paused">Пауза</string>
+
+    <!-- Home-screen widget and quick start -->
+    <string name="widget_label">Следующая пробежка</string>
+    <string name="widget_description">Следующая тренировка и кнопка, чтобы её начать</string>
+    <string name="widget_start">Начать</string>
+    <string name="widget_open">Открыть</string>
+    <string name="widget_no_program">Выберите программу, чтобы начать</string>
+    <string name="widget_detail">Неделя %1$d, День %2$d · %3$d мин</string>
+    <string name="shortcut_next_run_short">Пробежка</string>
+    <string name="shortcut_next_run_long">Начать: Неделя %1$d, День %2$d</string>
 </resources>

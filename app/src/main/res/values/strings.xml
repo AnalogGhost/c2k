@@ -488,4 +488,14 @@
     <string name="home_help_me_choose">Help me choose</string>
     <string name="home_finished_no_next">Run any program again, or build your own workout.</string>
     <string name="notification_chip_paused">Paused</string>
+
+    <!-- Home-screen widget and quick start -->
+    <string name="widget_label">Next run</string>
+    <string name="widget_description">Your next workout, with a button to start it</string>
+    <string name="widget_start">Start</string>
+    <string name="widget_open">Open</string>
+    <string name="widget_no_program">Pick a program to get started</string>
+    <string name="widget_detail">Week %1$d, Day %2$d · %3$d min</string>
+    <string name="shortcut_next_run_short">Next run</string>
+    <string name="shortcut_next_run_long">Start Week %1$d, Day %2$d</string>
 </resources>
