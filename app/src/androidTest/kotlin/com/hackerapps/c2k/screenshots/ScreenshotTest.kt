@@ -248,13 +248,20 @@ class ScreenshotTest {
         capture("01_workout")
 
         // The same workout in the notification shade, as a Live Update on Android 16.
-        device.openNotification()
-        device.wait(Until.hasObject(By.pkg("com.android.systemui").textContains(string(R.string.app_name))), 5_000)
+        // The shade doesn't always open on the first pull, so check it shows the workout, and
+        // never capture the workout screen in its place.
+        val inShade = By.pkg("com.android.systemui").textContains(string(R.string.app_name))
+        repeat(3) {
+            if (device.hasObject(inShade)) return@repeat
+            device.openNotification()
+            device.wait(Until.hasObject(inShade), 5_000)
+        }
+        check(device.hasObject(inShade)) { "The notification shade didn't open:\n" + dumpWindow() }
         // Only the workout: the emulator's own notifications are dismissed (the workout's is ongoing,
         // so it stays). The button is found by id because its text follows the system language.
         device.findObject(By.res("com.android.systemui:id/dismiss_text"))?.click()
         Thread.sleep(SETTLE_MS)
-        device.wait(Until.hasObject(By.pkg("com.android.systemui").textContains(string(R.string.app_name))), 5_000)
+        check(device.wait(Until.hasObject(inShade), 5_000)) { "The workout left the shade:\n" + dumpWindow() }
         Thread.sleep(2 * SETTLE_MS)
         Screengrab.screenshot("02_live_update")
         device.pressBack()
