@@ -2,6 +2,8 @@ package com.hackerapps.c2k.screenshots
 
 import android.Manifest
 import android.app.Application
+import android.appwidget.AppWidgetManager
+import android.content.ComponentName
 import android.os.Build
 import androidx.compose.ui.test.assertIsOn
 import androidx.compose.ui.test.junit4.ComposeTestRule
@@ -14,7 +16,11 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import androidx.test.platform.app.InstrumentationRegistry
 import androidx.test.rule.GrantPermissionRule
+import androidx.test.uiautomator.By
+import androidx.test.uiautomator.UiDevice
+import androidx.test.uiautomator.Until
 import com.hackerapps.c2k.C2KApp
 import com.hackerapps.c2k.R
 import com.hackerapps.c2k.data.db.entity.RoutePointEntity
@@ -23,7 +29,9 @@ import com.hackerapps.c2k.data.prefs.CueStyle
 import com.hackerapps.c2k.data.prefs.UserPreferences
 import com.hackerapps.c2k.data.prefs.WeightUnit
 import com.hackerapps.c2k.testing.SkipProgramPickerRule
+import com.hackerapps.c2k.data.repository.NextRunSource
 import com.hackerapps.c2k.ui.MainActivity
+import com.hackerapps.c2k.ui.widget.NextRunWidget
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import org.junit.Before
@@ -33,6 +41,7 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import kotlin.math.cos
 import kotlin.math.sin
+import java.util.regex.Pattern
 import tools.fastlane.screengrab.Screengrab
 import tools.fastlane.screengrab.UiAutomatorScreenshotStrategy
 import tools.fastlane.screengrab.locale.LocaleTestRule
@@ -66,7 +75,8 @@ private fun ComposeTestRule.waitUntilAssertion(timeoutMillis: Long = 15_000, ass
 
 /**
  * Drives the real app through MainActivity to capture the store-listing screenshots
- * (01_home .. 09_share) via fastlane screengrab, across every locale in Screengrabfile.
+ * (01_workout .. 08_share) via fastlane screengrab, across every locale in Screengrabfile. F-Droid
+ * shows these as they are, in name order; tools/store-screenshots frames them for Google Play.
  *
  * Not a correctness test — screen-by-screen behavior is already covered elsewhere in this
  * androidTest source set. This just needs the app to look right along one realistic path.
@@ -194,46 +204,36 @@ class ScreenshotTest {
         (app() as C2KApp).database.routePointDao().insertAll(points)
     }
 
-    // Two attempts at the next workout that ended early, which is what makes Home offer
-    // "Repeat week 1" for 08_progression. Both run past ProgressionAdvisor.MIN_ATTEMPT_SECONDS
-    // and start after the last finished workout.
-    private suspend fun seedEarlyStops() {
-        val now = System.currentTimeMillis()
-        listOf(2L, 1L).forEach { hoursAgo ->
-            sessionDao().insert(
-                WorkoutSessionEntity(
-                    programId = PROGRAM_ID,
-                    week = 2,
-                    day = 1,
-                    startedAt = now - hoursAgo * MS_PER_HOUR,
-                    completedAt = now - hoursAgo * MS_PER_HOUR + 6 * 60 * 1000,
-                    durationSeconds = 6 * 60,
-                    distanceMeters = 0f,
-                    completed = false
-                )
-            )
-        }
-    }
+    private val device: UiDevice by lazy { UiDevice.getInstance(InstrumentationRegistry.getInstrumentation()) }
 
     @Test
     fun captureScreenshots() {
         composeRule.waitUntilAssertion {
             composeRule.onNodeWithText(string(R.string.program_c25k)).assertExists()
         }
-        capture("01_home")
+        capture("03_home")
+
+        // The program picker, as Home's "Help me choose" opens it.
+        composeRule.onNodeWithTag("home_help_me_choose").performClick()
+        composeRule.waitUntilAssertion {
+            composeRule.onNodeWithTag("picker_level_none").assertExists()
+        }
+        capture("05_picker")
+        composeRule.onNodeWithTag("picker_skip").performClick()
+        composeRule.waitUntilAssertion {
+            composeRule.onNodeWithText(string(R.string.program_c25k)).assertExists()
+        }
 
         composeRule.onNodeWithText(string(R.string.program_c25k)).performClick()
         composeRule.waitUntilAssertion {
             composeRule.onNodeWithTag("day_2_1").assertExists()
         }
-        capture("02_program")
+        capture("04_program")
 
         composeRule.onNodeWithTag("day_2_1").performScrollTo().performClick()
         composeRule.waitUntilAssertion {
             composeRule.onNodeWithText(string(R.string.program_preview_start)).assertExists()
         }
-        capture("03_preview")
-
         composeRule.onNodeWithText(string(R.string.program_preview_start)).performClick()
         composeRule.waitUntilAssertion {
             composeRule.onNodeWithText(string(R.string.workout_pause)).assertExists()
@@ -245,7 +245,20 @@ class ScreenshotTest {
             composeRule.onNodeWithText(string(R.string.workout_elapsed, "0:00")).assertDoesNotExist()
         }
         Thread.sleep(WORKOUT_SHOT_DELAY_MS)
-        capture("04_workout")
+        capture("01_workout")
+
+        // The same workout in the notification shade, as a Live Update on Android 16.
+        device.openNotification()
+        device.wait(Until.hasObject(By.pkg("com.android.systemui").textContains(string(R.string.app_name))), 5_000)
+        // Only the workout: the emulator's own notifications are dismissed (the workout's is ongoing,
+        // so it stays). The button is found by id because its text follows the system language.
+        device.findObject(By.res("com.android.systemui:id/dismiss_text"))?.click()
+        Thread.sleep(SETTLE_MS)
+        device.wait(Until.hasObject(By.pkg("com.android.systemui").textContains(string(R.string.app_name))), 5_000)
+        Thread.sleep(2 * SETTLE_MS)
+        Screengrab.screenshot("02_live_update")
+        device.pressBack()
+        Thread.sleep(SETTLE_MS)
 
         composeRule.onNodeWithTag("workout_stop_button").performClick()
         composeRule.waitUntilAssertion {
@@ -256,8 +269,8 @@ class ScreenshotTest {
             composeRule.onNodeWithText(string(R.string.program_c25k)).assertExists()
         }
 
-        // Stopping the 04_workout run leaves an unfinished Week 2 Day 1 entry that would sit at
-        // the top of 05_history; drop it so History shows only the seeded workouts.
+        // Stopping the workout leaves an unfinished Week 2 Day 1 entry that would sit at the top
+        // of 07_history; drop it so History shows only the seeded workouts.
         runBlocking {
             repo().observeAllSessions().first().filter { !it.completed }.forEach { repo().deleteSession(it.id) }
         }
@@ -270,7 +283,7 @@ class ScreenshotTest {
         composeRule.waitUntilAssertion {
             composeRule.onNodeWithText(string(R.string.history_stats_pace)).assertExists()
         }
-        capture("05_history")
+        capture("07_history")
 
         // The share image for the newest workout, the first in the list.
         composeRule.onAllNodesWithTag("session_menu")[0].performScrollTo().performClick()
@@ -278,37 +291,44 @@ class ScreenshotTest {
         composeRule.waitUntilAssertion {
             composeRule.onNodeWithTag("share_card_preview").assertExists()
         }
-        capture("09_share")
+        capture("08_share")
         composeRule.onNodeWithTag("share_card_close").performClick()
         composeRule.waitUntilAssertion {
             composeRule.onNodeWithTag("share_card_dialog").assertDoesNotExist()
         }
         composeRule.onNodeWithContentDescription(string(R.string.nav_back)).performClick()
 
-        composeRule.onNodeWithContentDescription(string(R.string.guide_title)).performClick()
-        composeRule.waitUntilAssertion {
-            composeRule.onNodeWithText(string(R.string.guide_section_before_start)).assertExists()
-        }
-        capture("06_guide")
-        composeRule.onNodeWithContentDescription(string(R.string.nav_back)).performClick()
+        captureWidget()
+    }
 
-        composeRule.onNodeWithContentDescription(string(R.string.settings_title)).performClick()
-        composeRule.waitUntilAssertion {
-            composeRule.onNodeWithText(string(R.string.settings_title)).assertExists()
+    /**
+     * The home-screen widget. It's pinned through the launcher's own "add widget" sheet the first
+     * time, then stays on the emulator's home screen for every later locale, showing that
+     * locale's text: the app updates it as the seeded history loads.
+     */
+    private fun captureWidget() {
+        val manager = AppWidgetManager.getInstance(app())
+        val provider = ComponentName(app(), NextRunWidget::class.java)
+        if (manager.getAppWidgetIds(provider).isEmpty()) {
+            composeRule.runOnUiThread { manager.requestPinAppWidget(provider, null, null) }
+            // The launcher's sheet: its add button, found by id as its text follows the system language.
+            val add = device.wait(Until.findObject(By.res(Pattern.compile(".*:id/(add_button|add_item_confirm)"))), 10_000)
+                ?: device.wait(Until.findObject(By.text(Pattern.compile("(?i)add( to home screen)?"))), 5_000)
+            checkNotNull(add) { "The launcher didn't offer to add the widget:\n" + dumpWindow() }
+            add.click()
+            device.waitForIdle()
         }
-        // SettingsViewModel's StateFlows seed from a hardcoded default before the real DataStore
-        // value propagates — without this wait, the screenshot can race ahead and capture the
-        // seed default (treadmillMode=false) instead of what setUp() actually persisted (true).
-        composeRule.waitUntilAssertion {
-            composeRule.onNodeWithTag("toggle_treadmill_mode").assertIsOn()
-        }
-        capture("07_settings")
-        composeRule.onNodeWithContentDescription(string(R.string.nav_back)).performClick()
+        // Redrawn now, in this locale, rather than waiting on the app's own update.
+        runBlocking { NextRunWidget.updateAll(app(), NextRunSource.current(app())) }
+        device.pressHome()
+        device.wait(Until.hasObject(By.pkg(device.launcherPackageName)), 5_000)
+        Thread.sleep(3 * SETTLE_MS)
+        Screengrab.screenshot("06_widget")
+    }
 
-        runBlocking { seedEarlyStops() }
-        composeRule.waitUntilAssertion {
-            composeRule.onNodeWithTag("progression_suggestion").assertExists()
-        }
-        capture("08_progression")
+    private fun dumpWindow(): String {
+        val out = java.io.ByteArrayOutputStream()
+        device.dumpWindowHierarchy(out)
+        return out.toString()
     }
 }

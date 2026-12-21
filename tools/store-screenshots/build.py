@@ -2,8 +2,9 @@
 """Composes the Google Play screenshot set from the raw captures.
 
 Reads the raw screenshots that `fastlane screengrab` writes to fastlane/metadata/android
-(the plain set F-Droid shows), plus the watch captures in watch/<locale>/ (capture-watch.sh makes
-watch.png; phone.png is the phone's workout screen at the start of the same walk), lays each slide out
+(the plain set F-Droid shows), plus, for a slide with a watch, the captures in watch/<locale>/
+(capture-watch.sh makes watch.png; phone.png is the phone's workout screen at the start of the same
+walk; no slide uses them at present), lays each slide out
 as HTML with the copy from captions.json, and renders it with headless Chrome into
 fastlane/metadata/android-play/<locale>/images/phoneScreenshots at 1080x1920.
 
