@@ -508,4 +508,13 @@
     <string name="health_privacy_writes">When you turn on Save runs to Health Connect, Starting Line writes each run you finish to Health Connect: when it started and ended, the program and day, and the distance if GPS measured it.</string>
     <string name="health_privacy_no_reads">Starting Line doesn\'t read anything from Health Connect. If you delete a run from your history, it\'s removed from Health Connect too.</string>
     <string name="health_privacy_on_device">Health Connect keeps this data on your phone. Starting Line has no account or server and sends nothing over the internet. You can withdraw access at any time in Health Connect.</string>
+
+    <!-- Workout screen: the lock against stray touches, and the current pace -->
+    <string name="workout_lock">Lock controls</string>
+    <string name="workout_unlock">Unlock controls</string>
+    <string name="workout_locked">Locked</string>
+    <string name="workout_unlocked">Unlocked</string>
+    <string name="workout_hold_to_lock">Hold for 3 seconds to lock the controls</string>
+    <string name="workout_hold_to_unlock">Locked. Hold for 3 seconds to unlock</string>
+    <string name="workout_current_pace">Current pace</string>
 </resources>

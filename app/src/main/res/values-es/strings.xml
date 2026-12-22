@@ -517,4 +517,13 @@
     <string name="health_privacy_writes">Si activas Guardar carreras en Health Connect, Starting Line escribe cada carrera que terminas en Health Connect: cuándo empezó y terminó, el programa y el día, y la distancia si el GPS la midió.</string>
     <string name="health_privacy_no_reads">Starting Line no lee nada de Health Connect. Si borras una carrera de tu historial, también se elimina de Health Connect.</string>
     <string name="health_privacy_on_device">Health Connect guarda estos datos en tu teléfono. Starting Line no tiene cuenta ni servidor y no envía nada por internet. Puedes retirar el acceso en cualquier momento en Health Connect.</string>
+
+    <!-- Workout screen: the lock against stray touches, and the current pace -->
+    <string name="workout_lock">Bloquear controles</string>
+    <string name="workout_unlock">Desbloquear controles</string>
+    <string name="workout_locked">Bloqueado</string>
+    <string name="workout_unlocked">Desbloqueado</string>
+    <string name="workout_hold_to_lock">Mantén pulsado 3 segundos para bloquear los controles</string>
+    <string name="workout_hold_to_unlock">Bloqueado. Mantén pulsado 3 segundos para desbloquear</string>
+    <string name="workout_current_pace">Ritmo actual</string>
 </resources>

@@ -28,6 +28,7 @@ import com.hackerapps.c2k.data.model.Programs
 import com.hackerapps.c2k.data.prefs.UserPreferences
 import com.hackerapps.c2k.engine.Celebration
 import com.hackerapps.c2k.engine.CelebrationCheck
+import com.hackerapps.c2k.engine.RollingPace
 import com.hackerapps.c2k.engine.WorkoutState
 import com.hackerapps.c2k.location.LocationUpdate
 import com.hackerapps.c2k.service.WorkoutService
@@ -71,16 +72,19 @@ class WorkoutViewModel(
     private val _distanceMeters = MutableStateFlow(0f)
     val distanceMeters: StateFlow<Float> = _distanceMeters.asStateFlow()
 
-    private val _currentSpeedMps = MutableStateFlow<Float?>(null)
-    val currentPaceMinPerKm: StateFlow<String?> = _currentSpeedMps
-        .map { speed ->
-            if (speed == null || speed < 0.5f) null
-            else {
-                val pace = 1000f / (speed * 60f)
-                "%d:%02d".format(pace.toInt(), ((pace % 1) * 60).toInt())
-            }
-        }
-        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
+    // Pace over the last 15 seconds rather than each fix's own speed, which jumps around.
+    private val rollingPace = RollingPace()
+    private val _currentPace = MutableStateFlow<String?>(null)
+    val currentPaceMinPerKm: StateFlow<String?> = _currentPace.asStateFlow()
+
+    // The workout screen's lock: while on, its controls ignore touches so a stray one can't
+    // pause, stop or skip. It belongs to this screen only; the notification's buttons still work.
+    private val _locked = MutableStateFlow(false)
+    val locked: StateFlow<Boolean> = _locked.asStateFlow()
+
+    fun setLocked(locked: Boolean) {
+        _locked.value = locked
+    }
 
     // true once the GPS provider has received a valid, accurate fix
     val hasGpsLock: StateFlow<Boolean> = _locationUpdate
@@ -151,6 +155,13 @@ class WorkoutViewModel(
                         return@collect
                     }
                     _workoutState.value = state
+                    // Time spent paused, from here or the notification, isn't running pace.
+                    if (state !is WorkoutState.Active) {
+                        rollingPace.reset()
+                        _currentPace.value = null
+                    }
+                    // A finished workout has nothing left to guard.
+                    if (state is WorkoutState.Completed) _locked.value = false
                     if (state is WorkoutState.Completed && currentProgramId.isNotEmpty()) {
                         loadPersonalBest()
                         checkCelebration(state)
@@ -161,7 +172,10 @@ class WorkoutViewModel(
                 lb.getLocationUpdates().collect { update ->
                     _locationUpdate.value = update
                     _distanceMeters.value = lb.getTotalDistanceMeters()
-                    _currentSpeedMps.value = update.speedMps
+                    if (_workoutState.value is WorkoutState.Active) {
+                        rollingPace.add(update.recordedAt, _distanceMeters.value)
+                        _currentPace.value = rollingPace.secondsPerKm()?.let(RollingPace::format)
+                    }
                 }
             }
         }

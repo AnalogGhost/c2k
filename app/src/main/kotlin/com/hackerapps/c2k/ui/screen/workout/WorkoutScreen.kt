@@ -93,6 +93,7 @@ import com.hackerapps.c2k.ui.theme.intervalTextColor
 import com.hackerapps.c2k.ui.theme.RunOrange
 import com.hackerapps.c2k.ui.theme.WalkBlue
 import com.hackerapps.c2k.ui.theme.WarmCoolGreen
+import kotlinx.coroutines.delay
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -108,6 +109,16 @@ fun WorkoutScreen(
     val workoutState by vm.workoutState.collectAsStateWithLifecycle()
     val distanceMeters by vm.distanceMeters.collectAsStateWithLifecycle()
     val pace by vm.currentPaceMinPerKm.collectAsStateWithLifecycle()
+    val locked by vm.locked.collectAsStateWithLifecycle()
+    // "Hold to lock" or "Hold to unlock", for a moment after a short tap or a back gesture.
+    var lockHint by remember { mutableStateOf<Int?>(null) }
+    LaunchedEffect(lockHint) {
+        if (lockHint != null) {
+            delay(LOCK_HINT_MILLIS)
+            lockHint = null
+        }
+    }
+    val onTooShort = { lockHint = if (locked) R.string.workout_hold_to_unlock else R.string.workout_hold_to_lock }
     val keepScreenOn by vm.keepScreenOn.collectAsStateWithLifecycle()
     val treadmillMode by vm.treadmillMode.collectAsStateWithLifecycle()
     val programSummary by vm.programSummary.collectAsStateWithLifecycle()
@@ -167,8 +178,12 @@ fun WorkoutScreen(
     }
 
     BackHandler {
-        if (workoutState is WorkoutState.Completed) onFinished()
-        else showStopDialog = true
+        when {
+            workoutState is WorkoutState.Completed -> onFinished()
+            // Locked, back is a stray touch like any other.
+            locked -> lockHint = R.string.workout_hold_to_unlock
+            else -> showStopDialog = true
+        }
     }
 
     DisposableEffect(keepScreenOn) {
@@ -252,6 +267,10 @@ fun WorkoutScreen(
                     hasGpsLock = hasGpsLock,
                     treadmillMode = treadmillMode,
                     isLandscape = isLandscape,
+                    locked = locked,
+                    lockHint = lockHint,
+                    onLockedChange = { vm.setLocked(it); lockHint = null },
+                    onLockTooShort = onTooShort,
                     onPause = { vm.pause() },
                     onPreviousInterval = { vm.skipToPreviousInterval() },
                     onNextInterval = { vm.skipToNextInterval() },
@@ -260,6 +279,10 @@ fun WorkoutScreen(
                 is WorkoutState.Paused -> PausedWorkoutContent(
                     state = s.snapshot,
                     isLandscape = isLandscape,
+                    locked = locked,
+                    lockHint = lockHint,
+                    onLockedChange = { vm.setLocked(it); lockHint = null },
+                    onLockTooShort = onTooShort,
                     onResume = { vm.resume() },
                     onStop = { showStopDialog = true }
                 )
@@ -347,7 +370,7 @@ internal fun StartFailedContent(
 }
 
 @Composable
-private fun ActiveWorkoutContent(
+internal fun ActiveWorkoutContent(
     state: WorkoutState.Active,
     distanceMeters: Float,
     pace: String?,
@@ -355,6 +378,10 @@ private fun ActiveWorkoutContent(
     hasGpsLock: Boolean,
     treadmillMode: Boolean,
     isLandscape: Boolean,
+    locked: Boolean,
+    lockHint: Int?,
+    onLockedChange: (Boolean) -> Unit,
+    onLockTooShort: () -> Unit,
     onPause: () -> Unit,
     onPreviousInterval: () -> Unit,
     onNextInterval: () -> Unit,
@@ -425,19 +452,26 @@ private fun ActiveWorkoutContent(
                     )
                 }
                 distanceMeters > 0f -> {
-                    Spacer(Modifier.height(4.dp))
-                    Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+                    Spacer(Modifier.height(8.dp))
+                    // Large enough to read at a glance mid-run; over the last 15 seconds, so steady.
+                    if (pace != null) {
                         Text(
-                            stringResource(R.string.workout_distance_km, distanceMeters / 1000f),
-                            style = MaterialTheme.typography.bodyLarge
+                            stringResource(R.string.workout_pace, pace),
+                            style = MaterialTheme.typography.displaySmall.copy(fontFeatureSettings = "tnum"),
+                            fontWeight = FontWeight.SemiBold,
+                            modifier = Modifier.testTag("workout_current_pace")
                         )
-                        if (pace != null) {
-                            Text(
-                                stringResource(R.string.workout_pace, pace),
-                                style = MaterialTheme.typography.bodyLarge
-                            )
-                        }
+                        Text(
+                            stringResource(R.string.workout_current_pace),
+                            style = MaterialTheme.typography.labelLarge,
+                            color = MaterialTheme.colorScheme.onBackground.copy(alpha = 0.7f)
+                        )
+                        Spacer(Modifier.height(8.dp))
                     }
+                    Text(
+                        stringResource(R.string.workout_distance_km, distanceMeters / 1000f),
+                        style = MaterialTheme.typography.bodyLarge
+                    )
                 }
                 gpsActive && !hasGpsLock -> {
                     Spacer(Modifier.height(4.dp))
@@ -454,12 +488,12 @@ private fun ActiveWorkoutContent(
     val controls: @Composable () -> Unit = {
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
             Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
-                FilledTonalButton(onClick = onPause) {
+                FilledTonalButton(onClick = onPause, enabled = !locked, modifier = Modifier.testTag("workout_pause_button")) {
                     Icon(Icons.Default.Pause, contentDescription = null)
                     Spacer(Modifier.width(4.dp))
                     Text(stringResource(R.string.workout_pause))
                 }
-                OutlinedButton(onClick = onStop, modifier = Modifier.testTag("workout_stop_button")) {
+                OutlinedButton(onClick = onStop, enabled = !locked, modifier = Modifier.testTag("workout_stop_button")) {
                     Icon(Icons.Default.Stop, contentDescription = null)
                     Spacer(Modifier.width(4.dp))
                     Text(stringResource(R.string.workout_stop))
@@ -475,7 +509,7 @@ private fun ActiveWorkoutContent(
                 TextButton(
                     onClick = onPreviousInterval,
                     // Nothing comes before the first interval.
-                    enabled = state.intervalIndex > 0,
+                    enabled = !locked && state.intervalIndex > 0,
                     modifier = Modifier.testTag("workout_skip_previous_button")
                 ) {
                     Icon(Icons.Default.SkipPrevious, contentDescription = null)
@@ -484,6 +518,7 @@ private fun ActiveWorkoutContent(
                 }
                 TextButton(
                     onClick = onNextInterval,
+                    enabled = !locked,
                     modifier = Modifier.testTag("workout_skip_next_button")
                 ) {
                     Icon(Icons.Default.SkipNext, contentDescription = null)
@@ -491,6 +526,8 @@ private fun ActiveWorkoutContent(
                     Text(stringResource(nextLabel))
                 }
             }
+            Spacer(Modifier.height(8.dp))
+            LockControl(locked, lockHint, onLockedChange, onLockTooShort)
         }
     }
 
@@ -516,9 +553,13 @@ private fun ActiveWorkoutContent(
 }
 
 @Composable
-private fun PausedWorkoutContent(
+internal fun PausedWorkoutContent(
     state: WorkoutState.Active,
     isLandscape: Boolean,
+    locked: Boolean,
+    lockHint: Int?,
+    onLockedChange: (Boolean) -> Unit,
+    onLockTooShort: () -> Unit,
     onResume: () -> Unit,
     onStop: () -> Unit
 ) {
@@ -566,17 +607,21 @@ private fun PausedWorkoutContent(
     }
 
     val controls: @Composable () -> Unit = {
-        Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
-            Button(onClick = onResume) {
-                Icon(Icons.Default.PlayArrow, contentDescription = null)
-                Spacer(Modifier.width(4.dp))
-                Text(stringResource(R.string.workout_resume))
+        Column(horizontalAlignment = Alignment.CenterHorizontally) {
+            Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+                Button(onClick = onResume, enabled = !locked, modifier = Modifier.testTag("workout_resume_button")) {
+                    Icon(Icons.Default.PlayArrow, contentDescription = null)
+                    Spacer(Modifier.width(4.dp))
+                    Text(stringResource(R.string.workout_resume))
+                }
+                OutlinedButton(onClick = onStop, enabled = !locked, modifier = Modifier.testTag("workout_stop_button")) {
+                    Icon(Icons.Default.Stop, contentDescription = null)
+                    Spacer(Modifier.width(4.dp))
+                    Text(stringResource(R.string.workout_stop))
+                }
             }
-            OutlinedButton(onClick = onStop, modifier = Modifier.testTag("workout_stop_button")) {
-                Icon(Icons.Default.Stop, contentDescription = null)
-                Spacer(Modifier.width(4.dp))
-                Text(stringResource(R.string.workout_stop))
-            }
+            Spacer(Modifier.height(8.dp))
+            LockControl(locked, lockHint, onLockedChange, onLockTooShort)
         }
     }
 
@@ -827,4 +872,22 @@ private fun formatTime(totalSeconds: Int): String {
     val m = totalSeconds / 60
     val s = totalSeconds % 60
     return "%d:%02d".format(m, s)
+}
+
+/** How long "Hold to lock" or "Hold to unlock" stays up after a short tap or a back gesture. */
+private const val LOCK_HINT_MILLIS = 2_500L
+
+/** The lock button, with the hint below it when there is one. */
+@Composable
+internal fun LockControl(locked: Boolean, hint: Int?, onLockedChange: (Boolean) -> Unit, onTooShort: () -> Unit) {
+    Column(horizontalAlignment = Alignment.CenterHorizontally) {
+        HoldToLockButton(locked = locked, onLockedChange = onLockedChange, onTooShort = onTooShort)
+        // Always takes its line, so the controls above don't move when it appears.
+        Text(
+            hint?.let { stringResource(it) } ?: "",
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onBackground.copy(alpha = 0.7f),
+            modifier = Modifier.testTag("workout_lock_hint")
+        )
+    }
 }

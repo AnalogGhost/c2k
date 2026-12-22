@@ -509,4 +509,13 @@
     <string name="health_privacy_writes">Koşuları Health Connect’e kaydet’i açtığında Starting Line bitirdiğin her koşuyu Health Connect’e yazar: başlangıç ve bitiş zamanı, program ve gün, GPS ölçtüyse mesafe.</string>
     <string name="health_privacy_no_reads">Starting Line, Health Connect’ten hiçbir şey okumaz. Geçmişinden bir koşuyu silersen Health Connect’ten de kaldırılır.</string>
     <string name="health_privacy_on_device">Health Connect bu verileri telefonunda tutar. Starting Line’ın hesabı ya da sunucusu yoktur ve internet üzerinden hiçbir şey göndermez. Erişimi istediğin zaman Health Connect’ten geri alabilirsin.</string>
+
+    <!-- Workout screen: the lock against stray touches, and the current pace -->
+    <string name="workout_lock">Kontrolleri kilitle</string>
+    <string name="workout_unlock">Kontrollerin kilidini aç</string>
+    <string name="workout_locked">Kilitli</string>
+    <string name="workout_unlocked">Kilitsiz</string>
+    <string name="workout_hold_to_lock">Kontrolleri kilitlemek için 3 saniye basılı tut</string>
+    <string name="workout_hold_to_unlock">Kilitli. Kilidi açmak için 3 saniye basılı tut</string>
+    <string name="workout_current_pace">Anlık tempo</string>
 </resources>

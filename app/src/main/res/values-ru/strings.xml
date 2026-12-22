@@ -531,4 +531,13 @@
     <string name="health_privacy_writes">Если включить «Сохранять пробежки в Health Connect», Starting Line записывает туда каждую завершённую пробежку: время начала и конца, программу и день, а также дистанцию, если её измерил GPS.</string>
     <string name="health_privacy_no_reads">Starting Line ничего не читает из Health Connect. Если удалить пробежку из истории, она удаляется и из Health Connect.</string>
     <string name="health_privacy_on_device">Health Connect хранит эти данные на телефоне. У Starting Line нет аккаунта и сервера, и приложение ничего не отправляет в интернет. Доступ можно отозвать в любой момент в Health Connect.</string>
+
+    <!-- Workout screen: the lock against stray touches, and the current pace -->
+    <string name="workout_lock">Заблокировать управление</string>
+    <string name="workout_unlock">Разблокировать управление</string>
+    <string name="workout_locked">Заблокировано</string>
+    <string name="workout_unlocked">Разблокировано</string>
+    <string name="workout_hold_to_lock">Удерживайте 3 секунды, чтобы заблокировать управление</string>
+    <string name="workout_hold_to_unlock">Заблокировано. Удерживайте 3 секунды, чтобы разблокировать</string>
+    <string name="workout_current_pace">Текущий темп</string>
 </resources>

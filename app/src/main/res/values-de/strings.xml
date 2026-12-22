@@ -504,4 +504,13 @@
     <string name="health_privacy_writes">Wenn du „Läufe in Health Connect speichern“ einschaltest, schreibt Starting Line jeden beendeten Lauf in Health Connect: Beginn und Ende, Programm und Tag sowie die Strecke, wenn GPS sie gemessen hat.</string>
     <string name="health_privacy_no_reads">Starting Line liest nichts aus Health Connect. Löschst du einen Lauf aus deinem Verlauf, wird er auch aus Health Connect entfernt.</string>
     <string name="health_privacy_on_device">Health Connect speichert diese Daten auf deinem Telefon. Starting Line hat kein Konto und keinen Server und sendet nichts über das Internet. Du kannst den Zugriff jederzeit in Health Connect widerrufen.</string>
+
+    <!-- Workout screen: the lock against stray touches, and the current pace -->
+    <string name="workout_lock">Bedienelemente sperren</string>
+    <string name="workout_unlock">Bedienelemente entsperren</string>
+    <string name="workout_locked">Gesperrt</string>
+    <string name="workout_unlocked">Entsperrt</string>
+    <string name="workout_hold_to_lock">3 Sekunden halten, um die Bedienelemente zu sperren</string>
+    <string name="workout_hold_to_unlock">Gesperrt. Zum Entsperren 3 Sekunden halten</string>
+    <string name="workout_current_pace">Aktuelles Tempo</string>
 </resources>

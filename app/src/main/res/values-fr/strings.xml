@@ -518,4 +518,13 @@
     <string name="health_privacy_writes">Si vous activez Enregistrer les courses dans Health Connect, Starting Line y écrit chaque course terminée : son début et sa fin, le programme et le jour, et la distance si le GPS l\'a mesurée.</string>
     <string name="health_privacy_no_reads">Starting Line ne lit rien dans Health Connect. Si vous supprimez une course de votre historique, elle est aussi retirée de Health Connect.</string>
     <string name="health_privacy_on_device">Health Connect conserve ces données sur votre téléphone. Starting Line n\'a ni compte ni serveur et n\'envoie rien sur Internet. Vous pouvez retirer l\'accès à tout moment dans Health Connect.</string>
+
+    <!-- Workout screen: the lock against stray touches, and the current pace -->
+    <string name="workout_lock">Verrouiller les commandes</string>
+    <string name="workout_unlock">Déverrouiller les commandes</string>
+    <string name="workout_locked">Verrouillé</string>
+    <string name="workout_unlocked">Déverrouillé</string>
+    <string name="workout_hold_to_lock">Maintenez 3 secondes pour verrouiller les commandes</string>
+    <string name="workout_hold_to_unlock">Verrouillé. Maintenez 3 secondes pour déverrouiller</string>
+    <string name="workout_current_pace">Allure actuelle</string>
 </resources>
