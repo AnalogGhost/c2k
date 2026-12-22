@@ -208,6 +208,8 @@ class ScreenshotTest {
 
     @Test
     fun captureScreenshots() {
+        // A run that failed in the shade can leave it open over the app; shut it first.
+        device.executeShellCommand("cmd statusbar collapse")
         composeRule.waitUntilAssertion {
             composeRule.onNodeWithText(string(R.string.program_c25k)).assertExists()
         }
@@ -250,21 +252,28 @@ class ScreenshotTest {
         // The same workout in the notification shade, as a Live Update on Android 16.
         // The shade doesn't always open on the first pull, so check it shows the workout, and
         // never capture the workout screen in its place.
-        val inShade = By.pkg("com.android.systemui").textContains(string(R.string.app_name))
-        repeat(3) {
-            if (device.hasObject(inShade)) return@repeat
-            device.openNotification()
-            device.wait(Until.hasObject(inShade), 5_000)
+        // By the notification's own title, in this locale ("Starting-Line-Training" in German).
+        val inShade = By.pkg("com.android.systemui").text(string(R.string.notification_title))
+        val openShade = {
+            repeat(3) {
+                if (device.hasObject(inShade)) return@repeat
+                device.openNotification()
+                device.wait(Until.hasObject(inShade), 5_000)
+            }
+            check(device.hasObject(inShade)) { "The notification shade didn't open:\n" + dumpWindow() }
         }
-        check(device.hasObject(inShade)) { "The notification shade didn't open:\n" + dumpWindow() }
+        openShade()
         // Only the workout: the emulator's own notifications are dismissed (the workout's is ongoing,
         // so it stays). The button is found by id because its text follows the system language.
-        device.findObject(By.res("com.android.systemui:id/dismiss_text"))?.click()
-        Thread.sleep(SETTLE_MS)
-        check(device.wait(Until.hasObject(inShade), 5_000)) { "The workout left the shade:\n" + dumpWindow() }
+        // Clearing them closes the shade, so it's opened again.
+        device.findObject(By.res("com.android.systemui:id/dismiss_text"))?.let {
+            it.click()
+            Thread.sleep(2 * SETTLE_MS)
+            openShade()
+        }
         Thread.sleep(2 * SETTLE_MS)
         Screengrab.screenshot("02_live_update")
-        device.pressBack()
+        device.executeShellCommand("cmd statusbar collapse")
         Thread.sleep(SETTLE_MS)
 
         composeRule.onNodeWithTag("workout_stop_button").performClick()
