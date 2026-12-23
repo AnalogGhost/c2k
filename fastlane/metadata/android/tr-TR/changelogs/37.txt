@@ -1,0 +1,6 @@
+• Antrenman kilidi: kilit düğmesini 3 saniye basılı tut, yanlışlıkla dokunmak bir aralığı atlamasın. Açmak için yine basılı tut.
+• GPS'li koşularda daha büyük ve daha sakin anlık tempo.
+• Aralık, kalan süre ve kalan koşular, bildirimlerinde canlı.
+• Ana ekran widget'ı sıradaki antrenmanını gösterir ve başlatır.
+• Koşu hatırlatıcıları. İki soruyu yanıtla, Starting Line sana bir program önersin; bitirince de sıradakini.
+• Google Play sürümü: koşuları Health Connect'e kaydet.

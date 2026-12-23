@@ -1,0 +1,6 @@
+• Trainingssperre: Sperrtaste 3 Sekunden halten, damit keine versehentliche Berührung ein Intervall überspringt. Erneut halten zum Entsperren.
+• Größeres, ruhigeres aktuelles Tempo bei GPS-Läufen.
+• Intervall, Restzeit und verbleibende Läufe live in den Benachrichtigungen.
+• Ein Startbildschirm-Widget zeigt und startet dein nächstes Training.
+• Lauf-Erinnerungen. Zwei Fragen, und Starting Line schlägt ein Programm vor, auch für danach.
+• Google-Play-Version: Läufe in Health Connect speichern.

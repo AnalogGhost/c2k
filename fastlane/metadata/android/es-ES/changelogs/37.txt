@@ -1,0 +1,6 @@
+• Bloqueo: mantén pulsado el candado 3 segundos y ningún toque accidental saltará un intervalo. Repite para desbloquear.
+• Ritmo actual más grande y estable con GPS.
+• Intervalo, tiempo restante y carreras que faltan, en directo en tus notificaciones.
+• Un widget en la pantalla de inicio muestra e inicia tu próximo entrenamiento.
+• Recordatorios para correr. Dos preguntas y Starting Line te sugiere un programa, y qué hacer después.
+• Versión de Google Play: guarda carreras en Health Connect.

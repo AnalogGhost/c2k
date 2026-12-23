@@ -1,0 +1,6 @@
+• Workout lock: hold the lock button for 3 seconds and stray taps can't skip an interval. Hold it again to unlock.
+• A larger, steadier current pace on GPS runs.
+• Interval, time left and runs to go, live in your notifications.
+• A home-screen widget shows your next workout and starts it.
+• Run reminders. Not sure where to start? Answer two questions and Starting Line suggests a program, and what to run next when you finish one.
+• Google Play version: save runs to Health Connect.

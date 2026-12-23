@@ -1,0 +1,6 @@
+• Verrouillage : maintenez le cadenas 3 secondes et aucun toucher accidentel ne saute un intervalle. Idem pour déverrouiller.
+• Allure actuelle plus grande et stable avec le GPS.
+• Intervalle, temps restant et courses à venir, en direct dans vos notifications.
+• Un widget sur l'écran d'accueil affiche et lance votre prochaine séance.
+• Rappels de course. Deux questions et Starting Line vous propose un programme, puis la suite.
+• Version Google Play : enregistrez vos courses dans Health Connect.
