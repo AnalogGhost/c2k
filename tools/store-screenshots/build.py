@@ -135,8 +135,11 @@ def slide_body(locale, slide, head, sub):
                    + placed(watch(source(locale, slide["watch"]), 460, "Smartwatch showing a Starting Line walk alert"),
                             520, DEVICE_TOP + 300, 7))
     else:
-        devices = (placed(phone(source(locale, slide["back"]), 540, "Starting Line screen"), 40, DEVICE_TOP + 60, -11)
-                   + placed(phone(main, 600, "Starting Line screen"), 440, DEVICE_TOP, 7))
+        # A slide can shrink its phones ("main_width"/"back_width") so the bottom of the main
+        # screen stays on the slide: the workout slide's lock button sits near the bottom.
+        main_w, back_w = slide.get("main_width", 600), slide.get("back_width", 540)
+        devices = (placed(phone(source(locale, slide["back"]), back_w, "Starting Line screen"), 40, DEVICE_TOP + 60, -11)
+                   + placed(phone(main, main_w, "Starting Line screen"), 440 + (600 - main_w) // 2, DEVICE_TOP, 7))
     return text + devices
 
 

@@ -1,7 +1,7 @@
 {
   "_comment": "Play Store slide copy. Headline lines are separated by |, and {braces} mark the accent. Non-English copy was drafted without a native-speaker review.",
   "slides": [
-    {"name": "01_run_walk", "main": "01_workout", "back": "04_program"},
+    {"name": "01_run_walk", "main": "01_workout", "back": "04_program", "main_width": 500, "back_width": 460},
     {"name": "02_glance", "main": "02_live_update", "back": "01_workout"},
     {"name": "03_plans", "main": "03_home", "back": "04_program"},
     {"name": "04_picker", "main": "05_picker", "back": "03_home"},
@@ -12,7 +12,7 @@
   ],
   "copy": {
     "en-US": [
-      ["{Run.}|Walk.|Repeat.", "Beginner to 5K coaching that tells you when to switch."],
+      ["{Run.}|Walk.|Repeat.", "Clear cues, your pace at a glance, and a lock for stray taps."],
       ["Glance at|{your run.}", "Interval, time left and runs to go, live in your notifications."],
       ["A plan|for every|{stage.}", "Seven programs, from 30-second runs to a 2-hour long run."],
       ["Not sure|where to|{start?}", "Answer two questions and Starting Line suggests a program."],
@@ -22,7 +22,7 @@
       ["Share|{your run.}", "Your stats and route on a photo, made on your phone."]
     ],
     "de-DE": [
-      ["{Laufen.}|Gehen.|Wiederholen.", "Vom ersten Lauf bis 5 km, mit Ansagen für jeden Wechsel."],
+      ["{Laufen.}|Gehen.|Wiederholen.", "Klare Ansagen, dein Tempo im Blick und eine Tastensperre."],
       ["Ein Blick|{genügt.}", "Intervall, Restzeit und verbleibende Läufe, live in deinen Benachrichtigungen."],
       ["Ein Plan|für jede|{Stufe.}", "Sieben Programme, von 30-Sekunden-Läufen bis zu einem 2-Stunden-Lauf."],
       ["Wo soll ich|{anfangen?}", "Beantworte zwei Fragen und Starting Line schlägt ein Programm vor."],
@@ -32,7 +32,7 @@
       ["Teile|{deinen Lauf.}", "Werte und Strecke auf einem Foto, erstellt auf deinem Handy."]
     ],
     "es-ES": [
-      ["{Corre.}|Camina.|Repite.", "De tu primera carrera a los 5K, con avisos que te dicen cuándo cambiar."],
+      ["{Corre.}|Camina.|Repite.", "Avisos claros, tu ritmo a la vista y un bloqueo contra toques sin querer."],
       ["Un vistazo|{basta.}", "Intervalo, tiempo restante y carreras que faltan, en directo en tus notificaciones."],
       ["Un plan|para cada|{etapa.}", "Siete programas, de carreras de 30 segundos a una tirada larga de 2 horas."],
       ["¿No sabes|por dónde|{empezar?}", "Responde dos preguntas y Starting Line te sugiere un programa."],
@@ -42,7 +42,7 @@
       ["Comparte|{tu carrera.}", "Tus datos y tu ruta sobre una foto, creada en tu móvil."]
     ],
     "fr-FR": [
-      ["{Courez.}|Marchez.|Recommencez.", "De la première course au 5 km, avec des signaux qui vous disent quand changer."],
+      ["{Courez.}|Marchez.|Recommencez.", "Signaux clairs, votre allure en un coup d'œil et un verrouillage des touches."],
       ["Un coup d'œil|{suffit.}", "Intervalle, temps restant et courses à venir, en direct dans vos notifications."],
       ["Un plan|pour chaque|{étape.}", "Sept programmes, de 30 secondes de course à une sortie longue de 2 heures."],
       ["Par où|{commencer ?}", "Répondez à deux questions et Starting Line vous propose un programme."],
@@ -52,7 +52,7 @@
       ["Partagez|{votre course.}", "Vos stats et votre parcours sur une photo, créée sur votre téléphone."]
     ],
     "gl-ES": [
-      ["{Corre.}|Camiña.|Repite.", "Da primeira carreira aos 5K, con avisos que che din cando cambiar."],
+      ["{Corre.}|Camiña.|Repite.", "Avisos claros, o teu ritmo á vista e un bloqueo contra toques sen querer."],
       ["Unha ollada|{abonda.}", "Intervalo, tempo restante e carreiras que faltan, en directo nas túas notificacións."],
       ["Un plan|para cada|{etapa.}", "Sete programas, de carreiras de 30 segundos a unha tirada longa de 2 horas."],
       ["Non sabes|por onde|{comezar?}", "Responde dúas preguntas e Starting Line suxire un programa."],
@@ -62,7 +62,7 @@
       ["Comparte|{a túa carreira.}", "Os teus datos e a túa ruta nunha foto, creada no teu móbil."]
     ],
     "pt-BR": [
-      ["{Corra.}|Caminhe.|Repita.", "Da primeira corrida aos 5K, com avisos que dizem quando trocar."],
+      ["{Corra.}|Caminhe.|Repita.", "Avisos claros, seu ritmo à vista e um bloqueio contra toques sem querer."],
       ["Uma olhada|{basta.}", "Intervalo, tempo restante e corridas que faltam, ao vivo nas suas notificações."],
       ["Um plano|para cada|{fase.}", "Sete programas, de corridas de 30 segundos a um longão de 2 horas."],
       ["Não sabe|por onde|{começar?}", "Responda duas perguntas e o Starting Line sugere um programa."],
@@ -72,7 +72,7 @@
       ["Compartilhe|{sua corrida.}", "Seus dados e seu percurso numa foto, criada no seu celular."]
     ],
     "ru-RU": [
-      ["{Бег.}|Шаг.|Повтор.", "От первой пробежки до 5 км: подсказки скажут, когда сменить темп."],
+      ["{Бег.}|Шаг.|Повтор.", "Чёткие подсказки, темп на виду и блокировка от случайных касаний."],
       ["Одного|взгляда|{достаточно.}", "Интервал, оставшееся время и сколько пробежек осталось — прямо в уведомлениях."],
       ["План|для каждого|{этапа.}", "Семь программ: от 30-секундных пробежек до 2-часовой длительной."],
       ["Не знаете,|с чего|{начать?}", "Ответьте на два вопроса, и Starting Line предложит программу."],
@@ -82,7 +82,7 @@
       ["Поделитесь|{пробежкой.}", "Результаты и маршрут на фото, созданном на вашем телефоне."]
     ],
     "tr-TR": [
-      ["{Koş.}|Yürü.|Tekrarla.", "İlk koşudan 5K'ya, ne zaman geçeceğini söyleyen uyarılarla."],
+      ["{Koş.}|Yürü.|Tekrarla.", "Net uyarılar, bir bakışta tempo ve dokunma kilidi."],
       ["Bir bakış|{yeter.}", "Aralık, kalan süre ve kalan koşular, bildirimlerinde canlı."],
       ["Her seviye|için bir|{plan.}", "30 saniyelik koşulardan 2 saatlik uzun koşuya, yedi program."],
       ["Nereden|{başlamalı?}", "İki soruyu yanıtla, Starting Line sana bir program önersin."],

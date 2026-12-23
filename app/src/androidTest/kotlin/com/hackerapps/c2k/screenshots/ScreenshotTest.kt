@@ -42,6 +42,12 @@ import org.junit.runner.RunWith
 import kotlin.math.cos
 import kotlin.math.sin
 import java.util.regex.Pattern
+import android.content.Context
+import android.location.Location
+import android.location.LocationManager
+import android.location.provider.ProviderProperties
+import android.os.SystemClock
+import org.junit.After
 import tools.fastlane.screengrab.Screengrab
 import tools.fastlane.screengrab.UiAutomatorScreenshotStrategy
 import tools.fastlane.screengrab.locale.LocaleTestRule
@@ -55,6 +61,13 @@ private const val WORKOUT_SHOT_DELAY_MS = 40_000L
 
 // How long to let rendered frames reach the display before a capture.
 private const val SETTLE_MS = 750L
+
+// The demo run for 01_workout: an easy jog, about 6:25 per km.
+private const val DEMO_RUN_START_LATITUDE = 43.6426
+private const val DEMO_RUN_START_LONGITUDE = -79.3871
+private const val DEMO_RUN_SPEED_MPS = 2.6
+private const val GPS_FEED_INTERVAL_MS = 2_000L
+private const val METERS_PER_DEGREE_LATITUDE = 111_320.0
 
 private fun ComposeTestRule.waitUntilAssertion(timeoutMillis: Long = 15_000, assertion: () -> Unit) {
     waitUntil(timeoutMillis) {
@@ -91,8 +104,8 @@ class ScreenshotTest {
     }
 
     // Pre-granted so every RequestXPermission composable short-circuits to an immediate
-    // no-dialog grant. The demo workout runs in treadmill mode, which skips the location request,
-    // but granting it keeps a system dialog out of the shot regardless. POST_NOTIFICATIONS only
+    // no-dialog grant. The demo workout uses GPS (simulated by installMockGps), so location is
+    // granted here to keep the permission dialog out of the shot. POST_NOTIFICATIONS only
     // exists from Android 13; granting it on an older device fails the whole test, and the
     // older-Android capture is how the fallback colour scheme gets checked.
     @get:Rule(order = 0)
@@ -125,13 +138,60 @@ class ScreenshotTest {
         Screengrab.screenshot(name)
     }
 
+    private val locationManager get() = app().getSystemService(Context.LOCATION_SERVICE) as LocationManager
+    private var gpsFeed: Thread? = null
+
+    /**
+     * A steady jog north, one fix every two seconds, so 01_workout shows the distance and the
+     * large current pace. Through the platform's test provider, like GpsLocationProviderTest.
+     */
+    private fun installMockGps() {
+        device.executeShellCommand("appops set ${app().packageName} android:mock_location allow")
+        runCatching { locationManager.removeTestProvider(LocationManager.GPS_PROVIDER) }
+        locationManager.addTestProvider(
+            LocationManager.GPS_PROVIDER, false, false, false, false, true, true, true,
+            ProviderProperties.POWER_USAGE_LOW, ProviderProperties.ACCURACY_FINE
+        )
+        locationManager.setTestProviderEnabled(LocationManager.GPS_PROVIDER, true)
+    }
+
+    private fun startGpsFeed() {
+        gpsFeed = Thread {
+            var latitude = DEMO_RUN_START_LATITUDE
+            try {
+                while (!Thread.currentThread().isInterrupted) {
+                    locationManager.setTestProviderLocation(LocationManager.GPS_PROVIDER, Location(LocationManager.GPS_PROVIDER).apply {
+                        this.latitude = latitude
+                        longitude = DEMO_RUN_START_LONGITUDE
+                        accuracy = 4f
+                        speed = DEMO_RUN_SPEED_MPS.toFloat()
+                        time = System.currentTimeMillis()
+                        elapsedRealtimeNanos = SystemClock.elapsedRealtimeNanos()
+                    })
+                    latitude += DEMO_RUN_SPEED_MPS * GPS_FEED_INTERVAL_MS / 1000 / METERS_PER_DEGREE_LATITUDE
+                    Thread.sleep(GPS_FEED_INTERVAL_MS)
+                }
+            } catch (_: InterruptedException) {
+            }
+        }.apply { isDaemon = true; start() }
+    }
+
+    @After
+    fun removeMockGps() {
+        gpsFeed?.interrupt()
+        runCatching { locationManager.removeTestProvider(LocationManager.GPS_PROVIDER) }
+        device.executeShellCommand("appops set ${app().packageName} android:mock_location default")
+    }
+
     @Before
     fun setUp() {
         Screengrab.setDefaultScreenshotStrategy(UiAutomatorScreenshotStrategy())
+        installMockGps()
         runBlocking {
             repo().observeAllSessions().first().forEach { repo().deleteSession(it.id) }
             val prefs = UserPreferences(app())
-            prefs.setTreadmillMode(true)
+            // GPS on, fed by installMockGps, so the workout shot shows distance and pace.
+            prefs.setTreadmillMode(false)
             // Pin to defaults — otherwise leftover values from manual on-device testing bleed
             // into the 07_settings store screenshot.
             prefs.setCountdownWarning1(10)
@@ -236,6 +296,7 @@ class ScreenshotTest {
         composeRule.waitUntilAssertion {
             composeRule.onNodeWithText(string(R.string.program_preview_start)).assertExists()
         }
+        startGpsFeed()
         composeRule.onNodeWithText(string(R.string.program_preview_start)).performClick()
         composeRule.waitUntilAssertion {
             composeRule.onNodeWithText(string(R.string.workout_pause)).assertExists()
@@ -247,6 +308,9 @@ class ScreenshotTest {
             composeRule.onNodeWithText(string(R.string.workout_elapsed, "0:00")).assertDoesNotExist()
         }
         Thread.sleep(WORKOUT_SHOT_DELAY_MS)
+        composeRule.waitUntilAssertion(timeoutMillis = 20_000) {
+            composeRule.onNodeWithTag("workout_current_pace").assertExists()
+        }
         capture("01_workout")
 
         // The same workout in the notification shade, as a Live Update on Android 16.
