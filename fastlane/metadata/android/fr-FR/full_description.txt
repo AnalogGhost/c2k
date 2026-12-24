@@ -1,4 +1,4 @@
-Starting Line est un coach de course hors ligne qui accompagne les débutants de leur première course jusqu'à courir 5 km, 10 km et au-delà. Les sept programmes d'entraînement sont inclus, sans abonnement, sans achat intégré et sans compte. Les annonces vocales vous guident à chaque séance sans regarder votre téléphone, et vos séances restent sur votre appareil, sauf si vous exportez une sauvegarde. Starting Line est gratuit et open source, sans publicité ni suivi.
+Starting Line est un coach de course hors ligne qui accompagne les débutants de leur première course jusqu'à courir 5 km, 10 km et au-delà. Les sept programmes d'entraînement sont inclus, sans abonnement, sans achat intégré et sans compte. Les annonces vocales vous guident à chaque séance sans regarder votre téléphone, et vos séances restent sur votre appareil, sauf si vous exportez une sauvegarde. Sans publicité ni suivi.
 
 Programmes :
 • Initiation 5 km — démarrage en douceur de 3 semaines pour les débutants absolus
@@ -11,35 +11,36 @@ Programmes :
 
 Fonctionnalités :
 • Annonces vocales audibles — « Commencez à courir », « Marchez pendant 90 secondes », avertissements de compte à rebours
-• Coaching personnalisable — réglez la vitesse/le volume de la voix, le moment des comptes à rebours et les annonces à mi-intervalle
-• Testez la voix et diagnostiquez les problèmes de synthèse vocale Android
-• Signaux vibrants en complément ou en remplacement de la voix
-• Alertes sur montre et bracelet — une montre Wear OS ou un bracelet Gadgetbridge vibre aussi, sans app de montre
-• Mode Tonalités — de courts sons à la place de la voix pour les changements d'intervalle et les comptes à rebours
-• Réglez l'intensité des vibrations et la langue
-• Minuteur d'entraînement en arrière-plan — continue même écran éteint
-• Suivi GPS (optionnel) — enregistre la distance et l'allure ; fonctionne aussi sans GPS
-• Mode tapis de course — pour courir en intérieur sans GPS
+• Coaching personnalisable — vitesse et volume de la voix, moment des comptes à rebours, annonces à mi-intervalle et test de la voix
+• Mode Tonalités, ou vibrations à l'intensité de votre choix, à la place de la voix ou en plus
+• Alertes sur la montre — les changements d'intervalle arrivent en notification, donc une montre Wear OS ou un bracelet Gadgetbridge vibre aussi
+• Verrouillage — maintenez le cadenas 3 secondes et aucun toucher accidentel ne saute un intervalle
+• Continue écran éteint, avec l'intervalle et le temps restant dans vos notifications
+• Suivi GPS (optionnel) — distance et allure actuelle grande et stable ; mode tapis de course en intérieur
 • Séances personnalisées — temps de course, de marche et répétitions au choix
-• Ignorez l'échauffement ou la récupération — dans les Réglages ou d'un simple appui pendant la séance
-• Passez d'un intervalle à l'autre — avancez, ou revenez en arrière pour refaire une course, pendant la séance
-• Historique d'entraînement — série hebdomadaire, journal des séances, totaux, meilleure allure, course la plus longue et calories estimées
-• Suivi de la progression — se souvient des semaines et jours que vous avez complétés, avec option de réinitialisation
-• Sauvegarde — enregistrez votre historique et vos parcours dans un fichier, puis importez-le sur un nouveau téléphone
+• Ignorez l'échauffement ou la récupération, ou passez d'un intervalle à l'autre, pendant la séance
+• Widget sur l'écran d'accueil — affiche votre prochaine séance et la lance
+• Rappels de course les jours et à l'heure de votre choix
+• Vous ne savez pas par où commencer ? Deux questions et Starting Line vous propose un programme, puis la suite
 • Un pas en arrière quand c'est dur — arrêtez deux fois la même séance avant la fin et Starting Line propose de refaire la semaine précédente
-• Guide de course intégré — FAQ sur l'allure, l'équipement et le vocabulaire
+• Historique — série hebdomadaire, totaux, meilleure allure, course la plus longue et calories estimées
+• Sauvegarde — enregistrez historique et parcours dans un fichier, puis importez-le sur un nouveau téléphone
+• Version Google Play : enregistrez vos courses dans Health Connect
+• Guide de course intégré — allure, équipement et vocabulaire
 • Disponible en 8 langues
-• Fonctionne hors ligne — aucune permission internet requise
-• Aucun service propriétaire requis — compatible avec GrapheneOS et les appareils axés sur la confidentialité
+• Fonctionne hors ligne, sans permission internet ni service propriétaire, donc aussi sous GrapheneOS
 
 Autorisations :
 • FOREGROUND_SERVICE (santé, localisation) — garde le minuteur de séance actif écran éteint
-• ACTIVITY_RECOGNITION — exigée par Android pour un minuteur sportif en arrière-plan ; Starting Line ne lit aucune donnée de capteur, et la séance démarre même si vous refusez
-• ACCESS_FINE_LOCATION / ACCESS_COARSE_LOCATION — GPS optionnel pour la distance et l'allure, demandé seulement pour les séances avec GPS
-• POST_NOTIFICATIONS — notification de séance avec pause et arrêt, et alertes sur la montre
-• REQUEST_IGNORE_BATTERY_OPTIMIZATIONS — propose d'exclure Starting Line de l'économie de batterie pour qu'elle n'interrompe pas une séance
-• WAKE_LOCK — empêche le processeur de se mettre en veille pendant la séance
-• VIBRATE — signaux vibrants optionnels pendant la séance
+• ACTIVITY_RECOGNITION — exigée par Android pour un minuteur sportif en arrière-plan ; aucune donnée de capteur n'est lue, et la séance démarre même si vous refusez
+• ACCESS_FINE_LOCATION / ACCESS_COARSE_LOCATION — GPS optionnel pour la distance et l'allure
+• POST_NOTIFICATIONS — notification de séance, alertes sur la montre et rappels de course
+• POST_PROMOTED_NOTIFICATIONS — affiche la séance en Live Update sous Android 16
+• RECEIVE_BOOT_COMPLETED — reprogramme vos rappels après un redémarrage
+• REQUEST_IGNORE_BATTERY_OPTIMIZATIONS — propose d'exclure Starting Line de l'économie de batterie pour qu'une course ne s'arrête pas
+• WAKE_LOCK — garde le processeur actif pendant la séance
+• VIBRATE — vibrations optionnelles
+• Écriture dans Health Connect (version Google Play uniquement) — enregistre vos courses si vous l'activez ; ne lit rien
 
 Starting Line est un logiciel libre publié sous licence GNU General Public License v3.
 Starting Line s'appelait auparavant C2K.

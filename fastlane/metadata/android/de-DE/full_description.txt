@@ -1,4 +1,4 @@
-Starting Line ist ein Offline-Lauftrainer, der Einsteiger vom ersten Lauf bis zum 5K-, 10K-Lauf und darüber hinaus begleitet. Alle sieben Trainingsprogramme sind enthalten, ohne Abo, ohne In-App-Käufe und ohne Konto. Sprachansagen führen dich durch jedes Training, ohne dass du aufs Handy schauen musst, und deine Trainings bleiben auf deinem Gerät, außer du exportierst ein Backup. Starting Line ist kostenlos und Open Source, ohne Werbung und ohne Tracking.
+Starting Line ist ein Offline-Lauftrainer, der Einsteiger vom ersten Lauf bis zum 5K-, 10K-Lauf und darüber hinaus begleitet. Alle sieben Trainingsprogramme sind enthalten, ohne Abo, ohne In-App-Käufe und ohne Konto. Sprachansagen führen dich durch jedes Training, ohne dass du aufs Handy schauen musst, und deine Trainings bleiben auf deinem Gerät, außer du exportierst ein Backup. Ohne Werbung und ohne Tracking.
 
 Programme:
 • 5K-Einstieg — 3-wöchiger sanfter Einstieg für absolute Anfänger
@@ -11,35 +11,36 @@ Programme:
 
 Funktionen:
 • Hörbare Sprachansagen — „Beginne zu laufen", „Gehe 90 Sekunden", Countdown-Warnungen
-• Anpassbares Coaching — Sprachtempo/-lautstärke, Countdown-Warnzeiten und Zwischenansagen einstellbar
-• Sprachwiedergabe testen und erkannte Android-TTS-Probleme direkt beheben
-• Vibrationssignale als Alternative oder Ergänzung zur Sprachausgabe
-• Smartwatch- und Fitnessband-Hinweise — Intervallwechsel kommen als Benachrichtigung, sodass auch eine gekoppelte Wear-OS-Uhr oder ein Gadgetbridge-Armband vibriert. Keine Uhr-App nötig.
-• Tonmodus — kurze Klänge statt Sprachausgabe bei Intervallwechseln und Countdowns
-• Vibrationsstärke und Sprache anpassen
-• Trainings-Timer im Hintergrund — läuft weiter, auch wenn der Bildschirm aus ist
-• GPS-Tracking (optional) — zeichnet Distanz und Tempo auf; funktioniert auch ohne GPS
-• Laufbandmodus — für Läufe drinnen ohne GPS
+• Anpassbares Coaching — Sprachtempo und -lautstärke, Countdown-Zeitpunkt, Zwischenansagen und ein Sprachtest
+• Tonmodus oder Vibrationssignale in der gewünschten Stärke, statt oder zusätzlich zur Sprachausgabe
+• Smartwatch-Hinweise — Intervallwechsel kommen als Benachrichtigung, sodass auch eine Wear-OS-Uhr oder ein Gadgetbridge-Armband vibriert
+• Trainingssperre — Sperrtaste 3 Sekunden halten, damit keine versehentliche Berührung ein Intervall überspringt
+• Läuft bei ausgeschaltetem Bildschirm weiter, mit Intervall und Restzeit in den Benachrichtigungen
+• GPS-Tracking (optional) — Distanz und ein großes, ruhiges aktuelles Tempo; Laufband-Modus für drinnen
 • Eigene Trainings — Laufzeit, Gehzeit und Wiederholungen selbst festlegen
-• Aufwärmen oder Abkühlen überspringen — in den Einstellungen oder mit einem Tipp während des Trainings
-• Zwischen Intervallen wechseln — während des Trainings vorspringen oder zurückgehen, um einen Lauf zu wiederholen
-• Trainingsverlauf — Wochenserie, Sitzungsprotokoll, Summen, bestes Tempo, längster Lauf und geschätzter Kalorienverbrauch
-• Fortschrittsverfolgung — merkt sich, welche Wochen und Tage du abgeschlossen hast, mit Zurücksetzen-Option
-• Backup — Trainingsverlauf und Strecken in einer Datei sichern und auf einem neuen Handy importieren
+• Aufwärmen oder Abkühlen überspringen oder zwischen Intervallen wechseln, während des Trainings
+• Startbildschirm-Widget — zeigt dein nächstes Training und startet es
+• Lauf-Erinnerungen an den Tagen und zur Uhrzeit deiner Wahl
+• Unsicher, wo du anfangen sollst? Zwei Fragen, und Starting Line schlägt ein Programm vor, und danach das nächste
 • Schritt zurück, wenn es zu hart wird — brichst du dasselbe Training zweimal vorzeitig ab, schlägt Starting Line vor, die Woche davor zu wiederholen
-• Integrierter Lauf-Ratgeber — FAQ zu Lauftempo, Ausrüstung und Fachbegriffen
-• Verfügbar in 8 Sprachen — Englisch, Deutsch, Spanisch, Französisch, Galicisch, brasilianisches Portugiesisch, Russisch, Türkisch
-• Funktioniert offline — keine Internetberechtigung erforderlich
-• Keine proprietären Dienste erforderlich — kompatibel mit GrapheneOS und datenschutzfreundlichen Geräten
+• Trainingsverlauf — Wochenserie, Summen, bestes Tempo, längster Lauf und geschätzter Kalorienverbrauch
+• Backup — Verlauf und Strecken in einer Datei sichern und auf einem neuen Handy importieren
+• Google-Play-Version: Läufe in Health Connect speichern
+• Integrierter Lauf-Ratgeber — Lauftempo, Ausrüstung und Fachbegriffe
+• 8 Sprachen — Englisch, Deutsch, Spanisch, Französisch, Galicisch, brasilianisches Portugiesisch, Russisch, Türkisch
+• Funktioniert offline, ohne Internetberechtigung und ohne proprietäre Dienste, also auch unter GrapheneOS
 
 Berechtigungen:
 • FOREGROUND_SERVICE (Gesundheit, Standort) — hält den Trainings-Timer aktiv, auch wenn der Bildschirm aus ist
-• ACTIVITY_RECOGNITION — von Android für einen Fitness-Timer im Hintergrund verlangt; Starting Line liest keine Sensordaten, und das Training startet auch, wenn du ablehnst
-• ACCESS_FINE_LOCATION / ACCESS_COARSE_LOCATION — optionales GPS für Distanz und Tempo, nur bei Trainings mit GPS abgefragt
-• POST_NOTIFICATIONS — Trainingsbenachrichtigung mit Pause und Stopp sowie Smartwatch-Hinweise
-• REQUEST_IGNORE_BATTERY_OPTIMIZATIONS — bietet an, Starting Line vom Akkusparen auszunehmen, damit kein Training mittendrin abbricht
-• WAKE_LOCK — verhindert, dass die CPU während des Trainings in den Ruhezustand geht
-• VIBRATE — optionale Vibrationssignale während des Trainings
+• ACTIVITY_RECOGNITION — von Android für einen Fitness-Timer im Hintergrund verlangt; es werden keine Sensordaten gelesen, und das Training startet auch, wenn du ablehnst
+• ACCESS_FINE_LOCATION / ACCESS_COARSE_LOCATION — optionales GPS für Distanz und Tempo
+• POST_NOTIFICATIONS — Trainingsbenachrichtigung, Smartwatch-Hinweise und Lauf-Erinnerungen
+• POST_PROMOTED_NOTIFICATIONS — zeigt das Training unter Android 16 als Live-Update
+• RECEIVE_BOOT_COMPLETED — stellt deine Erinnerungen nach einem Neustart wieder ein
+• REQUEST_IGNORE_BATTERY_OPTIMIZATIONS — bietet an, Starting Line vom Akkusparen auszunehmen, damit kein Lauf abbricht
+• WAKE_LOCK — hält die CPU während des Trainings wach
+• VIBRATE — optionale Vibrationssignale
+• Health-Connect-Schreibzugriff (nur Google-Play-Version) — speichert deine Läufe, wenn du es einschaltest; liest nichts
 
 Starting Line ist freie Software, veröffentlicht unter der GNU General Public License v3.
 Starting Line hieß früher C2K.

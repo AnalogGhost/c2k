@@ -1,4 +1,4 @@
-Starting Line is an offline running coach that takes beginners from their first run to 5K, 10K, and beyond. All seven training programs are included, with no subscription, no in-app purchases, and no account. Voice cues coach you through every workout without looking at your phone, and your workouts stay on your device unless you export a backup. Starting Line is free and open source, with no ads and no tracking.
+Starting Line is an offline running coach that takes beginners from their first run to 5K, 10K, and beyond. All seven training programs are included, with no subscription, no in-app purchases, and no account. Voice cues coach you through every workout without looking at your phone, and your workouts stay on your device unless you export a backup. No ads and no tracking.
 
 Programs:
 • 5K Starter — 3-week gentle lead-in for absolute beginners
@@ -11,35 +11,36 @@ Programs:
 
 Features:
 • Audible voice prompts — "Start running", "Walk for 90 seconds", countdown warnings
-• Customizable coaching — adjust voice speed/volume, countdown warning timing, and mid-interval cues
-• Test voice playback before a workout, with Android text-to-speech diagnostics
-• Vibration cues as an alternative or addition to voice
-• Smartwatch and fitness band alerts — interval changes arrive as notifications, so a paired Wear OS watch or Gadgetbridge band buzzes too. No watch app needed.
-• Tones mode — short chimes instead of a voice for interval changes and countdowns
-• Adjustable vibration strength and language selection
-• Background workout timer — continues with screen off
-• GPS tracking (optional) — records distance and pace; works without GPS too
-• Treadmill mode — indoor runs without GPS
+• Customizable coaching — voice speed and volume, countdown timing, mid-interval cues, and a voice test
+• Tones mode, or vibration cues at the strength you choose, instead of or with the voice
+• Smartwatch alerts — interval changes arrive as notifications, so a Wear OS watch or Gadgetbridge band buzzes too
+• Workout lock — hold the lock for 3 seconds, and stray taps can't skip an interval
+• Runs with the screen off, with the interval and time left in your notifications
+• GPS tracking (optional) — distance and a large, steady current pace; treadmill mode for indoor runs
 • Custom workouts — set your own run time, walk time and repeats
-• Skip the warm-up or cool-down — in Settings, or with one tap during a workout
-• Move between intervals — skip ahead, or go back to repeat a run, during a workout
-• Workout history — weekly streak, session log, totals, best pace, longest run and calorie estimates
-• Progress tracking — remembers which weeks and days you've completed, with the option to reset
-• Backup — save your workout history and routes to a file, and import it on a new phone
+• Skip the warm-up or cool-down, or move between intervals, during a workout
+• Home-screen widget — shows your next workout and starts it
+• Run reminders on the days and at the time you choose
+• Not sure where to start? Two questions and Starting Line suggests a program, and what to run next when you finish one
 • Step back when it's tough — stop the same workout early twice and Starting Line suggests repeating the week before
-• In-app running guide — FAQ covering pacing, gear, and terminology
-• Available in 8 languages — English, German, Spanish, French, Galician, Portuguese (Brazil), Russian, Turkish
-• Works offline — no internet permission required
-• No proprietary services required — compatible with GrapheneOS and privacy-focused devices
+• Workout history — weekly streak, totals, best pace, longest run and calorie estimates
+• Backup — save your history and routes to a file, and import it on a new phone
+• Google Play version: save your runs to Health Connect
+• In-app running guide — pacing, gear, and terminology
+• 8 languages — English, German, Spanish, French, Galician, Portuguese (Brazil), Russian, Turkish
+• Works offline with no internet permission or proprietary services, so it runs on GrapheneOS
 
 Permissions:
 • FOREGROUND_SERVICE (health, location) — keeps the workout timer running with the screen off
-• ACTIVITY_RECOGNITION — Android requires it for a fitness timer that runs in the background; Starting Line reads no sensor data, and workouts still start if you decline
-• ACCESS_FINE_LOCATION / ACCESS_COARSE_LOCATION — optional GPS distance and pace, only asked for workouts that use GPS
-• POST_NOTIFICATIONS — the workout notification with pause and stop, and smartwatch alerts
-• REQUEST_IGNORE_BATTERY_OPTIMIZATIONS — offers to exempt Starting Line from battery saving so it can't end a workout mid-run
-• WAKE_LOCK — prevents the CPU sleeping mid-workout
-• VIBRATE — optional vibration cues during workouts
+• ACTIVITY_RECOGNITION — Android requires it for a background fitness timer; no sensor data is read, and workouts start if you decline
+• ACCESS_FINE_LOCATION / ACCESS_COARSE_LOCATION — optional GPS distance and pace
+• POST_NOTIFICATIONS — the workout notification, smartwatch alerts and run reminders
+• POST_PROMOTED_NOTIFICATIONS — shows the workout as a Live Update on Android 16
+• RECEIVE_BOOT_COMPLETED — sets your reminders again after a restart
+• REQUEST_IGNORE_BATTERY_OPTIMIZATIONS — asks to exempt Starting Line from battery saving, so it can't end a run
+• WAKE_LOCK — keeps the CPU awake mid-workout
+• VIBRATE — optional vibration cues
+• Health Connect write access (Google Play version only) — saves your runs if you turn it on; reads nothing
 
 Starting Line is free software released under the GNU General Public License v3.
 Starting Line was previously called C2K.

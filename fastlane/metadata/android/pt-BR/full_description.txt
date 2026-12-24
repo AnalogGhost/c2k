@@ -1,4 +1,4 @@
-O Starting Line é um treinador de corrida offline que leva iniciantes da primeira corrida até correr 5 km, 10 km e além. Os sete programas de treino estão incluídos, sem assinatura, sem compras no app e sem conta. As instruções por voz te guiam em cada treino sem precisar olhar o celular, e seus treinos ficam no seu dispositivo, a menos que você exporte um backup. O Starting Line é gratuito e de código aberto, sem anúncios e sem rastreamento.
+O Starting Line é um treinador de corrida offline que leva iniciantes da primeira corrida até correr 5 km, 10 km e além. Os sete programas de treino estão incluídos, sem assinatura, sem compras no app e sem conta. As instruções por voz te guiam em cada treino sem precisar olhar o celular, e seus treinos ficam no seu dispositivo, a menos que você exporte um backup. Sem anúncios e sem rastreamento.
 
 Programas:
 • Iniciação aos 5 km — início suave de 3 semanas para iniciantes absolutos
@@ -11,35 +11,36 @@ Programas:
 
 Recursos:
 • Avisos de voz audíveis — "Comece a correr", "Caminhe por 90 segundos", avisos de contagem regressiva
-• Treinamento personalizável — ajuste a velocidade/volume da voz, o momento dos avisos de contagem regressiva e os avisos intermediários
-• Teste a voz e diagnostique problemas do mecanismo de conversão de texto em fala do Android
-• Avisos por vibração como alternativa ou complemento à voz
-• Alertas no smartwatch e na pulseira fitness — as trocas de intervalo chegam como notificações, então um relógio Wear OS ou uma pulseira com Gadgetbridge também vibra. Sem app no relógio.
-• Modo Tons — sons curtos em vez de voz nas trocas de intervalo e nas contagens regressivas
-• Ajuste a intensidade da vibração e o idioma
-• Cronômetro de treino em segundo plano — continua com a tela desligada
-• Rastreamento por GPS (opcional) — registra distância e ritmo; também funciona sem GPS
-• Modo esteira — para treinos internos sem GPS
+• Treinamento personalizável — velocidade e volume da voz, momento das contagens regressivas, avisos intermediários e um teste de voz
+• Modo Tons, ou avisos por vibração na intensidade que você escolher, no lugar da voz ou junto com ela
+• Alertas no relógio — as trocas de intervalo chegam como notificações, então um relógio Wear OS ou uma pulseira com Gadgetbridge também vibra
+• Bloqueio — segure o cadeado por 3 segundos e nenhum toque acidental pula um intervalo
+• Continua com a tela desligada, com o intervalo e o tempo restante nas suas notificações
+• Rastreamento por GPS (opcional) — distância e um ritmo atual grande e estável; modo esteira para treinos em ambiente fechado
 • Treinos personalizados — defina seu tempo de corrida, de caminhada e as repetições
-• Pule o aquecimento ou o desaquecimento — nas Configurações ou com um toque durante o treino
-• Navegue entre intervalos — avance, ou volte para repetir uma corrida, durante o treino
-• Histórico de treinos — sequência semanal, registro de sessões, totais, melhor ritmo, corrida mais longa e calorias estimadas
-• Acompanhamento de progresso — lembra quais semanas e dias você já completou, com opção de redefinir
-• Backup — salve seu histórico de treinos e rotas em um arquivo e importe em um celular novo
+• Pule o aquecimento ou o desaquecimento, ou navegue entre intervalos, durante o treino
+• Widget na tela inicial — mostra seu próximo treino e o inicia
+• Lembretes de corrida nos dias e no horário que você escolher
+• Não sabe por onde começar? Duas perguntas e o Starting Line sugere um programa, e o que fazer depois
 • Um passo atrás quando está difícil — interrompa o mesmo treino cedo duas vezes e o Starting Line sugere repetir a semana anterior
-• Guia de corrida integrado — perguntas frequentes sobre ritmo, equipamentos e terminologia
-• Disponível em 8 idiomas — inglês, alemão, espanhol, francês, galego, português (Brasil), russo, turco
-• Funciona offline — não requer permissão de internet
-• Não requer serviços proprietários — compatível com GrapheneOS e dispositivos focados em privacidade
+• Histórico — sequência semanal, totais, melhor ritmo, corrida mais longa e calorias estimadas
+• Backup — salve seu histórico e suas rotas em um arquivo e importe em um celular novo
+• Versão do Google Play: salve suas corridas no Health Connect
+• Guia de corrida integrado — ritmo, equipamentos e terminologia
+• 8 idiomas — inglês, alemão, espanhol, francês, galego, português (Brasil), russo, turco
+• Funciona offline, sem permissão de internet nem serviços proprietários, então roda no GrapheneOS
 
 Permissões:
 • FOREGROUND_SERVICE (saúde, localização) — mantém o cronômetro do treino ativo com a tela desligada
-• ACTIVITY_RECOGNITION — exigida pelo Android para um cronômetro de exercício em segundo plano; o Starting Line não lê dados de sensores, e o treino começa mesmo se você recusar
-• ACCESS_FINE_LOCATION / ACCESS_COARSE_LOCATION — GPS opcional para distância e ritmo, pedido só em treinos com GPS
-• POST_NOTIFICATIONS — notificação do treino com pausar e parar, e alertas no relógio
-• REQUEST_IGNORE_BATTERY_OPTIMIZATIONS — oferece tirar o Starting Line da economia de bateria para que ela não interrompa um treino
-• WAKE_LOCK — impede que a CPU entre em repouso durante o treino
-• VIBRATE — avisos por vibração opcionais durante o treino
+• ACTIVITY_RECOGNITION — exigida pelo Android para um cronômetro de exercício em segundo plano; nenhum dado de sensor é lido, e o treino começa mesmo se você recusar
+• ACCESS_FINE_LOCATION / ACCESS_COARSE_LOCATION — GPS opcional para distância e ritmo
+• POST_NOTIFICATIONS — a notificação do treino, os alertas no relógio e os lembretes
+• POST_PROMOTED_NOTIFICATIONS — mostra o treino como Live Update no Android 16
+• RECEIVE_BOOT_COMPLETED — reagenda seus lembretes depois que o celular reinicia
+• REQUEST_IGNORE_BATTERY_OPTIMIZATIONS — oferece tirar o Starting Line da economia de bateria para que ela não interrompa uma corrida
+• WAKE_LOCK — mantém a CPU ativa durante o treino
+• VIBRATE — avisos por vibração opcionais
+• Gravação no Health Connect (só na versão do Google Play) — salva suas corridas se você ativar; não lê nada
 
 Starting Line é software livre distribuído sob a licença GNU General Public License v3.
 O Starting Line se chamava C2K anteriormente.

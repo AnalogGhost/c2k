@@ -1,4 +1,4 @@
-Starting Line, yeni başlayanları ilk koşudan 5K, 10K ve ötesine taşıyan çevrimdışı bir koşu antrenörüdür. Yedi antrenman programının hepsi dahildir; abonelik, uygulama içi satın alma ve hesap yoktur. Sesli yönlendirmeler telefona bakmanıza gerek kalmadan her antrenmanda size eşlik eder ve antrenmanlarınız siz bir yedek dışa aktarmadıkça cihazınızda kalır. Starting Line ücretsiz ve açık kaynaklıdır; reklam ve takip yoktur.
+Starting Line, yeni başlayanları ilk koşudan 5K, 10K ve ötesine taşıyan çevrimdışı bir koşu antrenörüdür. Yedi antrenman programının hepsi dahildir; abonelik, uygulama içi satın alma ve hesap yoktur. Sesli yönlendirmeler telefona bakmanıza gerek kalmadan her antrenmanda size eşlik eder ve antrenmanlarınız siz bir yedek dışa aktarmadıkça cihazınızda kalır. Reklam ve takip yoktur.
 
 Programlar:
 • 5K Ön Hazırlık — Tam yeni başlayanlar için 3 haftalık hafif başlangıç
@@ -11,35 +11,36 @@ Programlar:
 
 Özellikler:
 • Sesli yönlendirmeler — "Koşmaya başlayın", "90 saniye yürüyün", geri sayım uyarıları
-• Özelleştirilebilir yönlendirme — ses hızını/düzeyini, geri sayım uyarı zamanlamasını ve aralık ortası ipuçlarını ayarlayın
-• Antrenmandan önce sesi test edin ve Android konuşma sentezi sorunlarını tanılayın
-• Sese alternatif veya ek olarak titreşimli uyarılar
-• Akıllı saat ve fitness bilekliği uyarıları — aralık değişimleri bildirim olarak gelir, böylece eşlenmiş bir Wear OS saat ya da Gadgetbridge'e bağlı bir bileklik de titreşir. Saat uygulaması gerekmez.
-• Tonlar modu — aralık değişimlerinde ve geri sayımlarda ses yerine kısa tonlar
-• Titreşim gücünü ve dili ayarlayın
-• Arka planda çalışan antrenman zamanlayıcısı — ekran kapalıyken çalışmaya devam eder
-• GPS takibi (isteğe bağlı) — mesafe ve tempoyu kaydeder; GPS olmadan da çalışır
-• Koşu bandı modu — GPS olmadan kapalı alan koşuları
+• Özelleştirilebilir yönlendirme — ses hızı ve düzeyi, geri sayım zamanlaması, aralık ortası ipuçları ve ses testi
+• Tonlar modu ya da seçtiğiniz güçte titreşimli uyarılar, sesin yerine veya yanında
+• Akıllı saat uyarıları — aralık değişimleri bildirim olarak gelir, böylece bir Wear OS saat ya da Gadgetbridge'e bağlı bir bileklik de titreşir
+• Antrenman kilidi — kilidi 3 saniye basılı tutun, yanlışlıkla dokunmak bir aralığı atlamasın
+• Ekran kapalıyken çalışmaya devam eder; aralık ve kalan süre bildirimlerinizde görünür
+• GPS takibi (isteğe bağlı) — mesafe ve büyük, sakin anlık tempo; kapalı alan için koşu bandı modu
 • Özel antrenmanlar — koşu süresini, yürüyüş süresini ve tekrar sayısını kendiniz belirleyin
-• Isınmayı veya soğumayı atlayın — Ayarlar'dan veya antrenman sırasında tek dokunuşla
-• Aralıklar arasında geçiş — antrenman sırasında ileri atlayın ya da bir koşuyu tekrarlamak için geri dönün
-• Antrenman geçmişi — haftalık seri, oturum günlüğü, toplamlar, en iyi tempo, en uzun koşu ve kalori tahminleri
-• İlerleme takibi — tamamladığınız haftaları ve günleri hatırlar, sıfırlama seçeneği sunar
-• Yedekleme — antrenman geçmişinizi ve rotalarınızı bir dosyaya kaydedin, yeni bir telefona aktarın
+• Antrenman sırasında ısınmayı veya soğumayı atlayın ya da aralıklar arasında geçin
+• Ana ekran widget'ı — sıradaki antrenmanınızı gösterir ve başlatır
+• Seçtiğiniz günlerde ve saatte koşu hatırlatıcıları
+• Nereden başlayacağınızdan emin değil misiniz? İki soru, Starting Line bir program önersin; bitirince de sıradakini
 • Zorlandığınızda bir adım geri — aynı antrenmanı iki kez erken bırakırsanız Starting Line bir önceki haftayı tekrarlamayı önerir
-• Uygulama içi koşu rehberi — tempo, ekipman ve terimleri kapsayan SSS
-• 8 dilde kullanılabilir — İngilizce, Almanca, İspanyolca, Fransızca, Galiçyaca, Portekizce (Brezilya), Rusça, Türkçe
-• Çevrimdışı çalışır — internet izni gerektirmez
-• Tescilli servisler gerektirmez — GrapheneOS ve gizlilik odaklı cihazlarla uyumlu
+• Antrenman geçmişi — haftalık seri, toplamlar, en iyi tempo, en uzun koşu ve kalori tahminleri
+• Yedekleme — geçmişinizi ve rotalarınızı bir dosyaya kaydedin, yeni bir telefona aktarın
+• Google Play sürümü: koşularınızı Health Connect'e kaydedin
+• Uygulama içi koşu rehberi — tempo, ekipman ve terimler
+• 8 dil — İngilizce, Almanca, İspanyolca, Fransızca, Galiçyaca, Portekizce (Brezilya), Rusça, Türkçe
+• İnternet izni ve tescilli servisler olmadan çevrimdışı çalışır, bu yüzden GrapheneOS'ta da çalışır
 
 İzinler:
 • FOREGROUND_SERVICE (sağlık, konum) — ekran kapalıyken antrenman zamanlayıcısını çalışır tutar
-• ACTIVITY_RECOGNITION — Android, arka planda çalışan bir fitness zamanlayıcısı için bunu ister; Starting Line hiçbir sensör verisini okumaz ve reddetseniz de antrenman başlar
-• ACCESS_FINE_LOCATION / ACCESS_COARSE_LOCATION — mesafe ve tempo için isteğe bağlı GPS, yalnızca GPS kullanan antrenmanlarda istenir
-• POST_NOTIFICATIONS — duraklatma ve durdurma düğmeli antrenman bildirimi ve akıllı saat uyarıları
-• REQUEST_IGNORE_BATTERY_OPTIMIZATIONS — pil tasarrufunun antrenmanı yarıda kesmemesi için Starting Line'ı muaf tutmayı önerir
-• WAKE_LOCK — antrenman sırasında işlemcinin uyku moduna geçmesini önler
-• VIBRATE — antrenman sırasında isteğe bağlı titreşimli uyarılar
+• ACTIVITY_RECOGNITION — Android, arka planda çalışan bir fitness zamanlayıcısı için bunu ister; hiçbir sensör verisi okunmaz ve reddetseniz de antrenman başlar
+• ACCESS_FINE_LOCATION / ACCESS_COARSE_LOCATION — mesafe ve tempo için isteğe bağlı GPS
+• POST_NOTIFICATIONS — antrenman bildirimi, akıllı saat uyarıları ve koşu hatırlatıcıları
+• POST_PROMOTED_NOTIFICATIONS — Android 16'da antrenmanı Live Update olarak gösterir
+• RECEIVE_BOOT_COMPLETED — telefon yeniden başladıktan sonra hatırlatıcılarınızı yeniden kurar
+• REQUEST_IGNORE_BATTERY_OPTIMIZATIONS — pil tasarrufunun koşuyu yarıda kesmemesi için Starting Line'ı muaf tutmayı önerir
+• WAKE_LOCK — antrenman sırasında işlemciyi uyanık tutar
+• VIBRATE — isteğe bağlı titreşimli uyarılar
+• Health Connect yazma izni (yalnızca Google Play sürümü) — açarsanız koşularınızı kaydeder; hiçbir şey okumaz
 
 Starting Line, GNU Genel Kamu Lisansı v3 altında yayınlanan özgür bir yazılımdır.
 Starting Line'ın önceki adı C2K'ydı.

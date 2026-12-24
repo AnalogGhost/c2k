@@ -1,4 +1,4 @@
-Starting Line es un entrenador de carrera sin conexión que lleva a principiantes desde su primera carrera hasta correr 5K, 10K y más allá. Incluye los siete programas de entrenamiento, sin suscripción, sin compras dentro de la app y sin cuenta. Las indicaciones por voz te guían en cada entrenamiento sin tener que mirar el móvil, y tus entrenamientos se quedan en tu dispositivo salvo que exportes una copia de seguridad. Starting Line es gratuito y de código abierto, sin anuncios ni rastreo.
+Starting Line es un entrenador de carrera sin conexión que lleva a principiantes desde su primera carrera hasta correr 5K, 10K y más allá. Incluye los siete programas de entrenamiento, sin suscripción, sin compras dentro de la app y sin cuenta. Las indicaciones por voz te guían en cada entrenamiento sin tener que mirar el móvil, y tus entrenamientos se quedan en tu dispositivo salvo que exportes una copia de seguridad. Sin anuncios ni rastreo.
 
 Programas:
 • Iniciación al 5K — inicio suave de 3 semanas para principiantes absolutos
@@ -11,35 +11,36 @@ Programas:
 
 Características:
 • Indicaciones por voz — "Comienza a correr", "Camina durante 90 segundos", cuenta atrás
-• Entrenamiento personalizable — ajusta la velocidad/volumen de voz, el momento de las cuentas atrás y los avisos intermedios
-• Prueba la voz y diagnostica problemas del sistema Android antes de entrenar
-• Avisos por vibración como alternativa o complemento a la voz
-• Avisos en el reloj y la pulsera — un reloj Wear OS o una pulsera con Gadgetbridge también vibran, sin app para el reloj
-• Modo Tonos — sonidos breves en lugar de voz para los cambios de intervalo y las cuentas atrás
-• Ajusta la intensidad de vibración y el idioma
-• Temporizador en segundo plano — continúa funcionando con la pantalla apagada
-• Registro con GPS (opcional) — graba la distancia y ritmo; funciona igualmente sin GPS
-• Modo cinta de correr — para entrenar en interiores sin GPS
+• Entrenamiento personalizable — velocidad y volumen de voz, momento de las cuentas atrás, avisos intermedios y una prueba de voz
+• Modo Tonos, o avisos por vibración con la intensidad que elijas, en lugar de la voz o junto a ella
+• Avisos en el reloj — los cambios de intervalo llegan como notificaciones, así que un reloj Wear OS o una pulsera con Gadgetbridge también vibran
+• Bloqueo — mantén pulsado el candado 3 segundos y ningún toque accidental saltará un intervalo
+• Sigue con la pantalla apagada, con el intervalo y el tiempo restante en tus notificaciones
+• Registro con GPS (opcional) — distancia y un ritmo actual grande y estable; modo cinta para correr bajo techo
 • Entrenamientos personalizados — elige tu tiempo de carrera, de caminata y las repeticiones
-• Omite el calentamiento o el enfriamiento — en Ajustes o con un toque durante el entrenamiento
-• Muévete entre intervalos — avanza, o vuelve atrás para repetir una carrera, durante el entrenamiento
-• Historial de entrenamientos — racha semanal, registro de sesiones, totales, mejor ritmo, carrera más larga y calorías estimadas
-• Seguimiento de progreso — registra cuantos días y semanas has completado, con opción de reiniciar
-• Copia de seguridad — guarda tu historial y tus rutas en un archivo e impórtalo en un móvil nuevo
+• Omite el calentamiento o el enfriamiento, o muévete entre intervalos, durante el entrenamiento
+• Widget en la pantalla de inicio — muestra tu próximo entrenamiento y lo inicia
+• Recordatorios para correr los días y a la hora que elijas
+• ¿No sabes por dónde empezar? Dos preguntas y Starting Line te sugiere un programa, y qué hacer después
 • Un paso atrás cuando cuesta — si dejas el mismo entrenamiento a medias dos veces, Starting Line te sugiere repetir la semana anterior
-• Guía de carrera integrada — preguntas frecuentes sobre ritmo, equipo y terminología
+• Historial — racha semanal, totales, mejor ritmo, carrera más larga y calorías estimadas
+• Copia de seguridad — guarda tu historial y tus rutas en un archivo e impórtalo en un móvil nuevo
+• Versión de Google Play: guarda tus carreras en Health Connect
+• Guía de carrera integrada — ritmo, equipo y terminología
 • Disponible en 8 idiomas
-• Funciona sin datos — no necesita permiso de acceso a internet
-• No requiere servicios propietarios — compatible con GrapheneOS y dispositivos centrados en la privacidad
+• Funciona sin conexión, sin permiso de internet ni servicios propietarios, así que funciona en GrapheneOS
 
 Permisos:
 • FOREGROUND_SERVICE (salud, ubicación) — mantiene el temporizador del entrenamiento con la pantalla apagada
-• ACTIVITY_RECOGNITION — Android lo exige para un temporizador deportivo en segundo plano; Starting Line no lee datos de sensores y el entrenamiento empieza igual si lo rechazas
-• ACCESS_FINE_LOCATION / ACCESS_COARSE_LOCATION — GPS opcional para distancia y ritmo, solo se pide en entrenamientos con GPS
-• POST_NOTIFICATIONS — notificación del entrenamiento con pausa y detención, y avisos en el reloj
-• REQUEST_IGNORE_BATTERY_OPTIMIZATIONS — ofrece excluir Starting Line del ahorro de batería para que no corte un entrenamiento a medias
-• WAKE_LOCK — evita que la CPU se detenga durante un entrenamiento
-• VIBRATE — avisos por vibración opcionales durante el entrenamiento
+• ACTIVITY_RECOGNITION — Android lo exige para un temporizador deportivo en segundo plano; no se leen datos de sensores y el entrenamiento empieza igual si lo rechazas
+• ACCESS_FINE_LOCATION / ACCESS_COARSE_LOCATION — GPS opcional para distancia y ritmo
+• POST_NOTIFICATIONS — la notificación del entrenamiento, los avisos en el reloj y los recordatorios
+• POST_PROMOTED_NOTIFICATIONS — muestra el entrenamiento como Live Update en Android 16
+• RECEIVE_BOOT_COMPLETED — vuelve a programar tus recordatorios tras reiniciar el móvil
+• REQUEST_IGNORE_BATTERY_OPTIMIZATIONS — ofrece excluir Starting Line del ahorro de batería para que no corte una carrera
+• WAKE_LOCK — mantiene la CPU activa durante el entrenamiento
+• VIBRATE — avisos por vibración opcionales
+• Escritura en Health Connect (solo versión de Google Play) — guarda tus carreras si lo activas; no lee nada
 
 Starting Line es software libre publicado con licencia GNU General Public License v3.
 Starting Line se llamaba antes C2K.
